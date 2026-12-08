@@ -304,7 +304,7 @@ const fr = {
       "--session grassfield|omarchy": "La session qu'ouvre la prochaine connexion. Pour changer ensuite : `grassfield-login set grassfield`.",
       "--without-login-themes": "Sans l'écran de connexion (SDDM) ni l'écran de démarrage (Plymouth) de Grassfield.",
       "--no-snapshot": "Continue sans instantané d'Omarchy.",
-      "--yes": "Sans demander de confirmation.",
+      "--yes": "Sans demander de confirmation, et accepte une mise à jour d'Omarchy en attente.",
       "--uninstall": "Retour à l'Omarchy d'origine : les thèmes, les paquets, la section `[grassfield]`, la clé et le choix de session sont retirés.",
     } as Record<string, string>,
     channelNote: "Tant que la version est une préversion, le canal stable est vide : le script installe depuis le canal bêta et refuse `--channel stable`.",

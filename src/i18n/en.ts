@@ -302,7 +302,7 @@ const en: Dict = {
       "--session grassfield|omarchy": "The session your next login starts. To switch later: `grassfield-login set grassfield`.",
       "--without-login-themes": "Without Grassfield's login screen (SDDM) and boot screen (Plymouth).",
       "--no-snapshot": "Goes on without an Omarchy snapshot.",
-      "--yes": "Doesn't ask for confirmation.",
+      "--yes": "Doesn't ask for confirmation, and accepts a pending Omarchy system update.",
       "--uninstall": "Back to stock Omarchy: the themes, the packages, the `[grassfield]` section, the key and the session choice are removed.",
     },
     channelNote: "While the version is a prerelease, the stable channel is empty: the script installs from the beta channel and refuses `--channel stable`.",
