@@ -21,7 +21,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SystemMap t={t.system} lang={lang} summary />
       <Teasers t={t.teasers} more={t.more} lang={lang} />
       <Roadmap t={t.roadmap} />
-      <Faq t={t.faq} limit={4} all={{ href: `/${lang}/faq/`, label: t.faqShort.all }} />
+      <Faq t={t.faq} links={t.links} limit={4} all={{ href: `/${lang}/faq/`, label: t.faqShort.all }} />
       <Install t={t.install} lang={lang} />
     </PageShell>
   );

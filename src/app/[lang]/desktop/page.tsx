@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { Overview } from "@/components/Overview";
 import { Proof } from "@/components/Proof";
 import { Everyday } from "@/components/Everyday";
-import { Glass } from "@/components/Glass";
+import { Mist } from "@/components/Mist";
 import { Gallery } from "@/components/Gallery";
 import { Lightbox } from "@/components/Lightbox";
 import { pageFeatures, themePair, used } from "@/lib/shots";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/desktop">)
 
 // the captures the chapters above already show, so the gallery does not repeat them
 const desktopShown = (lang: Locale) => {
-  const set = used(lang, ["overview", "search", "controlcenter", "notifications", "menus", "tiling"]);
+  const set = used(lang, ["overview", "search", "controlcenter", "feed", "menus", "tiling", "plateaus"]);
   const pair = themePair(lang);
   if (pair) set.add(pair.key);
   return set;
@@ -38,7 +38,7 @@ export default async function DesktopPage({ params }: PageProps<"/[lang]/desktop
       <Overview t={t.overview} scene={t.scene} locale={locale} lang={lang} />
       <Proof t={t.proof} />
       <Everyday t={t.everyday} scene={t.scene} locale={locale} lang={lang} />
-      <Glass t={t.glass} lang={lang} shots={t.shots} />
+      <Mist t={t.mist} lang={lang} shots={t.shots} />
       <Gallery lang={lang} t={t.shots} features={pageFeatures.desktop} exclude={desktopShown(lang)} />
       <Lightbox t={{ close: t.shots.close, prev: t.shots.prev, next: t.shots.next, of: t.shots.of }} />
     </PageShell>

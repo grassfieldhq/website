@@ -64,7 +64,7 @@
   }
 }
 
-/* hot corners */
+/* screen corners */
 .corners {
   position: absolute;
   inset: 0;
@@ -73,7 +73,7 @@
   position: absolute;
   width: 34%;
   aspect-ratio: 1;
-  background: radial-gradient(circle at var(--p), rgb(155 227 174 / 0.95) 0 22%, rgb(79 179 107 / 0.5) 24%, transparent 70%);
+  background: radial-gradient(circle at var(--p), rgb(155 227 174 / 0.95) 0 22%, rgb(82 174 113 / 0.5) 24%, transparent 70%);
   opacity: 0.35;
 }
 .corners i:nth-child(1) {
@@ -128,17 +128,17 @@
   }
 }
 
-/* glass surfaces shared by the minis */
-.cc > *,
+/* Mist, shared by the minis */
+.cc,
 .wd > *,
 .menu {
-  background: var(--gf-tint);
-  -webkit-backdrop-filter: blur(calc(var(--u) * 50)) saturate(160%);
-  backdrop-filter: blur(calc(var(--u) * 50)) saturate(160%);
+  background: var(--gf-grain), rgb(var(--gf-tint-rgb) / 0.8);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 50)) saturate(115%);
+  backdrop-filter: blur(calc(var(--u) * 50)) saturate(115%);
   box-shadow: 0 0 0 calc(var(--u) * 2) var(--gf-rim) inset;
 }
 
-/* control center */
+/* Quick Settings */
 .cc {
   position: absolute;
   right: calc(var(--u) * 40);
@@ -146,15 +146,19 @@
   width: calc(var(--u) * 640);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: calc(var(--u) * 22);
+  gap: calc(var(--u) * 20);
+  padding: calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 40);
   font-size: calc(var(--u) * 26);
 }
+/* one panel; the tiles on it are its near plane */
 .cc > * {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 20);
-  padding: calc(var(--u) * 22);
-  border-radius: calc(var(--u) * 60);
+  padding: calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 26);
+  background: rgb(255 255 255 / 0.07);
 }
 .cc b {
   display: block;
@@ -192,37 +196,24 @@
   flex-direction: column;
   align-items: stretch;
   gap: calc(var(--u) * 20);
-  padding: calc(var(--u) * 26) calc(var(--u) * 30);
-  border-radius: calc(var(--u) * 40);
+  padding: calc(var(--u) * 24) calc(var(--u) * 28);
 }
+/* a level is the horizon line: a thin line, thicker over the level */
 .track {
   position: relative;
   height: calc(var(--u) * 10);
-  border-radius: 99px;
-  background: rgb(255 255 255 / 0.18);
+  background: linear-gradient(rgb(255 255 255 / 0.3) 0 0) center / 100% calc(var(--u) * 4) no-repeat;
 }
 .track::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--v);
-  border-radius: inherit;
-  background: var(--gf-green);
-}
-.track::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: var(--v);
-  width: calc(var(--u) * 34);
-  height: calc(var(--u) * 34);
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgb(0 0 0 / 0.35);
+  border-radius: calc(var(--u) * 5);
+  background: var(--gf-horizon);
 }
 
-/* widgets */
+/* the Feed */
 .wd {
   position: absolute;
   top: calc(var(--u) * 50);
@@ -367,41 +358,60 @@
   background: rgb(255 255 255 / 0.12);
 }
 
-/* stages */
-.stg {
+/* plateaus: the other groups of windows on tiers in depth, each on its tread of Mist; the one in use in front */
+.tiers {
   position: absolute;
-  inset: calc(var(--u) * 90) calc(var(--u) * 60) calc(var(--u) * 70) calc(var(--u) * 50);
-  display: grid;
-  grid-template-columns: calc(var(--u) * 260) 1fr;
-  gap: calc(var(--u) * 70);
-  align-items: center;
+  left: calc(var(--u) * 60);
+  bottom: calc(var(--u) * 90);
+  width: calc(var(--u) * 330);
 }
-.strip {
-  display: grid;
-  gap: calc(var(--u) * 50);
-}
-.strip i,
-.front {
-  display: block;
-  border-radius: calc(var(--u) * 22);
-  background: var(--gf-window);
-  box-shadow:
-    0 0 0 calc(var(--u) * 2) rgb(255 255 255 / 0.14) inset,
-    0 calc(var(--u) * 20) calc(var(--u) * 40) rgb(0 0 0 / 0.45);
-}
-.strip i {
-  height: calc(var(--u) * 170);
-  transform: perspective(calc(var(--u) * 900)) rotateY(16deg);
-}
-.front {
+.tiers > div {
+  --k: 1;
   position: relative;
-  height: 100%;
+  width: calc(var(--u) * 300 * var(--k));
+  margin: 0 auto calc(var(--u) * -34);
 }
-.front span {
+.tiers > div:nth-child(1) {
+  --k: 0.7;
+}
+.tiers > div:nth-child(2) {
+  --k: 0.84;
+}
+.tiers > div:last-child {
+  margin-bottom: 0;
+}
+.tiers i {
+  display: block;
+  height: calc(var(--u) * 180 * var(--k));
+  border-radius: calc(var(--u) * 16);
+  background: linear-gradient(var(--gf-sidebar) 0 16%, var(--gf-window) 16%);
+  box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 34) rgb(0 0 0 / 0.4);
+}
+/* the tread the window stands on */
+.tiers > div::after {
+  content: "";
   position: absolute;
-  left: calc(var(--u) * 30);
-  top: calc(var(--u) * 28);
-  width: calc(var(--u) * 110);
-  height: calc(var(--u) * 26);
-  background: radial-gradient(circle, var(--gf-close) 0 calc(var(--u) * 12), transparent calc(var(--u) * 13)) 0 0 / calc(var(--u) * 40) 100% repeat-x;
+  inset: auto calc(var(--u) * -14) calc(var(--u) * -14);
+  height: calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 10) calc(var(--u) * 10);
+  background: rgb(var(--gf-light-tint-rgb) / 0.42);
+}
+.tiers img {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--u) * -8);
+  bottom: calc(var(--u) * -8);
+  width: calc(var(--u) * 52);
+  height: calc(var(--u) * 52);
+}
+.front {
+  position: absolute;
+  inset: calc(var(--u) * 90) calc(var(--u) * 70) calc(var(--u) * 90) calc(var(--u) * 450);
+  padding: calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 22);
+  background: linear-gradient(90deg, var(--gf-sidebar) 0 26%, var(--gf-window) 26%);
+  box-shadow: 0 calc(var(--u) * 30) calc(var(--u) * 70) rgb(0 0 0 / 0.45);
+}
+.front > span {
+  zoom: 1.4;
 }

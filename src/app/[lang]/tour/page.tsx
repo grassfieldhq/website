@@ -54,7 +54,12 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tour">) {
             </div>
           </>
         ) : (
-          <p className="lead">{t.tour.empty}</p>
+          <div className={s.empty}>
+            <p className="lead">{t.tour.empty}</p>
+            <a className="btn btn-primary" href={`/${lang}/desktop/`}>
+              {t.tour.emptyCta}
+            </a>
+          </div>
         )}
       </div>
       <Lightbox t={{ close: t.shots.close, prev: t.shots.prev, next: t.shots.next, of: t.shots.of }} />

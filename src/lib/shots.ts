@@ -66,14 +66,15 @@ const slots = {
   controlcenter: [
     { bases: ["controlcenter"], feature: "controlcenter", kind: "screen", focus: { x: 1, y: 0, zoom: 2.2, ar: "1 / 1" } },
   ],
-  notifications: [
-    { bases: ["notifications"], feature: "notifications", kind: "screen", focus: { x: 1, y: 0, zoom: 1.6, ar: "1 / 1" } },
+  feed: [
+    { bases: ["feed"], feature: "feed", kind: "screen", focus: { x: 1, y: 0, zoom: 1.6, ar: "1 / 1" } },
   ],
   // the global menu tile shows an open app menu only: a capture of the menu bar alone would not prove it
   menus: [{ bases: ["menubar-app-menu", "menubar-menu", "app-menu", "global-menu"], kind: "screen" }],
   tiling: [{ bases: ["tiling"], feature: "tiling", kind: "screen" }],
+  plateaus: [{ bases: ["plateaus"], feature: "plateaus", kind: "screen" }],
   lock: [{ bases: ["lock"], feature: "lock", kind: "screen" }],
-  settings: [{ bases: ["settings-appearance", "settings", "files-settings"], feature: "settings", kind: "screen" }],
+  settings: [{ bases: ["settings-appearance", "settings"], feature: "settings", kind: "screen" }],
 } satisfies Record<string, Candidate[]>;
 export type SlotName = keyof typeof slots;
 
@@ -98,7 +99,7 @@ export function used(lang: Locale, names: SlotName[]): Set<string> {
 }
 
 /** A screen with both appearances, for the light/dark comparison: the preferred bases first, then any. */
-export function themePair(lang: Locale, prefer = ["settings-appearance", "files-settings", "desktop"]): Scene | undefined {
+export function themePair(lang: Locale, prefer = ["settings-appearance", "desktop"]): Scene | undefined {
   const pairs = scenes(lang).filter((sc) => sc.kind === "screen" && sc.dark && sc.light);
   return prefer.map((b) => pairs.find((sc) => sc.base === b)).find(Boolean) ?? pairs[0];
 }
@@ -120,8 +121,8 @@ export function byFeature(lang: Locale, order: readonly string[], opts: { only?:
 
 /** Which features each page gathers in its gallery (the Tour shows them all). */
 export const pageFeatures = {
-  desktop: ["desktop", "widgets", "menubar", "dock", "controlcenter", "notifications", "search", "overview", "tiling", "apps"],
+  desktop: ["desktop", "widgets", "menubar", "dock", "controlcenter", "feed", "search", "overview", "tiling", "plateaus", "apps", "shortcuts"],
   apps: { Files: ["files"], Settings: ["settings", "update"], Preview: ["preview"], Store: ["store"] } as Record<string, string[]>,
-  appsMore: ["activity", "dialogs"],
+  appsMore: ["activity", "memos"],
   security: ["lock", "polkit"],
 } as const;

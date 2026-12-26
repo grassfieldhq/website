@@ -1,0 +1,186 @@
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .demo {
+    grid-template-columns: 1fr;
+  }
+}
+.panel {
+  --tint: var(--gf-tint-rgb);
+  --pfg: var(--gf-text);
+  --pfg2: var(--gf-text-2);
+  --edge: rgb(255 255 255 / 0.1);
+  --rim: rgb(255 255 255 / 0.07);
+  --pfill: rgb(255 255 255 / 0.1);
+  position: absolute;
+  inset: calc(var(--u) * 150) calc(var(--u) * 210);
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 34);
+  padding: calc(var(--u) * 56);
+  border-radius: calc(var(--u) * 40);
+  font-size: calc(var(--u) * 34);
+  color: var(--pfg);
+  /* the recipe: a tint, a blur, the grain, a light rim along the top and a matt edge */
+  background: var(--gf-grain), rgb(var(--tint) / var(--a));
+  -webkit-backdrop-filter: blur(calc(var(--u) * 2 * var(--blur))) saturate(115%);
+  backdrop-filter: blur(calc(var(--u) * 2 * var(--blur))) saturate(115%);
+  box-shadow:
+    0 calc(var(--u) * 2) 0 var(--rim) inset,
+    0 0 0 max(1px, calc(var(--u) * 2)) var(--edge) inset,
+    0 calc(var(--u) * 40) calc(var(--u) * 90) rgb(0 0 0 / 0.35);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.panel[data-look="light"] {
+  --tint: var(--gf-light-tint-rgb);
+  --pfg: var(--gf-light-text);
+  --pfg2: var(--gf-light-text-2);
+  --edge: rgb(23 60 43 / 0.14);
+  --rim: rgb(255 255 255 / 0.65);
+  --pfill: rgb(12 26 21 / 0.08);
+}
+.panel[data-opaque] {
+  background: rgb(var(--tint));
+}
+.panel .h {
+  display: block;
+  font-family: var(--display);
+  font-size: calc(var(--u) * 58);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 20);
+  color: var(--pfg2);
+}
+.toggle {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 92);
+  height: calc(var(--u) * 54);
+  border-radius: 99px;
+  background: var(--ac);
+  transition: background-color 0.3s ease;
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--u) * 5);
+  top: calc(var(--u) * 5);
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgb(0 0 0 / 0.3);
+}
+/* a slider's track is the horizon line, thicker up to the value */
+.bar {
+  position: relative;
+  height: calc(var(--u) * 10);
+  background: linear-gradient(color-mix(in srgb, var(--pfg) 24%, transparent) 0 0) center / 100% calc(var(--u) * 4) no-repeat;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 40% 0 0;
+  border-radius: calc(var(--u) * 5);
+  background: var(--ac);
+  transition: background-color 0.3s ease;
+}
+.btns {
+  display: flex;
+  gap: calc(var(--u) * 18);
+}
+.btns span {
+  padding: calc(var(--u) * 12) calc(var(--u) * 32);
+  border-radius: calc(var(--u) * 14);
+  background: var(--pfill);
+  font-weight: 550;
+}
+.btns span[data-primary] {
+  background: var(--ac);
+  color: var(--ac-ink);
+}
+
+.controls {
+  display: grid;
+  gap: 30px;
+}
+.ctrl {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ctrl legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ctrl output {
+  font-weight: 500;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sw {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--line) inset;
+  transition: transform 0.2s var(--ease-out);
+}
+.sw:hover {
+  transform: scale(1.08);
+}
+.sw[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--bg-2),
+    0 0 0 4px var(--c);
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-3);
+}
+.seg button {
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}

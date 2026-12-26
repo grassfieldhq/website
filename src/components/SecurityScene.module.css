@@ -1,4 +1,4 @@
-/* phases of --e: 0.1–0.4 the desktop blurs and dims and the lock rises; 0.6–0.85 the sheet comes up */
+/* phases of --e: 0.1–0.4 the desktop goes into the Mist and the lock rises; 0.6–0.85 the request comes up */
 .desk {
   position: absolute;
   inset: 0;
@@ -31,13 +31,14 @@
   font-size: calc(var(--u) * 26);
   font-weight: 600;
   text-transform: capitalize;
-  color: rgb(245 245 247 / 0.88);
+  opacity: 0.9;
 }
 .time {
   top: calc(var(--u) * 108);
-  font-size: calc(var(--u) * 172);
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-size: calc(var(--u) * 150);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .user {
@@ -73,12 +74,12 @@
   justify-items: center;
   gap: calc(var(--u) * 10);
   text-align: center;
-  border-radius: calc(var(--u) * 24);
-  background: rgb(var(--gf-tint-rgb) / 0.86);
-  -webkit-backdrop-filter: blur(calc(var(--u) * 30)) saturate(160%);
-  backdrop-filter: blur(calc(var(--u) * 30)) saturate(160%);
+  border-radius: calc(var(--u) * 26);
+  background: var(--gf-grain), rgb(var(--gf-tint-rgb) / 0.8);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 28)) saturate(115%);
+  backdrop-filter: blur(calc(var(--u) * 28)) saturate(115%);
   box-shadow:
-    0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.16) inset,
+    0 0 0 max(1px, calc(var(--u) * 1)) var(--gf-rim) inset,
     0 calc(var(--u) * 30) calc(var(--u) * 80) rgb(0 0 0 / 0.55);
   color: var(--gf-text);
   font-size: calc(var(--u) * 14);
@@ -93,8 +94,8 @@
   display: grid;
   place-items: center;
   border-radius: calc(var(--u) * 14);
-  background: linear-gradient(160deg, #4fb36b, #26763f);
-  color: #06240f;
+  background: var(--gf-green);
+  color: var(--gf-green-ink);
   margin-bottom: calc(var(--u) * 6);
 }
 .sheetIcon i {
@@ -117,8 +118,8 @@
   display: flex;
   align-items: center;
   padding: 0 calc(var(--u) * 12);
-  border-radius: calc(var(--u) * 8);
-  background: rgb(255 255 255 / 0.1);
+  border-radius: calc(var(--u) * 14);
+  background: rgb(0 0 0 / 0.28);
   box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.2) inset;
 }
 .dots {
@@ -134,11 +135,11 @@
 }
 .buttons span {
   padding: calc(var(--u) * 8) 0;
-  border-radius: calc(var(--u) * 9);
+  border-radius: calc(var(--u) * 14);
   background: rgb(255 255 255 / 0.12);
   font-weight: 550;
 }
 .buttons span[data-primary] {
-  background: #4fb36b;
-  color: #06240f;
+  background: var(--gf-green);
+  color: var(--gf-green-ink);
 }

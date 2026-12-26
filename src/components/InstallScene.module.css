@@ -4,7 +4,7 @@
   position: absolute;
   inset: 0;
   padding: calc(var(--u) * 60) calc(var(--u) * 80);
-  background: #15171a;
+  background: #10181a;
   color: #d7dad6;
   font: 500 calc(var(--u) * 19) / 1.7 var(--mono);
   opacity: calc(1 - clamp(0, (var(--e) - 0.33) / 0.08, 1));
@@ -18,17 +18,15 @@
 }
 .progress {
   margin-top: calc(var(--u) * 24);
-  height: calc(var(--u) * 10);
+  height: calc(var(--u) * 4);
   width: 60%;
-  border-radius: 99px;
-  background: rgb(255 255 255 / 0.12);
-  overflow: hidden;
+  background: linear-gradient(rgb(255 255 255 / 0.2) 0 0) center / 100% calc(var(--u) * 2) no-repeat;
 }
 .progress i {
   display: block;
   height: 100%;
   width: calc(clamp(0, var(--e) / 0.3, 1) * 100%);
-  background: #4fb36b;
+  background: var(--gf-horizon);
 }
 .restart {
   position: absolute;
@@ -46,7 +44,7 @@
 .restart i {
   width: calc(var(--u) * 90);
   height: calc(var(--u) * 90);
-  color: #9be3ae;
+  color: var(--gf-ground);
 }
 .login {
   position: absolute;
@@ -55,11 +53,14 @@
   place-content: center;
   justify-items: center;
   gap: calc(var(--u) * 10);
-  background: linear-gradient(180deg, #0f2a3f, #1f4f2c);
   color: var(--gf-text);
   font-size: calc(var(--u) * 17);
   --k: clamp(0, (var(--e) - 0.58) / 0.08, 1) * (1 - clamp(0, (var(--e) - 0.82) / 0.08, 1));
   opacity: calc(var(--k));
+}
+.ground {
+  filter: blur(calc(var(--u) * 36)) brightness(0.7);
+  transform: scale(1.1);
 }
 .av {
   width: calc(var(--u) * 72);
@@ -81,9 +82,8 @@
   align-items: center;
   padding: 0 calc(var(--u) * 14);
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.14);
-  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.3) inset;
-  color: rgb(245 245 247 / 0.65);
+  background: rgb(0 0 0 / 0.42);
+  color: rgb(255 255 255 / 0.82);
   font-size: calc(var(--u) * 14);
 }
 .desk {

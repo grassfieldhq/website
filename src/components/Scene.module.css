@@ -1,5 +1,5 @@
 /* The hero desktop render. Every size is in --u (1/1440 of the screen width), so it scales like an image.
-   Geometry from grassfield tokens.json: menu bar 24, traffic lights 14/9, dock icon 48 + padding 10, radii. */
+   Geometry from grassfield tokens.json: menu bar 24, the capsule (Capsule.module.css), Dock icons 48 on the horizon line, radii. */
 
 .mbar {
   position: absolute;
@@ -12,7 +12,6 @@
   font-size: calc(var(--u) * 13);
   font-weight: 500;
   white-space: nowrap;
-  text-shadow: 0 0 calc(var(--u) * 3) rgb(0 0 0 / 0.35);
   z-index: 5;
 }
 .mbar b {
@@ -34,13 +33,19 @@
   height: calc(var(--u) * 15);
   color: #fff;
 }
+/* the desktop's name, after a small desktop glyph */
+.space {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+}
 
 /* window */
 .win {
   position: absolute;
   display: grid;
   grid-template-columns: calc(var(--u) * 200) 1fr;
-  border-radius: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 16.7);
   overflow: hidden;
   background: var(--gf-window);
   font-size: calc(var(--u) * 13);
@@ -49,32 +54,17 @@
     0 calc(var(--u) * 30) calc(var(--u) * 80) rgb(0 0 0 / 0.55),
     0 0 0 calc(var(--u) * 1) rgb(0 0 0 / 0.6);
 }
-.lights {
-  display: flex;
-  gap: calc(var(--u) * 9);
-}
-.lights i {
-  width: calc(var(--u) * 14);
-  height: calc(var(--u) * 14);
-  border-radius: 50%;
-  background: var(--gf-close);
-  box-shadow: 0 0 0 calc(var(--u) * 0.7) rgb(0 0 0 / 0.18) inset;
-}
-.lights i:nth-child(2) {
-  background: var(--gf-min);
-}
-.lights i:nth-child(3) {
-  background: var(--gf-zoom);
-}
 .side {
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 3);
   padding: calc(var(--u) * 19) calc(var(--u) * 10);
   background: var(--gf-sidebar);
+  border-right: calc(var(--u) * 1) solid rgb(255 255 255 / 0.06);
 }
-.side .lights {
-  margin: 0 0 calc(var(--u) * 26) calc(var(--u) * 9);
+.side > span:first-child {
+  align-self: start;
+  margin: calc(var(--u) * -6) 0 calc(var(--u) * 20) calc(var(--u) * 3);
 }
 .side .group {
   display: block;
@@ -83,7 +73,7 @@
   font-weight: 650;
   color: rgb(245 245 247 / 0.62);
 }
-.side span {
+.side > span:not(:first-child, .group) {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 8);
@@ -91,14 +81,13 @@
   border-radius: calc(var(--u) * 7);
   color: var(--gf-text-2);
 }
-.side span[data-on] {
-  background: rgb(255 255 255 / 0.1);
-  color: var(--gf-text);
+.side > span[data-on][data-on] {
+  background: var(--gf-green);
+  color: var(--gf-green-ink);
 }
-.side span i {
+.side span i[class*="mask"] {
   width: calc(var(--u) * 15);
   height: calc(var(--u) * 15);
-  color: var(--gf-green);
 }
 .main {
   display: flex;
@@ -115,7 +104,7 @@
 }
 .bar b {
   font-size: calc(var(--u) * 15);
-  font-weight: 700;
+  font-weight: 600;
 }
 .chev {
   color: rgb(245 245 247 / 0.5);
@@ -152,11 +141,11 @@
   font-size: calc(var(--u) * 12);
   color: var(--gf-text-2);
 }
-.file img {
+.file svg {
   width: calc(var(--u) * 64);
   height: calc(var(--u) * 64);
 }
-.file[data-sel] img {
+.file[data-sel] svg {
   background: rgb(255 255 255 / 0.1);
   border-radius: calc(var(--u) * 8);
 }
@@ -206,13 +195,13 @@
   padding: calc(var(--u) * 12) calc(var(--u) * 14);
   border-radius: calc(var(--u) * 18);
   font-size: calc(var(--u) * 13);
-  background: var(--gf-tint);
-  -webkit-backdrop-filter: blur(calc(var(--u) * 30)) saturate(160%);
-  backdrop-filter: blur(calc(var(--u) * 30)) saturate(160%);
+  background: var(--gf-grain), rgb(var(--gf-tint-rgb) / 0.84);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 28)) saturate(115%);
+  backdrop-filter: blur(calc(var(--u) * 28)) saturate(115%);
   box-shadow:
-    0 0 0 calc(var(--u) * 1) var(--gf-rim) inset,
+    0 0 0 max(1px, calc(var(--u) * 1)) var(--gf-rim) inset,
     0 calc(var(--u) * 12) calc(var(--u) * 30) rgb(0 0 0 / 0.35);
-  animation: bannerIn 0.8s cubic-bezier(0.2, 0.9, 0.2, 1.05) 2.4s both;
+  animation: bannerIn 0.65s cubic-bezier(0.3, 0.9, 0.3, 1.08) 2.4s both;
 }
 .banner img {
   width: calc(var(--u) * 36);
@@ -237,104 +226,105 @@
   }
 }
 
-/* dock */
+/* The Dock in its default form: no shelf. The icons rest on a line of 2 in the ground colour, which thickens to 4 under an
+   open app; the length of the stroke tells how many windows the app has. */
 .dock {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--u) * 8);
+  bottom: calc(var(--u) * 12);
   translate: -50% 0;
   z-index: 6;
   display: flex;
   align-items: flex-end;
   gap: calc(var(--u) * 7);
-  padding: calc(var(--u) * 10);
-  border-radius: calc(var(--u) * 24);
-  background: rgb(40 44 48 / 0.32);
-  -webkit-backdrop-filter: blur(calc(var(--u) * 24)) saturate(160%);
-  backdrop-filter: blur(calc(var(--u) * 24)) saturate(160%);
-  box-shadow:
-    0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.22) inset,
-    0 calc(var(--u) * 10) calc(var(--u) * 30) rgb(0 0 0 / 0.3);
+  padding: 0 calc(var(--u) * 12) calc(var(--u) * 7);
+}
+.dock::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 1);
+  background: var(--gf-ground);
+  opacity: 0.88;
 }
 .it {
-  --s: 1;
   position: relative;
   flex: none;
-  width: calc(var(--u) * 54 * var(--s));
-  height: calc(var(--u) * 54 * var(--s));
-  transition:
-    width 0.14s ease-out,
-    height 0.14s ease-out;
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
 }
-.it > img,
-.dk {
+.it > img {
+  position: relative;
   width: 100%;
   height: 100%;
 }
-.dk {
-  display: grid;
-  place-items: center;
-  border-radius: 23%;
+/* the veil of Mist behind the icon, under the pointer */
+.it::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -5);
+  border-radius: calc(var(--u) * 14);
+  background: rgb(var(--gf-tint-rgb) / 0.6);
+  opacity: 0;
+  transition: opacity 0.12s ease;
 }
-.dk i {
-  width: 54%;
-  height: 54%;
-  color: #fff;
-}
-.apps {
-  background: linear-gradient(#5bc27a, #26763f);
-  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.25) inset;
-}
-.term {
-  place-items: start;
-  padding: 16% 0 0 16%;
-  background: linear-gradient(#2e3236, #121416);
-  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.18) inset;
-  font: 700 calc(var(--u) * 18 * var(--s)) / 1 var(--mono);
-  color: #ededed;
-}
-.bin {
-  background: rgb(255 255 255 / 0.14);
-  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.2) inset;
-}
-.it[data-run]::after {
+.it[data-windows]::after {
+  --share: 0.25;
   content: "";
   position: absolute;
   left: 50%;
-  bottom: calc(var(--u) * -7);
-  width: calc(var(--u) * 4);
+  bottom: calc(var(--u) * -8);
+  width: calc(var(--share) * 100%);
   height: calc(var(--u) * 4);
   translate: -50% 0;
-  border-radius: 50%;
-  background: #fff;
+  border-radius: calc(var(--u) * 2);
+  background: var(--gf-ground);
+}
+.it[data-windows="2"]::after {
+  --share: 0.5;
+}
+.it[data-windows="3"]::after {
+  --share: 0.7;
+}
+.bin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.bin i {
+  width: 78%;
+  height: 78%;
+  color: var(--gf-ground);
 }
 .sep {
   align-self: center;
-  width: calc(var(--u) * 1);
-  height: calc(var(--u) * 49);
+  width: max(1px, calc(var(--u) * 1));
+  height: calc(var(--u) * 40);
   margin: 0 calc(var(--u) * 8);
-  background: rgb(255 255 255 / 0.3);
+  background: var(--gf-ground);
+  opacity: 0.3;
 }
 .tip {
   position: absolute;
-  bottom: calc(100% + var(--u) * 12);
+  bottom: calc(100% + var(--u) * 14);
   left: 50%;
-  translate: -50% 4px;
+  translate: -50% 0;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
   padding: calc(var(--u) * 4) calc(var(--u) * 10);
-  border-radius: calc(var(--u) * 8);
+  border-radius: calc(var(--u) * 7);
   font-size: calc(var(--u) * 13);
-  background: var(--gf-tint);
+  background: rgb(var(--gf-tint-rgb) / 0.86);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 0 0 calc(var(--u) * 1) var(--gf-rim) inset;
-  transition:
-    opacity 0.15s ease,
-    translate 0.15s ease;
+  box-shadow: 0 0 0 max(1px, calc(var(--u) * 1)) var(--gf-rim) inset;
+  transition: opacity 0.12s ease;
 }
-.it:hover .tip {
+.it:hover .tip,
+.it:hover::before {
   opacity: 1;
-  translate: -50% 0;
 }

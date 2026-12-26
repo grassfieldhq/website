@@ -7,7 +7,7 @@
   width: calc(var(--w) * var(--u));
   display: flex;
   flex-direction: column;
-  border-radius: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 16.7);
   overflow: hidden;
   background: var(--gf-window);
   box-shadow:
@@ -20,43 +20,25 @@
 }
 .bar {
   flex: none;
-  height: calc(var(--u) * 40);
+  height: calc(var(--u) * 44);
   display: flex;
   align-items: center;
-  padding: 0 calc(var(--u) * 14);
-  background: #28282c;
-  color: #ececee;
+  padding: 0 calc(var(--u) * 10);
+  gap: calc(var(--u) * 14);
+  background: var(--gf-sidebar);
+  color: var(--gf-text);
   font-size: calc(var(--u) * 15);
 }
 .bar b {
-  flex: 1;
-  text-align: center;
-  margin-right: calc(var(--u) * 60);
-  font-weight: 650;
-}
-.lights {
-  display: flex;
-  gap: calc(var(--u) * 9);
-}
-.lights i {
-  width: calc(var(--u) * 14);
-  height: calc(var(--u) * 14);
-  border-radius: 50%;
-  background: #e5534b;
-}
-.lights i:nth-child(2) {
-  background: #d9a93b;
-}
-.lights i:nth-child(3) {
-  background: #4fa64f;
+  font-weight: 600;
 }
 .body {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #1d1f24;
+  background: var(--gf-window);
 }
-/* the capture is a whole screen with the app's window in it: zoom to that window, cut the desktop around */
+/* the capture is a whole screen with the app's window in it: zoom into that window, cut the desktop around */
 .body picture,
 .body img {
   display: block;
@@ -67,7 +49,7 @@
   transform: scale(1.35);
   transform-origin: 50% 48%;
 }
-.store {
+.plain {
   position: absolute;
   inset: 0;
   display: grid;
@@ -78,15 +60,15 @@
   color: var(--gf-text);
   padding: calc(var(--u) * 30);
 }
-.store img {
+.plain img {
   width: calc(var(--u) * 96);
   height: calc(var(--u) * 96);
 }
-.store b {
+.plain b {
   font-size: calc(var(--u) * 22);
   font-weight: 700;
 }
-.store p {
+.plain p {
   font-size: calc(var(--u) * 14);
   color: var(--gf-text-2);
 }

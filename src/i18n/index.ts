@@ -1,4 +1,4 @@
-import fr from "./fr";
+import source from "./fr";
 import en from "./en";
 
 export const locales = ["fr", "en"] as const;
@@ -15,9 +15,19 @@ type Widen<T> = T extends string
         ? { [K in keyof T]: Widen<T[K]> }
         : T;
 
-export type Dict = Widen<typeof fr>;
+export type Dict = Widen<typeof source>;
 
-const dicts: Record<Locale, Dict> = { fr, en };
+/** French puts a no-break space before « : ; ? ! % » and inside « », so that no line starts with one of them. */
+export const typeset = (text: string) => text.replace(/ ([:;?!%»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+
+function deep<T>(v: T): T {
+  if (typeof v === "string") return typeset(v) as T;
+  if (Array.isArray(v)) return v.map(deep) as T;
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) as T;
+  return v;
+}
+
+const dicts: Record<Locale, Dict> = { fr: deep(source), en };
 
 export function isLocale(v: string): v is Locale {
   return (locales as readonly string[]).includes(v);

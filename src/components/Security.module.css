@@ -23,16 +23,16 @@
   top: calc(var(--u) * 72);
   font-size: calc(var(--u) * 26);
   font-weight: 600;
-  color: rgb(245 245 247 / 0.88);
+  opacity: 0.9;
   text-transform: capitalize;
 }
 .time {
   top: calc(var(--u) * 108);
-  font-size: calc(var(--u) * 172);
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-size: calc(var(--u) * 150);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
-  color: rgb(245 245 247 / 0.95);
 }
 .user {
   position: absolute;
@@ -60,9 +60,8 @@
   align-items: center;
   padding: 0 calc(var(--u) * 14);
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.16);
-  box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.3) inset;
-  color: rgb(245 245 247 / 0.6);
+  background: rgb(0 0 0 / 0.42);
+  color: rgb(255 255 255 / 0.82);
   font-size: calc(var(--u) * 14);
 }
 .facts {

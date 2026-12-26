@@ -19,7 +19,7 @@ export type SystemTile = {
   wide?: boolean;
   /** shown on the home page's summary; `narrow` there for a tile that is wide on the OS page */
   home?: boolean | "narrow";
-  /** without a capture: a symbolic icon or an app icon, and the page that covers the surface */
+  /** shown while the set has no capture: a symbolic icon or an app icon, and the page that covers the surface */
   icon?: { symbolic?: string; app?: string };
   href?: string;
   soon?: boolean;
@@ -27,25 +27,26 @@ export type SystemTile = {
 
 export const systemTiles: SystemTile[] = [
   { id: "overview", group: "desktop", feature: "overview", bases: ["overview"], wide: true, home: true, focus: { x: 0.5, y: 0.55, zoom: 1 } },
-  { id: "controlcenter", group: "desktop", feature: "controlcenter", bases: ["detail-controlcenter"], home: true, focus: { x: 0.5, y: 0.3, zoom: 1 } },
-  { id: "menus", group: "desktop", feature: "menubar", bases: ["detail-window-menu", "detail-system-menu"], home: true, focus: { x: 0.65, y: 0, zoom: 1 } },
-  { id: "search", group: "desktop", feature: "search", bases: ["detail-search"], wide: true, home: true, focus: { x: 0.5, y: 0.3, zoom: 1 } },
-  { id: "widgets", group: "desktop", feature: "widgets", bases: ["detail-widgets"], home: true, focus: { x: 0.5, y: 0.2, zoom: 1 } },
-  { id: "dock", group: "desktop", feature: "dock", bases: ["detail-dock-stack"], focus: { x: 0.5, y: 0.35, zoom: 1 } },
-  { id: "tiling", group: "desktop", feature: "tiling", bases: ["detail-tiling-popover"], home: true, focus: { x: 0.3, y: 0.2, zoom: 1 } },
-  { id: "notifications", group: "desktop", feature: "notifications", bases: ["notifications", "notification-banner"], wide: true, focus: { x: 1, y: 0, zoom: 1.7 } },
-  { id: "stages", group: "desktop", feature: "stages", bases: ["detail-stages-strip"], soon: true, focus: { x: 0.3, y: 0.3, zoom: 1 } },
-  { id: "files", group: "apps", feature: "files", bases: ["files-columns"], wide: true, home: true, focus: { x: 0.05, y: 0.3, zoom: 1.2 } },
-  { id: "settings", group: "apps", feature: "settings", bases: ["detail-accent-picker"], home: true, focus: { x: 0, y: 0.5, zoom: 1 } },
-  { id: "preview", group: "apps", feature: "preview", bases: ["preview-pdf"], focus: { x: 0.5, y: 0.3, zoom: 1.3 } },
-  { id: "activity", group: "apps", feature: "activity", bases: ["detail-activity-table", "activity-cpu"], wide: true, focus: { x: 0.3, y: 0, zoom: 1 } },
-  { id: "apps", group: "apps", feature: "apps", bases: ["detail-apps-grid"], wide: true, focus: { x: 0.5, y: 0.35, zoom: 1 } },
-  { id: "store", group: "apps", feature: "store", bases: [], icon: { app: "Store" }, href: "apps/#store" },
-  { id: "lock", group: "system", feature: "lock", bases: ["detail-lock"], wide: true, home: "narrow", focus: { x: 0.5, y: 0.4, zoom: 1 } },
-  { id: "update", group: "system", feature: "update", bases: ["settings-software-update"], focus: { x: 0.55, y: 0.35, zoom: 1.9 } },
-  { id: "dialogs", group: "system", feature: "dialogs", bases: ["detail-replace-sheet"], focus: { x: 0.4, y: 0.4, zoom: 1 } },
-  { id: "polkit", group: "system", feature: "polkit", bases: [], icon: { symbolic: "shield" }, href: "security/#protections" },
-  { id: "accessibility", group: "system", feature: "settings", bases: ["settings-accessibility"], focus: { x: 0.55, y: 0.3, zoom: 1.7 } },
+  { id: "controlcenter", group: "desktop", feature: "controlcenter", bases: ["detail-controlcenter", "controlcenter"], home: true, focus: { x: 0.5, y: 0.2, zoom: 1 } },
+  { id: "tiling", group: "desktop", feature: "tiling", bases: ["detail-tiling"], home: true, focus: { x: 0.2, y: 0.1, zoom: 1 } },
+  { id: "search", group: "desktop", feature: "search", bases: ["detail-search", "search"], wide: true, home: true, focus: { x: 0.5, y: 0.2, zoom: 1 } },
+  { id: "dock", group: "desktop", feature: "dock", bases: ["detail-dock"], wide: true, home: true, focus: { x: 0.5, y: 1, zoom: 1 } },
+  { id: "menus", group: "desktop", feature: "menubar", bases: ["detail-menus"], focus: { x: 0.3, y: 0, zoom: 1 } },
+  { id: "feed", group: "desktop", feature: "feed", bases: ["detail-feed"], focus: { x: 0.5, y: 0.2, zoom: 1 } },
+  { id: "widgets", group: "desktop", feature: "widgets", bases: ["detail-widgets"], focus: { x: 0.3, y: 0.2, zoom: 1 } },
+  { id: "plateaus", group: "desktop", feature: "plateaus", bases: ["plateaus"], soon: true, focus: { x: 0, y: 0.6, zoom: 1.4 } },
+  { id: "shortcuts", group: "desktop", feature: "shortcuts", bases: ["shortcuts"], focus: { x: 0.5, y: 0.3, zoom: 1.4 } },
+  { id: "files", group: "apps", feature: "files", bases: ["files-columns", "files-gallery"], wide: true, home: true, focus: { x: 0.35, y: 0.35, zoom: 1.2 } },
+  { id: "settings", group: "apps", feature: "settings", bases: ["settings-appearance"], home: true, focus: { x: 0.6, y: 0.4, zoom: 1.6 } },
+  { id: "preview", group: "apps", feature: "preview", bases: ["preview-pdf"], focus: { x: 0.5, y: 0.4, zoom: 1.4 } },
+  { id: "activity", group: "apps", feature: "activity", bases: ["activity"], wide: true, focus: { x: 0.4, y: 0.4, zoom: 1.3 } },
+  { id: "memos", group: "apps", feature: "memos", bases: ["memos"], focus: { x: 0.4, y: 0.4, zoom: 1.8 } },
+  { id: "apps", group: "apps", feature: "apps", bases: ["apps"], wide: true, focus: { x: 0.5, y: 0.4, zoom: 1.2 } },
+  { id: "store", group: "apps", feature: "store", bases: ["store"], icon: { app: "Store" }, href: "apps/#store", focus: { x: 0.5, y: 0.4, zoom: 1.2 } },
+  { id: "lock", group: "system", feature: "lock", bases: ["lock"], wide: true, home: "narrow", focus: { x: 0.5, y: 0.12, zoom: 1.5 } },
+  { id: "update", group: "system", feature: "update", bases: ["settings-updates"], focus: { x: 0.6, y: 0.35, zoom: 1.6 } },
+  { id: "polkit", group: "system", feature: "polkit", bases: ["detail-polkit"], icon: { symbolic: "shield" }, href: "security/#protections", focus: { x: 0.5, y: 0.4, zoom: 1 } },
+  { id: "accessibility", group: "system", feature: "settings", bases: ["settings-accessibility"], focus: { x: 0.6, y: 0.35, zoom: 1.6 } },
 ];
 
 export const tileGroups: TileGroup[] = ["desktop", "apps", "system"];
@@ -53,20 +54,19 @@ export const tileGroups: TileGroup[] = ["desktop", "apps", "system"];
 export type ResolvedTile = SystemTile & { scene?: Scene; frame?: Focus; link: string };
 
 /**
- * The tiles to show, with their capture in the page's language. A tile that expects a capture and finds none is
- * left out (the set can change); icon tiles always show. `home` keeps the home page's summary, in its own order.
+ * The tiles to show, with their capture in the page's language. A tile whose capture is missing shows its
+ * icon when it has one, else it is left out (the set can change). `home` keeps the home page's summary, in its own order.
  */
 export function resolveTiles(lang: Locale, opts: { home?: boolean } = {}): ResolvedTile[] {
   const list = scenes(lang).filter((sc) => sc.kind !== "clip");
   const out: ResolvedTile[] = [];
   for (const tile of systemTiles) {
     if (opts.home && !tile.home) continue;
-    if (!tile.bases.length) {
+    const scene = tile.bases.map((b) => list.find((sc) => sc.base === b)).find(Boolean);
+    if (!scene) {
       if (tile.icon && tile.href) out.push({ ...tile, link: `/${lang}/${tile.href}` });
       continue;
     }
-    const scene = tile.bases.map((b) => list.find((sc) => sc.base === b)).find(Boolean);
-    if (!scene) continue;
     const f = tile.focus ?? { x: 0.5, y: 0.5, zoom: 1 };
     const wide = opts.home && tile.home === "narrow" ? false : tile.wide;
     // the frame's shape comes from the tile (CSS), so the ratio is left to it

@@ -51,7 +51,7 @@ export function Hero({ t, scene, locale, lang }: { t: Dict["hero"]; scene: Dict[
               <DesktopScene t={scene} locale={locale} />
             )}
           </div>
-          <figcaption className="cap-note">{t.figure}</figcaption>
+          <figcaption className="cap-note">{desk ? t.figure : t.figureDrawn}</figcaption>
         </div>
       </figure>
     </header>

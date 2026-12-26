@@ -57,3 +57,9 @@
 .top::before {
   content: "↑ " / "";
 }
+
+.empty {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
