@@ -1,0 +1,48 @@
+/* The pages without a language (Doorway.tsx): the script sets data-only on <html>, and the other language's parts go. */
+:global(html[data-only="fr"] [data-for="en"]),
+:global(html[data-only="en"] [data-for="fr"]) {
+  display: none;
+}
+.bar {
+  flex-wrap: wrap;
+  padding-block: 6px;
+}
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav li:first-child a {
+  padding-left: 0;
+}
+@media (min-width: 900px) {
+  .nav li:first-child a {
+    padding-left: 12px;
+  }
+}
+.main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - var(--bar-h));
+}
+.parts {
+  display: grid;
+  gap: clamp(56px, 8vw, 104px);
+  padding-block: clamp(64px, 10vw, 140px);
+}
+.part {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 8px;
+}
