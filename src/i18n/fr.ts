@@ -8,7 +8,7 @@ const fr = {
     title: "Grassfield OS",
     description:
       "Grassfield OS, un système d’exploitation basé sur Arch Linux, calme et soigné. Première étape : Grassfield Desktop, un bureau complet, en bêta sur Omarchy 4.6.",
-    ogAlt: "Le nom Grassfield OS au-dessus du bureau Grassfield : des collines vertes et le Dock posé sur sa ligne d’horizon.",
+    ogAlt: "Le nom Grassfield OS à côté du bureau Grassfield : une fenêtre avec sa capsule, des collines vertes et le Dock posé sur sa ligne d’horizon.",
   },
   nav: {
     skip: "Aller au contenu",

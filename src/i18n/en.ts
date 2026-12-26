@@ -6,7 +6,7 @@ const en: Dict = {
     title: "Grassfield OS",
     description:
       "Grassfield OS, an operating system based on Arch Linux, calm and carefully made. Step one: Grassfield Desktop, a complete desktop, in beta on Omarchy 4.6.",
-    ogAlt: "The name Grassfield OS above the Grassfield desktop: green hills, and the Dock resting on its horizon line.",
+    ogAlt: "The name Grassfield OS beside the Grassfield desktop: a window with its capsule, green hills, and the Dock resting on its horizon line.",
   },
   nav: {
     skip: "Skip to content",
@@ -33,7 +33,7 @@ const en: Dict = {
       "The Grassfield desktop: the menu bar, a Files window with its capsule at the top left, a notification, and the Dock resting on its horizon line in front of the hills.",
     app: "Files",
     menus: ["File", "Edit", "View", "Go", "Window"],
-    favourites: "Favourites",
+    favourites: "Favorites",
     locations: "Locations",
     sidebar: ["Home", "Documents", "Downloads", "Computer", "Network", "Trash"],
     folder: "Documents",
@@ -95,7 +95,7 @@ const en: Dict = {
     stats: [
       { value: "Live", label: "These are your real windows moving, not photos of them." },
       { value: "Named", label: "Double-click a desktop’s name, and call it what you like." },
-      { value: "By keyboard", label: "The arrows go from one window to the next, Return opens it." },
+      { value: "Keyboard", label: "The arrows go from one window to the next, Return opens it." },
     ],
   },
   everyday: {
