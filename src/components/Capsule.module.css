@@ -63,26 +63,34 @@
   }
 }
 
-/* the sign is drawn 22 units wide, but the button answers on 24 px at least: a real target */
-.press {
+/* the sign is drawn on 22 units, but the button itself is at least 24 px: a real target */
+.capsule > .press {
+  --size: calc(var(--u) * 22);
   position: relative;
+  width: max(24px, var(--size));
+  height: max(24px, var(--size));
+  margin: calc((var(--size) - max(24px, var(--size))) / 2);
   cursor: pointer;
 }
 .press::before {
   content: "";
   position: absolute;
   inset: 50%;
-  width: max(26px, calc(var(--u) * 26));
-  height: max(26px, calc(var(--u) * 26));
+  width: var(--size);
+  height: var(--size);
   translate: -50% -50%;
+  border-radius: 50%;
+}
+.press svg {
+  position: relative;
 }
 .press:focus-visible {
-  outline: max(2px, calc(var(--u) * 3)) solid var(--tint);
+  outline: 2px solid var(--tint);
   outline-offset: 1px;
   border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .press {
+  .press::before {
     animation: invite 2.4s ease-in-out infinite;
   }
 }

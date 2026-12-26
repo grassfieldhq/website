@@ -811,10 +811,10 @@ test("long pages carry a table of contents that follows the scroll, and the head
   await page.goto("/fr/desktop/");
   const toc = page.getByRole("navigation", { name: "Sommaire de la page" });
   await expect(toc.getByRole("link")).toHaveCount(5);
-  await expect(toc.getByRole("link", { name: "Vue d'ensemble" })).toHaveAttribute("aria-current", "true");
-  await page.locator("#glass").scrollIntoViewIfNeeded();
+  await expect(toc.getByRole("link", { name: "Vue d’ensemble" })).toHaveAttribute("aria-current", "true");
+  await page.locator("#mist").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 200));
-  await expect(toc.getByRole("link", { name: "Verre" })).toHaveAttribute("aria-current", "true");
+  await expect(toc.getByRole("link", { name: "Brume" })).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("banner").getByRole("navigation", { name: "Navigation principale" }).getByRole("link")).toHaveText(["Grassfield OS", "Bureau", "Apps", "Sécurité", "Visite", "Questions"]);
   await expect(page.locator("footer").getByRole("link", { name: "Mentions légales et confidentialité" })).toBeVisible();
 });
@@ -825,6 +825,7 @@ test("no banned product name in the site's text or its captures' titles, caption
   const banned = ["Finder", "Spotlight", "Mission Control", "Launchpad", "Stage Manager", "Quick Look", "Siri", "iCloud", "macOS", "Mac OS", "Apple", "Liquid Glass", "Tahoe", "Golden Gate", "AirDrop", "AirPlay", "Exposé", "Time Machine", "Handoff", "Sidecar", "FaceTime", "Safari", "Keychain", "Retina", "Touch ID", "Aqua", "Cupertino", "Sequoia", "Sonoma", "SF Pro", "SF Symbols", "San Francisco", "Night Shift", "True Tone", "Notification Center", "Dashboard", "Continuity", "Ventura", "Monterey", "Big Sur", "Catalina", "Mojave", "Split View", "Control Center", "Hot Corners?", "Spaces", "Centre de contrôle", "Centre de notifications", "Coins actifs"];
   const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${banned.join("|")})(?![\\p{L}\\p{N}])`, "iu");
   const words = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(words) : v && typeof v === "object" ? Object.values(v).flatMap(words) : []);
-  const texts = [...words(fr), ...words(en), ...shotData.flatMap((d) => [d.title, d.caption, d.alt])];
+  // the host's postal address is a city, not a typeface
+  const texts = [...words(fr), ...words(en), ...shotData.flatMap((d) => [d.title, d.caption, d.alt])].filter((t) => !t.includes("Cloudflare, Inc."));
   expect(texts.filter((t) => pattern.test(t) || /(?<!\w)Mac(?!\w)/.test(t))).toEqual([]);
 });

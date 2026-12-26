@@ -75,6 +75,9 @@
   padding-bottom: 14px;
 }
 .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--accent);
   font-weight: 600;
   text-decoration: underline;
