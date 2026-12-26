@@ -38,8 +38,8 @@ for (const kind of ["symbolic", "apps"]) {
     await sync(from, join(site, "public/icons", kind, name));
   }
 }
-// The favicon: the small mark in the green of Grassfield's app icons (#26763F, branding/icons/apps).
-await sync(join(dir, "branding/icons/symbolic/grassfield-logo.svg"), join(site, "src/app/icon.svg"), (s) => s.replace(/fill="#000(000)?"/g, 'fill="#26763F"'));
+// The favicon: the small mark in the brand green (color.brand.green).
+await sync(join(dir, "branding/icons/symbolic/grassfield-logo.svg"), join(site, "src/app/icon.svg"), (s) => s.replace(/fill="#000(000)?"/g, 'fill="#27723F"'));
 
 // The product palette: the renders show the product in its dark appearance.
 const tokens = JSON.parse(await readFile(join(dir, "ui/tokens/tokens.json"), "utf8"));
@@ -60,11 +60,17 @@ const palette = {
   "--gf-light-text-2": token("color.light.textSecondary"),
   "--gf-window": token("color.dark.windowBackground"),
   "--gf-sidebar": token("color.dark.sidebarFill"),
-  "--gf-close": token("window.closeColor"),
-  "--gf-min": token("window.minimizeColor"),
-  "--gf-zoom": token("window.zoomColor"),
+  "--gf-light-window": token("color.light.windowBackground"),
+  "--gf-light-sidebar": token("color.light.sidebarFill"),
+  // the window capsule's close button under the pointer
+  "--gf-terre": token("color.brand.terre"),
+  // the Dock's horizon line, in the ground colour that stands out from the wallpaper
+  "--gf-ground": token("color.brand.surface"),
+  "--gf-forest": token("color.brand.forest"),
   "--gf-green": token("color.dark.accent"),
   "--gf-green-ink": token("color.dark.accentText"),
+  "--gf-light-green": token("color.light.accent"),
+  "--gf-horizon": token("color.dark.accentLine"),
 };
 const cssPath = join(site, "src/app/globals.css");
 await sync(cssPath, cssPath, (css) => {
