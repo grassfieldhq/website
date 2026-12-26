@@ -608,7 +608,7 @@ test("the tour does not shift while its captures load", async ({ page }) => {
 test("the tour's index leads to each feature, and home's captures to their place in the tour", async ({ page }) => {
   test.skip(!shotData.length, "no capture in the set");
   await page.goto("/en/tour/");
-  const links = page.getByRole("navigation", { name: "Features" }).getByRole("link");
+  const links = page.getByRole("navigation", { name: "What the tour shows" }).getByRole("link");
   const n = await links.count();
   expect(n).toBeGreaterThan(0);
   expect(await page.locator("main section h2").count()).toBe(n);

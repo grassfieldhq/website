@@ -403,6 +403,46 @@ export const shotData: readonly ShotData[] = [
     ]
   },
   {
+    "id": "search-dark",
+    "base": "search",
+    "lang": "en",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "search",
+    "parent": null,
+    "title": "Finding a document",
+    "caption": "Super and Space, then a few letters.",
+    "alt": "The Search panel in the middle of the screen, with documents found under the field.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/search-dark-42b3b7f73a-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/search-dark-42b3b7f73a-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/search-dark-42b3b7f73a-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/search-dark-e717272020-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/search-dark-e717272020-1600.webp"
+      }
+    ]
+  },
+  {
     "id": "overview-dark",
     "base": "overview",
     "lang": "fr",
@@ -411,8 +451,8 @@ export const shotData: readonly ShotData[] = [
     "feature": "overview",
     "parent": null,
     "title": "Vue d’ensemble",
-    "caption": "Trois fenêtres rangées, et deux bureaux qui portent leur nom.",
-    "alt": "La Vue d’ensemble : en haut, une rangée de bureaux nommés ; dessous, trois fenêtres côte à côte avec le nom de leur app.",
+    "caption": "Trois fenêtres rangées, et les bureaux, avec leur nom, en haut.",
+    "alt": "La Vue d’ensemble : en haut, une rangée de bureaux nommés ; dessous, trois fenêtres bien séparées, et le nom de l’app choisie.",
     "demo": true,
     "width": 2880,
     "height": 1800,
@@ -439,6 +479,46 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 1600,
         "src": "/shots/overview-dark-81873a8b6e-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "overview-dark",
+    "base": "overview",
+    "lang": "en",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "overview",
+    "parent": null,
+    "title": "Overview",
+    "caption": "Three windows in place, and the desktops, with their names, at the top.",
+    "alt": "The Overview: a row of named desktops at the top; below, three windows apart from each other, and the name of the chosen app.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/overview-dark-8408e3be73-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/overview-dark-8408e3be73-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/overview-dark-8408e3be73-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/overview-dark-324b2ad784-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/overview-dark-324b2ad784-1600.webp"
       }
     ]
   },
@@ -605,6 +685,46 @@ export const shotData: readonly ShotData[] = [
   {
     "id": "files-columns-dark",
     "base": "files-columns",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "files",
+    "parent": null,
+    "title": "Fichiers en colonnes",
+    "caption": "Un dossier par colonne, et le fichier choisi montré à droite.",
+    "alt": "Une fenêtre Fichiers en colonnes : les documents, puis le contenu du dossier choisi.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/files-columns-dark-571d5a61b8-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-columns-dark-571d5a61b8-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/files-columns-dark-571d5a61b8-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/files-columns-dark-e2e6974f02-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-columns-dark-e2e6974f02-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "files-columns-dark",
+    "base": "files-columns",
     "lang": "en",
     "kind": "screen",
     "theme": "dark",
@@ -639,6 +759,46 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 1600,
         "src": "/shots/files-columns-dark-e3900fe236-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "files-gallery-dark",
+    "base": "files-gallery",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "files",
+    "parent": null,
+    "title": "Fichiers en galerie",
+    "caption": "Les photos en grand, une bande de vignettes dessous.",
+    "alt": "Une fenêtre Fichiers en galerie : un paysage en grand, et une bande de vignettes sous lui.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/files-gallery-dark-bea549a2b5-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-gallery-dark-bea549a2b5-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/files-gallery-dark-bea549a2b5-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/files-gallery-dark-f57f4d86e5-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-gallery-dark-f57f4d86e5-1600.webp"
       }
     ]
   },
@@ -811,7 +971,7 @@ export const shotData: readonly ShotData[] = [
     "feature": "preview",
     "parent": null,
     "title": "Un PDF dans la Visionneuse",
-    "caption": "Les pages à gauche, le document à droite, un champ pour y chercher un mot.",
+    "caption": "Les pages à gauche, le document à droite, une loupe pour y chercher un mot.",
     "alt": "Une fenêtre Visionneuse ouverte sur un rapport illustré de collines.",
     "demo": true,
     "width": 2880,
@@ -851,7 +1011,7 @@ export const shotData: readonly ShotData[] = [
     "feature": "preview",
     "parent": null,
     "title": "A PDF in Viewer",
-    "caption": "The pages on the left, the document on the right, a field to look for a word.",
+    "caption": "The pages on the left, the document on the right, a button to look for a word.",
     "alt": "A Viewer window open on a report illustrated with hills.",
     "demo": true,
     "width": 2880,
@@ -1351,6 +1511,46 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 960,
         "src": "/shots/detail-search-dark-0e2be62aa4-960.webp"
+      }
+    ]
+  },
+  {
+    "id": "detail-search-dark",
+    "base": "detail-search",
+    "lang": "en",
+    "kind": "detail",
+    "theme": "dark",
+    "feature": "search",
+    "parent": "search",
+    "title": "Search, up close",
+    "caption": "The best answer first.",
+    "alt": "The Search panel up close, with results in groups.",
+    "demo": true,
+    "width": 1200,
+    "height": 560,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 480,
+        "src": "/shots/detail-search-dark-375acb6155-480.avif"
+      },
+      {
+        "w": 960,
+        "src": "/shots/detail-search-dark-375acb6155-960.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/shots/detail-search-dark-375acb6155-1200.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 480,
+        "src": "/shots/detail-search-dark-f24ef5bf34-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/shots/detail-search-dark-f24ef5bf34-960.webp"
       }
     ]
   },

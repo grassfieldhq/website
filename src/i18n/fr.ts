@@ -590,7 +590,7 @@ const fr = {
       controlcenter: { title: "Réglages rapides", body: "Wi-Fi, Bluetooth, Calme, écran, son et apparence, dans un seul panneau." },
       feed: { title: "Le Fil", body: "Les notifications, le calendrier et les widgets, sur le bord droit de l’écran." },
       search: { title: "Recherche", body: "Apps, fichiers, réglages, calculs : quelques lettres suffisent." },
-      overview: { title: "Vue d’ensemble", body: "Toutes les fenêtres d’un coup d’œil, et les bureaux, avec leur nom, en haut." },
+      overview: { title: "Vue d’ensemble", body: "Toutes les fenêtres en même temps, et les bureaux, avec leur nom, en haut." },
       tiling: { title: "Fenêtres rangées", body: "Le menu de la capsule place les fenêtres côte à côte, par quarts ou sur tout l’écran." },
       plateaus: { title: "Plateaux", body: "Les fenêtres regroupées par tâche. En option." },
       apps: { title: "Apps", body: "Toutes les applications installées, dans un seul panneau." },

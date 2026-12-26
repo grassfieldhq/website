@@ -587,7 +587,7 @@ const en: Dict = {
       controlcenter: { title: "Quick Settings", body: "Wi-Fi, Bluetooth, Calm, display, sound and appearance, in one panel." },
       feed: { title: "The Feed", body: "Notifications, the calendar and widgets, at the right edge of the screen." },
       search: { title: "Search", body: "Apps, files, settings, sums: a few letters are enough." },
-      overview: { title: "Overview", body: "Every window at a glance, and the desktops, with their names, at the top." },
+      overview: { title: "Overview", body: "Every window at once, and the desktops, with their names, at the top." },
       tiling: { title: "Windows in place", body: "The capsule’s menu puts windows side by side, in quarters or over the whole screen." },
       plateaus: { title: "Plateaus", body: "Windows gathered by task. Optional." },
       apps: { title: "Apps", body: "Every installed application, in one panel." },
