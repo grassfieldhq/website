@@ -19,10 +19,16 @@
   display: grid;
   gap: 8px;
 }
-.pending {
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--bg-2);
-  color: var(--fg-2) !important;
-  font-size: 15px !important;
+.legal a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.links.links {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
 }

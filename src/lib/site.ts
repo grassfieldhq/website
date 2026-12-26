@@ -5,6 +5,18 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://grassfield.
 export const icon = (name: string) => `/icons/symbolic/${name}.svg`;
 export const appIcon = (name: string) => `/icons/apps/org.grassfield.${name}.svg`;
 
-// The site's publisher and host, for /legal/. Null until the owner decides (the page then says they will be
-// published before launch); fill every field at once.
-export const publisher: null | { name: string; status: string; address: string; email: string; host: string } = null;
+// The site's publisher, for /legal/ and the footer's Contact. Null until the owner gives it: the page then says in one sentence
+// that it is not published yet, and how to reach the project. Fill every field at once. The host is known (Cloudflare): its
+// name and address are in the dictionaries (legal.hosting).
+export const publisher: null | { name: string; status: string; address: string; email: string } = null;
+
+// The project's public places, on GitHub: the footer, the FAQ and /legal/ link to them (words: `links` in the dictionaries).
+const repo = "https://github.com/grassfieldhq/grassfield";
+export const project: Record<string, string> = {
+  code: repo,
+  report: `${repo}/issues`,
+  discussions: `${repo}/discussions`,
+  // how to report a flaw privately (SECURITY.md): never a public issue
+  vulnerability: `${repo}/security/policy`,
+};
+export const hostPrivacy = "https://www.cloudflare.com/privacypolicy/";
