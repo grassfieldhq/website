@@ -669,7 +669,7 @@ const fr = {
     publisher: {
       title: "Éditeur",
       pending: "Le nom et l’adresse de la personne qui publie ce site ne sont pas encore donnés ici.",
-      reach: "Le projet est public et répond sur GitHub : ouvrez une discussion pour une question, un signalement pour un problème. Pour une faille de sécurité, utilisez le signalement privé.",
+      reach: "Le projet est public, sur GitHub : ouvrez une discussion pour une question, un signalement pour un problème. Pour une faille de sécurité, suivez la page Sécurité du projet, et n’en parlez pas en public.",
     },
     hosting: { title: "Hébergement", body: "Ce site est servi par le réseau de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis." },
     privacy: {

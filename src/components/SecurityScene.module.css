@@ -30,7 +30,6 @@
   top: calc(var(--u) * 72);
   font-size: calc(var(--u) * 26);
   font-weight: 600;
-  text-transform: capitalize;
   opacity: 0.9;
 }
 .time {

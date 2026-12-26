@@ -24,7 +24,6 @@
   font-size: calc(var(--u) * 26);
   font-weight: 600;
   opacity: 0.9;
-  text-transform: capitalize;
 }
 .time {
   top: calc(var(--u) * 108);

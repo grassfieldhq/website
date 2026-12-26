@@ -666,7 +666,7 @@ const en: Dict = {
     publisher: {
       title: "Publisher",
       pending: "The name and address of the person who publishes this site are not given here yet.",
-      reach: "The project is public and answers on GitHub: open a discussion for a question, an issue for a problem. For a security flaw, use the private report.",
+      reach: "The project is public, on GitHub: open a discussion for a question, an issue for a problem. For a security flaw, follow the project’s Security page, and do not talk about it in public.",
     },
     hosting: { title: "Hosting", body: "This site is served by the network of Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States." },
     privacy: {

@@ -14,5 +14,6 @@ const formats: Record<Variant, Intl.DateTimeFormatOptions> = {
 export function Clock({ variant, locale, placeholder }: { variant: Variant; locale: string; placeholder: string }) {
   const now = useNow();
   const text = now === null ? placeholder : new Intl.DateTimeFormat(locale, formats[variant]).format(now).replace(/,/g, "");
-  return <span className="tnum">{text}</span>;
+  // a date alone starts with a capital, and only there: "Samedi 26 décembre"
+  return <span className="tnum">{variant === "date" ? text.charAt(0).toUpperCase() + text.slice(1) : text}</span>;
 }
