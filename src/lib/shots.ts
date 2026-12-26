@@ -61,10 +61,10 @@ type Candidate = { bases?: string[]; feature?: string; kind: ShotKind; focus?: F
 const slots = {
   overview: [{ bases: ["overview"], feature: "overview", kind: "screen" }],
   search: [
-    { bases: ["search"], feature: "search", kind: "screen", focus: { x: 0.5, y: 0.3, zoom: 2, ar: "2 / 1" } },
+    { bases: ["search"], feature: "search", kind: "screen", focus: { x: 0.5, y: 0.2, zoom: 2, ar: "2 / 1" } },
   ],
   controlcenter: [
-    { bases: ["controlcenter"], feature: "controlcenter", kind: "screen", focus: { x: 1, y: 0, zoom: 2.2, ar: "1 / 1" } },
+    { bases: ["controlcenter"], feature: "controlcenter", kind: "screen", focus: { x: 1, y: 0, zoom: 1.85, ar: "1 / 1" } },
   ],
   feed: [
     { bases: ["feed"], feature: "feed", kind: "screen", focus: { x: 1, y: 0, zoom: 1.6, ar: "1 / 1" } },
