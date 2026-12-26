@@ -17,7 +17,7 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 | `npm run lint` · `npm run typecheck` | ESLint (next/core-web-vitals + TS) · `tsc` |
 | `npm run build` | static export to `out/`, then a Content Security Policy in each page (`scripts/csp.mjs`) |
 | `node scripts/serve.mjs` | serve `out/` on http://localhost:4321 |
-| `npm test` | Playwright on the built site, desktop and phone, fr and en, every page: axe accessibility, overflow, images, language routing, the Overview scrub, the glass demo, the theme toggle (no flash), the FAQ and its structured data, the copy button; captures: alt text in the page's language, every file served, no oversized image for the screen, no layout shift, light/dark variants, the lightbox, clips (poster, reduced motion), the tour without JavaScript |
+| `npm test` | Playwright on the built site, desktop and phone, fr and en, every page: axe accessibility, overflow, images, language routing, the Overview scrub, the fold and the Mist demos, the addresses without a language and the 404 page, the words the product gave up (no page shows or says the former Grassfield), the theme toggle (no flash), the FAQ and its structured data, the copy button; captures: alt text in the page's language, every file served, no oversized image for the screen, no layout shift, light/dark variants, the lightbox, clips (poster, reduced motion), the tour without JavaScript |
 | `npm run check` | all of the above, in order |
 | `node scripts/og.mjs` | re-render `public/og.png` from the built hero |
 | `node scripts/brand.mjs <grassfield-dir> [--check]` | bring the product's mark, icons, favicon and palette (`--gf-*`) into the site; `--check` exits 1 if the site drifted from the product |
@@ -28,11 +28,17 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 
 - Pages (`src/app/[lang]/`): home (Grassfield OS at a glance, then an index), `desktop/`, `apps/`, `security/`,
   `os/` (the flagship: the whole system, its layers, the roadmap, the name, today on Omarchy),
-  `tour/` (every capture), `download/`, `faq/`, `legal/` (publisher and host from `publisher` in `src/lib/site.ts`,
+  `tour/` (every capture), `download/`, `faq/`, `legal/` (the publisher from `publisher` in `src/lib/site.ts`, the host,
   privacy, licences, marks); same paths in both languages. Each inner page opens on `PageHero` inside `PageShell`.
-- `src/i18n/fr.ts` is the source text; `en.ts` must match its shape (`Dict` type). Routes: `/fr/`, `/en/`; `/` picks the
+- Addresses without a language (`src/app/(root)/`, `src/app/global-not-found.tsx`, `src/components/Doorway.tsx`): `/`,
+  `/download`, `/tour`… go to the page in the browser's language, and any other address gets `404.html`, with the site's header
+  and menu in the reader's language. Static assets cannot read the browser's language, so a short inline script does; without
+  JavaScript both languages stay, with their links.
+- `src/i18n/fr.ts` is the source text; `en.ts` must match its shape (`Dict` type). The words of the product are those of
+  `grassfield/docs/design-system.md`, section 13. French is written with plain spaces: `typeset` in `src/i18n/index.ts` puts the
+  no-break ones. Routes: `/fr/`, `/en/`; `/` picks the
   visitor's language in the browser.
-- `src/components/`: one component per chapter. Product renders (`DesktopScene`, `OverviewScrub`, the bento minis)
+- `src/components/`: one component per chapter. Product renders (`DesktopScene`, `Dock`, `Capsule`, `OverviewScrub`, `MinimiseDemo`, `MistDemo`, the bento minis)
   are drawn in a virtual screen measured in `--u` (1/1440 of its width), so they scale like images and stay sharp.
 - Visual direction "Hauts plateaux" (the highlands): paper and ink by day, "night on the plateau" in dark and in
   `.stage` sections; headlines in Fraunces (OFL, optical size follows the size), the text in Inter (the Grassfield
@@ -43,8 +49,10 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
   run full bleed between hairlines; numbers are set like a survey's table; the statement lights up word by word
   (`WordReveal`); a light paper grain covers the page. No gradient text, no rounded panels, no app-like cards.
 - Product colours, radii, dock and window geometry come from `grassfield/ui/tokens/tokens.json` and the mark and icons
-  from `grassfield/branding` (`scripts/brand.mjs` copies them and checks for drift); the wallpaper is the same
-  procedure as `GrassfieldArtwork.qml`.
+  from `grassfield/branding` (`scripts/brand.mjs` copies them and checks for drift); the wallpaper's hills are
+  the product's (`src/lib/hills.ts`, from `ui/Grassfield/Ui/Artwork.js`). The forms are Grassfield's own: the capsule, the Dock's
+  horizon line, Mist (`grassfield/docs/design-system.md`, sections 4 and 12). Never coloured window lights, a Dock that grows, a
+  fan of files, or "as on" another system.
 - `src/lib/release.ts`: the Download page's facts: version and channel, the stack it was tested on, the install
   script (`publish`: date, the one-liner first, then the download-check-run commands, the script's SHA-256, its
   options and log), the signing key, the packages and the uninstall command. The SHA-256 changes with every
@@ -69,7 +77,7 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
   from step 1 towards step 2 and stops at the release candidate.
 - Site appearance: automatic, light or dark (`ThemeToggle`), kept in `localStorage` and applied before first paint by
   the inline script in `src/lib/theme.ts`.
-- `public/shots/`: real captures from the development instance, generated by `scripts/shots.mjs` (see Captures).
+- `public/shots/`: pictures of the screen of a Grassfield machine, with invented documents, generated by `scripts/shots.mjs` (see Captures).
 
 ## Before the public launch
 
@@ -82,8 +90,9 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 - [x] Fill `publish` in `src/lib/release.ts`: the install script and its commands (1.0.0-rc3, beta channel,
   published 2026-11-05).
 - [ ] Licence of this repository's code (owner).
-- [ ] Fill `publisher` in `src/lib/site.ts` (name, status, address, e-mail, host): /legal/ and the footer's Contact
-  then show them.
+- [ ] Fill `publisher` in `src/lib/site.ts` (name, status, address, e-mail; owner): /legal/ and the footer's Contact then
+  show them. Until then /legal/ says in one sentence that it is not given yet, and how to reach the project on GitHub. The host
+  (Cloudflare) is in the dictionaries (`legal.hosting`).
 
 ## Deployment
 
@@ -119,6 +128,9 @@ npm run check                         # then look at /fr/tour/ and /en/tour/
 
 It needs ImageMagick 7 (`magick`) and libavif (`avifenc`); `ffprobe` is optional (clip durations).
 
+- **The scenes** are 1440 × 900 desktops at 2x (2880 × 1800), taken in a virtual machine that runs the packages of the release,
+  in French and in English, with invented people and documents. A scene that is not retaken after a change of look is left out of
+  the set: the site never shows a former Grassfield.
 - **Manifest**: an array, one object per capture and language: `{ id, lang: "fr"|"en", kind?: "screen"|"detail"|"clip",
   theme: "dark"|"light", file, width, height, scale?, feature, title, caption, alt, demo_data, parent?, poster?,
   video?: { webm?, mp4? } }`. `kind` defaults to `screen`; a `detail` is a close-up cut from the scene `parent`; a
@@ -147,18 +159,20 @@ It needs ImageMagick 7 (`magick`) and libavif (`avifenc`); `ffprobe` is optional
 
   | Place | Slot or features | Ids looked for (base id, then the feature) |
   |---|---|---|
+  | Home hero, Security and Download scenes | | `desktop` (the drawn desktop without it) |
   | Desktop › Overview | `overview` | `overview`, then feature `overview` |
-  | Desktop › Every day: Search, Quick Settings, Notifications tiles | `search`, `controlcenter`, `notifications` | `search`, `controlcenter`, `notifications`, then the same features (zoomed on the panel) |
-  | Desktop › Every day: menus in the menu bar | `menus` | `menubar-app-menu`, `menubar-menu`, `app-menu`, `global-menu` (no feature fallback) |
-  | Desktop › Every day: window layouts (tile appears with it) | `tiling` | `tiling`, then feature `tiling` |
-  | Desktop › Glass: light and dark side by side | pair | `settings-appearance`, `files-settings`, `desktop`, then any scene in both appearances |
-  | Desktop › gallery | features | `desktop` `widgets` `menubar` `dock` `controlcenter` `notifications` `search` `overview` `tiling` `apps` |
-  | Apps › Settings | `settings` | `settings-appearance`, `settings`, `files-settings`, then feature `settings` |
-  | Apps › each app, then gallery | features | Files `files`; Settings `settings` `update`; Preview `preview`; Store `store`; then `activity` `dialogs` |
+  | Desktop › Every day: Search, Quick Settings, the Feed | `search`, `controlcenter`, `feed` | `search`, `controlcenter`, `feed`, then the same features (zoomed on the panel) |
+  | Desktop › Every day: menus in the menu bar | `menus` | `menubar-app-menu` (no feature fallback) |
+  | Desktop › Every day: windows in place, Plateaus | `tiling`, `plateaus` | `tiling`, `plateaus`, then the same features |
+  | Desktop › Mist: light and dark side by side | pair | `settings-appearance`, `desktop`, then any scene in both appearances |
+  | Desktop › gallery | features | `desktop` `widgets` `menubar` `dock` `controlcenter` `feed` `search` `overview` `tiling` `plateaus` `apps` `shortcuts` |
+  | Apps › the opening scene | | `files-columns`, `settings-appearance`, `preview-image`, `store`, each cut to its window (`box` in `AppsScene`) |
+  | Apps › Settings | `settings` | `settings-appearance`, `settings`, then feature `settings` |
+  | Apps › each app, then gallery | features | Files `files`; Settings `settings` `update`; Viewer `preview`; Store `store`; then `activity` `memos` |
   | Security › lock screen | `lock` | `lock`, then feature `lock` |
   | Security › gallery | features | `lock` `polkit` |
-  | Home and OS › the system's tiles | `systemTiles` (`src/lib/system.ts`) | per tile, its bases in order (close-ups first); a tile without a match is left out, an icon tile always shows |
-  | Tour | everything | by feature, in the order of `shots.features` in `src/i18n/fr.ts`; unknown features go under "And more" |
+  | Home and OS › the system's tiles | `systemTiles` (`src/lib/system.ts`) | per tile, its bases in order; a tile whose capture is missing shows its icon, or is left out |
+  | Tour | everything | by feature, in the order of `shots.features` in `src/i18n/fr.ts`; unknown features go under "And also" |
 
   Slots, their framing and the page features are in `src/lib/shots.ts`; feature names and descriptions in
   `shots.features` of `src/i18n/fr.ts` and `en.ts`.

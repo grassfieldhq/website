@@ -15,6 +15,7 @@ const go = (path: string) => `try{location.replace("/"+(${language})+"/${path}"+
 // capitals or its ending (/Download, /faq.html) goes to its page.
 const lost = `try{var p=location.pathname.toLowerCase().replace(/\\.html?$/,"").split("/").filter(Boolean),d=document.documentElement,a=p[0]==="fr"||p[0]==="en"?p.shift():null,l=a||(${language});d.lang=l;d.dataset.only=l;if(p.length===1&&${known}.indexOf(p[0])>=0)location.replace("/"+l+"/"+p[0]+"/")}catch(e){}`;
 
+const root = "/"; // a full load on purpose: the root picks the language, in a layout of its own
 const pages = (t: Dict): [string, string][] => [
   ["os/", t.nav.os],
   ["desktop/", t.nav.desktop],
@@ -37,7 +38,7 @@ export function Doorway({ path }: { path?: string }) {
     <>
       <header className={shell.header}>
         <div className={`wrap ${shell.row} ${s.bar}`}>
-          <a className={shell.brand} href="/" aria-label="Grassfield">
+          <a className={shell.brand} href={root} aria-label="Grassfield">
             <Mask name="grassfield-logo-full" className={shell.mark} />
             <span className={shell.name} aria-hidden="true">
               Grassfield
