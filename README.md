@@ -90,9 +90,8 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 - [x] Fill `publish` in `src/lib/release.ts`: the install script and its commands (1.0.0-rc3, beta channel,
   published 2026-11-05).
 - [ ] Licence of this repository's code (owner).
-- [ ] Fill `publisher` in `src/lib/site.ts` (name, status, address, e-mail; owner): /legal/ and the footer's Contact then
-  show them. Until then /legal/ says in one sentence that it is not given yet, and how to reach the project on GitHub. The host
-  (Cloudflare) is in the dictionaries (`legal.hosting`).
+- [x] `publisher` in `src/lib/site.ts` (name, status, address, e-mail; given by the owner on 2026-12-26): /legal/ and the
+  footer's Contact show them. The host (Cloudflare) is in the dictionaries (`legal.hosting`).
 
 ## Deployment
 

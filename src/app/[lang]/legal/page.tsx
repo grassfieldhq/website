@@ -31,9 +31,9 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
           </h2>
           {publisher ? (
             <p>
-              {publisher.name}, {publisher.status}
+              {publisher.name}, {publisher.status[lang]}
               <br />
-              {publisher.address}
+              {publisher.address[lang]}
             </p>
           ) : (
             <p>{l.publisher.pending}</p>
@@ -87,7 +87,9 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
             <h2 id="contact" className="h-3">
               {l.contact.title}
             </h2>
-            <p>{publisher.email}</p>
+            <p>
+              <a href={`mailto:${publisher.email}`}>{publisher.email}</a>
+            </p>
           </section>
         )}
       </div>

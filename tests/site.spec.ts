@@ -384,9 +384,13 @@ test("the footer and the FAQ lead to the code, the issues and the discussions", 
     await expect(wrong).toHaveCount(1);
     await wrong.locator("summary").click();
     for (const href of [`${repo}/issues`, `${repo}/discussions`]) await expect(wrong.locator(`a[href="${href}"]`)).toBeVisible();
-    // who serves the site, and the public way to reach the project while the publisher is not given
+    // who publishes the site and who serves it, and how to reach them
     await page.goto(`/${lang}/legal/`);
     await expect(page.locator("main")).toContainText("Cloudflare, Inc.");
+    await expect(page.locator('section[aria-labelledby="pub"]')).toContainText(lang === "fr" ? "Chapdel KAMGA, particulier" : "Chapdel KAMGA, private individual");
+    await expect(page.locator('section[aria-labelledby="pub"]')).toContainText(lang === "fr" ? "Yaoundé, Cameroun" : "Yaoundé, Cameroon");
+    await expect(page.locator('#contact + p a[href^="mailto:"]')).toBeVisible();
+    await expect(page.locator(`footer a[href="/${lang}/legal/#contact"]`)).toHaveCount(1);
     await expect(page.locator(`main a[href="${repo}/discussions"]`)).toBeVisible();
   }
 });
