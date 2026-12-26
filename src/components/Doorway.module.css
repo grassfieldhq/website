@@ -15,12 +15,10 @@
   padding: 0;
   list-style: none;
 }
-.nav li:first-child a {
-  padding-left: 0;
-}
-@media (min-width: 900px) {
-  .nav li:first-child a {
-    padding-left: 12px;
+/* folded over two rows on a phone: every row starts at the page's edge */
+@media (max-width: 899px) {
+  .nav a {
+    padding: 0 16px 0 0;
   }
 }
 .main {
