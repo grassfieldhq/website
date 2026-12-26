@@ -20,25 +20,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-c90992d744-960.avif"
+        "src": "/shots/desktop-dark-71d55ff763-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-c90992d744-1600.avif"
+        "src": "/shots/desktop-dark-71d55ff763-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-dark-c90992d744-2880.avif"
+        "src": "/shots/desktop-dark-71d55ff763-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-596b2bf374-960.webp"
+        "src": "/shots/desktop-dark-199a9e5569-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-596b2bf374-1600.webp"
+        "src": "/shots/desktop-dark-199a9e5569-1600.webp"
       }
     ]
   },
@@ -60,25 +60,65 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-9301f4c7d9-960.avif"
+        "src": "/shots/desktop-dark-cb12b1a89a-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-9301f4c7d9-1600.avif"
+        "src": "/shots/desktop-dark-cb12b1a89a-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-dark-9301f4c7d9-2880.avif"
+        "src": "/shots/desktop-dark-cb12b1a89a-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-551d19bc42-960.webp"
+        "src": "/shots/desktop-dark-68895bb6a2-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-551d19bc42-1600.webp"
+        "src": "/shots/desktop-dark-68895bb6a2-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "desktop-light",
+    "base": "desktop",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "light",
+    "feature": "desktop",
+    "parent": null,
+    "title": "Le bureau",
+    "caption": "Une fenêtre, sa capsule en haut à gauche, et le Dock sur sa ligne d’horizon.",
+    "alt": "Le bureau Grassfield : des collines vertes, une fenêtre Fichiers ouverte sur le dossier Documents avec sa capsule en haut à gauche, et le Dock posé sur une ligne en bas.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/desktop-light-1c11ad92d3-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/desktop-light-1c11ad92d3-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/desktop-light-1c11ad92d3-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/desktop-light-0fe7414012-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/desktop-light-0fe7414012-1600.webp"
       }
     ]
   },
@@ -100,25 +140,65 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-light-7da2ab7d34-960.avif"
+        "src": "/shots/desktop-light-f89b3498dc-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-light-7da2ab7d34-1600.avif"
+        "src": "/shots/desktop-light-f89b3498dc-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-light-7da2ab7d34-2880.avif"
+        "src": "/shots/desktop-light-f89b3498dc-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-light-113df770f1-960.webp"
+        "src": "/shots/desktop-light-dfcf7aebb3-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-light-113df770f1-1600.webp"
+        "src": "/shots/desktop-light-dfcf7aebb3-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "widgets-dark",
+    "base": "widgets",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "widgets",
+    "parent": null,
+    "title": "Des widgets sur le bureau",
+    "caption": "L’horloge, le calendrier et la batterie, là où vous les posez.",
+    "alt": "Le bureau Grassfield avec trois widgets en Brume : une horloge, un calendrier et la batterie.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/widgets-dark-cf85c19938-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/widgets-dark-cf85c19938-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/widgets-dark-cf85c19938-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/widgets-dark-779e812b98-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/widgets-dark-779e812b98-1600.webp"
       }
     ]
   },
@@ -279,6 +359,46 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 1600,
         "src": "/shots/menubar-system-menu-dark-3a66b65b6a-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "dock-folder-dark",
+    "base": "dock-folder",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "dock",
+    "parent": null,
+    "title": "Un dossier du Dock",
+    "caption": "Un clic sur le dossier Téléchargements, et son contenu s’ouvre dans un panneau de Brume.",
+    "alt": "Un panneau de Brume au-dessus du Dock montre les fichiers du dossier Téléchargements.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/dock-folder-dark-796f294908-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/dock-folder-dark-796f294908-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/dock-folder-dark-796f294908-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/dock-folder-dark-35e1c9781d-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/dock-folder-dark-35e1c9781d-1600.webp"
       }
     ]
   },
@@ -460,25 +580,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/overview-dark-4dff9fed85-960.avif"
+        "src": "/shots/overview-dark-53399aa7ca-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/overview-dark-4dff9fed85-1600.avif"
+        "src": "/shots/overview-dark-53399aa7ca-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/overview-dark-4dff9fed85-2880.avif"
+        "src": "/shots/overview-dark-53399aa7ca-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/overview-dark-81873a8b6e-960.webp"
+        "src": "/shots/overview-dark-5edb3f0f59-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/overview-dark-81873a8b6e-1600.webp"
+        "src": "/shots/overview-dark-5edb3f0f59-1600.webp"
       }
     ]
   },
@@ -843,6 +963,86 @@ export const shotData: readonly ShotData[] = [
     ]
   },
   {
+    "id": "files-glance-dark",
+    "base": "files-glance",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "files",
+    "parent": null,
+    "title": "Le Regard",
+    "caption": "Espace sur une photo, et elle est là. Espace encore, et elle repart.",
+    "alt": "Un panneau montre une photo de paysage au-dessus de la fenêtre Fichiers.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/files-glance-dark-30849d59b4-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-glance-dark-30849d59b4-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/files-glance-dark-30849d59b4-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/files-glance-dark-f1717af378-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-glance-dark-f1717af378-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "files-glance-dark",
+    "base": "files-glance",
+    "lang": "en",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "files",
+    "parent": null,
+    "title": "Glance",
+    "caption": "Space on a photo, and there it is. Space again, and it goes.",
+    "alt": "A panel shows a landscape photo above the Files window.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/files-glance-dark-fc679ccb1b-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-glance-dark-fc679ccb1b-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/files-glance-dark-fc679ccb1b-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/files-glance-dark-4769027c40-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/files-glance-dark-4769027c40-1600.webp"
+      }
+    ]
+  },
+  {
     "id": "settings-appearance-dark",
     "base": "settings-appearance",
     "lang": "fr",
@@ -959,6 +1159,166 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 1600,
         "src": "/shots/settings-appearance-light-15ced82083-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "settings-dock-dark",
+    "base": "settings-dock",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "settings",
+    "parent": null,
+    "title": "Réglages, Bureau et Dock",
+    "caption": "La ligne d’horizon, une étagère en Brume ou rien du tout : le Dock prend trois formes.",
+    "alt": "L’app Réglages, page Bureau et Dock, avec la forme du Dock, sa taille et sa position.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/settings-dock-dark-8329b0f92b-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-dock-dark-8329b0f92b-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/settings-dock-dark-8329b0f92b-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/settings-dock-dark-c7d4dd7c50-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-dock-dark-c7d4dd7c50-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "settings-users-dark",
+    "base": "settings-users",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "settings",
+    "parent": null,
+    "title": "Réglages, Utilisateurs",
+    "caption": "Un compte pour chacun, avec son nom, son image et son mot de passe.",
+    "alt": "L’app Réglages, page Utilisateurs, avec le compte de la personne connectée.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/settings-users-dark-a27bc19a5a-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-users-dark-a27bc19a5a-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/settings-users-dark-a27bc19a5a-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/settings-users-dark-7caece460d-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-users-dark-7caece460d-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "settings-accessibility-dark",
+    "base": "settings-accessibility",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "settings",
+    "parent": null,
+    "title": "Réglages, Accessibilité",
+    "caption": "Texte plus grand, plus de contraste, moins d’animations, lecteur d’écran.",
+    "alt": "L’app Réglages, page Accessibilité.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/settings-accessibility-dark-66458d9a89-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-accessibility-dark-66458d9a89-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/settings-accessibility-dark-66458d9a89-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/settings-accessibility-dark-f5e6e768ef-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-accessibility-dark-f5e6e768ef-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "settings-updates-dark",
+    "base": "settings-updates",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "update",
+    "parent": null,
+    "title": "Mises à jour",
+    "caption": "Celles de Grassfield et celles d’Omarchy, dans une seule page.",
+    "alt": "L’app Réglages, page Mises à jour.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/settings-updates-dark-0d72cb705b-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-updates-dark-0d72cb705b-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/settings-updates-dark-0d72cb705b-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/settings-updates-dark-cd44be33e1-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/settings-updates-dark-cd44be33e1-1600.webp"
       }
     ]
   },
@@ -1123,6 +1483,86 @@ export const shotData: readonly ShotData[] = [
     ]
   },
   {
+    "id": "memos-dark",
+    "base": "memos",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "memos",
+    "parent": null,
+    "title": "Mémos",
+    "caption": "Deux petits papiers posés sur le bureau, chacun de sa couleur.",
+    "alt": "Deux mémos de couleurs différentes sur le bureau Grassfield.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/memos-dark-fbc1e1f5f6-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/memos-dark-fbc1e1f5f6-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/memos-dark-fbc1e1f5f6-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/memos-dark-720e1a4109-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/memos-dark-720e1a4109-1600.webp"
+      }
+    ]
+  },
+  {
+    "id": "shortcuts-dark",
+    "base": "shortcuts",
+    "lang": "fr",
+    "kind": "screen",
+    "theme": "dark",
+    "feature": "shortcuts",
+    "parent": null,
+    "title": "Tous les raccourcis",
+    "caption": "Super et / : la liste complète, avec une recherche. Rien à apprendre par cœur.",
+    "alt": "Le panneau des raccourcis clavier, avec un champ de recherche.",
+    "demo": true,
+    "width": 2880,
+    "height": 1800,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 960,
+        "src": "/shots/shortcuts-dark-f5f394b047-960.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/shortcuts-dark-f5f394b047-1600.avif"
+      },
+      {
+        "w": 2880,
+        "src": "/shots/shortcuts-dark-f5f394b047-2880.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 960,
+        "src": "/shots/shortcuts-dark-dfcea23fca-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/shots/shortcuts-dark-dfcea23fca-1600.webp"
+      }
+    ]
+  },
+  {
     "id": "lock-dark",
     "base": "lock",
     "lang": "fr",
@@ -1279,6 +1719,46 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 960,
         "src": "/shots/detail-dock-dark-65e57af891-960.webp"
+      }
+    ]
+  },
+  {
+    "id": "detail-dock-light",
+    "base": "detail-dock",
+    "lang": "fr",
+    "kind": "detail",
+    "theme": "light",
+    "feature": "desktop",
+    "parent": "desktop",
+    "title": "La ligne d’horizon",
+    "caption": "Le trait s’épaissit sous l’app ouverte.",
+    "alt": "Le Dock de près : des icônes posées sur une ligne blanche, plus épaisse sous Fichiers.",
+    "demo": true,
+    "width": 1000,
+    "height": 420,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 480,
+        "src": "/shots/detail-dock-light-6aae8b1d97-480.avif"
+      },
+      {
+        "w": 960,
+        "src": "/shots/detail-dock-light-6aae8b1d97-960.avif"
+      },
+      {
+        "w": 1000,
+        "src": "/shots/detail-dock-light-6aae8b1d97-1000.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 480,
+        "src": "/shots/detail-dock-light-e4b116bb96-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/shots/detail-dock-light-e4b116bb96-960.webp"
       }
     ]
   },
@@ -1623,6 +2103,46 @@ export const shotData: readonly ShotData[] = [
       {
         "w": 840,
         "src": "/shots/detail-tiling-dark-8db6bb6601-840.webp"
+      }
+    ]
+  },
+  {
+    "id": "detail-widgets-dark",
+    "base": "detail-widgets",
+    "lang": "fr",
+    "kind": "detail",
+    "theme": "dark",
+    "feature": "widgets",
+    "parent": "widgets",
+    "title": "Des widgets, de près",
+    "caption": "Leur Brume prend la lumière du fond d’écran.",
+    "alt": "Une horloge et un calendrier de près, sur le bureau.",
+    "demo": true,
+    "width": 1040,
+    "height": 840,
+    "scale": 2,
+    "avif": [
+      {
+        "w": 480,
+        "src": "/shots/detail-widgets-dark-a5052168f6-480.avif"
+      },
+      {
+        "w": 960,
+        "src": "/shots/detail-widgets-dark-a5052168f6-960.avif"
+      },
+      {
+        "w": 1040,
+        "src": "/shots/detail-widgets-dark-a5052168f6-1040.avif"
+      }
+    ],
+    "webp": [
+      {
+        "w": 480,
+        "src": "/shots/detail-widgets-dark-beee029db7-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/shots/detail-widgets-dark-beee029db7-960.webp"
       }
     ]
   }
