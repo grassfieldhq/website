@@ -29,7 +29,7 @@ export const systemTiles: SystemTile[] = [
   { id: "overview", group: "desktop", feature: "overview", bases: ["overview"], wide: true, home: true, focus: { x: 0.5, y: 0.55, zoom: 1 } },
   { id: "controlcenter", group: "desktop", feature: "controlcenter", bases: ["detail-controlcenter", "controlcenter"], home: true, focus: { x: 0.5, y: 0.2, zoom: 1 } },
   { id: "tiling", group: "desktop", feature: "tiling", bases: ["detail-tiling"], home: true, focus: { x: 0.2, y: 0.1, zoom: 1 } },
-  { id: "search", group: "desktop", feature: "search", bases: ["detail-search", "search"], wide: true, home: true, focus: { x: 0.5, y: 0.2, zoom: 1 } },
+  { id: "search", group: "desktop", feature: "search", bases: ["detail-search", "search"], wide: true, home: true, focus: { x: 0.05, y: 0.2, zoom: 1 } },
   { id: "dock", group: "desktop", feature: "dock", bases: ["detail-dock"], wide: true, home: true, focus: { x: 0.5, y: 1, zoom: 1 } },
   { id: "menus", group: "desktop", feature: "menubar", bases: ["detail-menus"], focus: { x: 0.3, y: 0, zoom: 1 } },
   { id: "feed", group: "desktop", feature: "feed", bases: ["detail-feed"], focus: { x: 0.5, y: 0.2, zoom: 1 } },
