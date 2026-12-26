@@ -6,7 +6,7 @@
 | `src/fonts/fraunces-latin-opsz-normal.woff2`, `src/fonts/fraunces-latin-opsz-italic.woff2` | Fraunces, The Fraunces Project Authors, via `@fontsource-variable/fraunces` 5.3.0 | SIL OFL 1.1 (`src/fonts/OFL-Fraunces.txt`) |
 | `public/icons/apps/*.svg` | Grassfield app icons (`grassfield/branding/icons/apps`) | CC-BY-SA-4.0 |
 | `public/icons/symbolic/*.svg` except `grassfield-logo.svg` and `grassfield-logo-full.svg` | Grassfield symbolic icons (`grassfield/branding/icons/symbolic`) | CC-BY-SA-4.0 |
-| `public/icons/symbolic/grassfield-logo.svg`, `public/icons/symbolic/grassfield-logo-full.svg`, `src/app/icon.svg` | The Grassfield mark ("Deux reliefs", 2026-10-31), from `grassfield/branding/icons/symbolic` by `scripts/brand.mjs` | All rights reserved, the owner's mark |
+| `public/icons/symbolic/grassfield-logo.svg`, `public/icons/symbolic/grassfield-logo-full.svg`, `src/app/icon.svg` | The Grassfield mark ("Horizon", 2026-12-13; "Deux reliefs" before), from `grassfield/branding/icons/symbolic` by `scripts/brand.mjs`; the favicon in the brand green `#27723F` | All rights reserved, the owner's mark |
 | `src/components/Wallpaper.tsx`, `src/components/Ridge.tsx`, `src/lib/hills.ts` (the drawing) | Grassfield wallpaper, the geometry and colours of `grassfield/ui/Grassfield/Ui/Artwork.js` and `GrassfieldArtwork.qml` | CC-BY-SA-4.0 |
 | `public/shots/*` (AVIF, WebP) | Pictures of the screen of a virtual machine that runs Grassfield on Omarchy, with invented people and documents, produced by `scripts/shots.mjs` from a capture set | Grassfield project (see note) |
 | `public/og.png` | Rendered from this site by `scripts/og.mjs` | Grassfield project |

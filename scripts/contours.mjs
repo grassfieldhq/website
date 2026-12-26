@@ -1,4 +1,4 @@
-// Draws the site's contour lines: a topographic map of two reliefs (the Grassfield mark, "Deux reliefs", read as a
+// Draws the site's contour lines: a topographic map of two reliefs (the Grassfield mark's two hills, "Horizon", read as a
 // map), as public/contours.svg. Pages use it as a CSS mask, so the lines take the theme's colour.
 //   node scripts/contours.mjs
 // Deterministic: the same file on every run. The field is two peaks on a gentle slope with a few long swells; the
