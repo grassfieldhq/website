@@ -35,3 +35,12 @@
   flex-wrap: wrap;
   gap: 8px 28px;
 }
+.part {
+  display: grid;
+  gap: 8px;
+}
+.part h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fg);
+}

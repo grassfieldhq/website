@@ -13,8 +13,11 @@
 
 The licence of this repository's own code is not decided yet (owner decision).
 
+**The mark.** It belongs to the owner. Since 2026-12-27 anyone may redistribute it unmodified with Grassfield (`TRADEMARKS.md` and
+`packaging/licenses/grassfield-logo.txt` in the grassfield repository).
+
 **Captures and third-party names.** The captures show the Grassfield session with demonstration data: the people, the files, the
 notifications and the figures are invented. The photographs in them are four of the product's own wallpapers, free of rights: Golden
 Mist (Matt Palmer, CC0), Silver Grass (Thomas Rohlfs, CC0), River Mist (George Chernilevsky, public domain) and Starlit Hill
 (Bureau of Land Management California, public domain), all via Wikimedia Commons. The captures also show the icons and names of other
-programs (in the Apps panel, the Store and Files). This needs the legal review before the public launch.
+programs (in the Apps panel, the Store and Files). The owner closed the legal review on 2026-12-27 (grassfield ADR-0109).

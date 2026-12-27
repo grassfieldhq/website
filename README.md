@@ -5,8 +5,8 @@ operating system based on Arch Linux, planned as M6 of the master plan); Grassfi
 its first step. The roadmap chapter states what exists and what is planned, with no date. Next.js 16 (App Router), React 19, TypeScript,
 CSS Modules, exported as static files (`out/`): no server, any static host works.
 
-**Private until the public launch.** The Grassfield brief keeps everything private until the legal review (master
-prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
+**Not announced yet.** Crawlers are refused (`robots.txt`, `noindex`) until the owner opens the site. The legal review is closed (owner,
+2026-12-27, grassfield ADR-0109).
 
 ## Commands
 
@@ -28,8 +28,8 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 
 - Pages (`src/app/[lang]/`): home (Grassfield OS at a glance, then an index), `desktop/`, `apps/`, `security/`,
   `os/` (the flagship: the whole system, its layers, the roadmap, the name, today on Omarchy),
-  `tour/` (every capture), `download/`, `faq/`, `legal/` (the publisher from `publisher` in `src/lib/site.ts`, the host,
-  privacy, licences, marks); same paths in both languages. Each inner page opens on `PageHero` inside `PageShell`.
+  `tour/` (every capture), `download/`, `faq/`, `legal/` (publisher and host from `publisher` in `src/lib/site.ts`,
+  the site's privacy, what Grassfield Desktop sends and keeps, licences, marks); same paths in both languages. Each inner page opens on `PageHero` inside `PageShell`.
 - Addresses without a language (`src/app/(root)/`, `src/app/global-not-found.tsx`, `src/components/Doorway.tsx`): `/`,
   `/download`, `/tour`… go to the page in the browser's language, and any other address gets `404.html`, with the site's header
   and menu in the reader's language. Static assets cannot read the browser's language, so a short inline script does; without
@@ -81,7 +81,7 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 
 ## Before the public launch
 
-- [ ] Legal review done (owner), then set `robots` to allow, remove `noindex` in `src/app/[lang]/layout.tsx` and the
+- [ ] When the owner opens the site (the legal review is closed, 2026-12-27), set `robots` to allow, remove `noindex` in `src/app/[lang]/layout.tsx` and the
   `X-Robots-Tag` header in `public/_headers`.
 - [x] Domain: grassfield.site (owner decision of 2026-11-03), the default of `siteUrl` in `src/lib/site.ts`.
 - [x] Hosting: Cloudflare (owner decision of 2026-11-05), static files, with security headers (CSP, HSTS). See
