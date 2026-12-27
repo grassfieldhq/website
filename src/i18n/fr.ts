@@ -726,7 +726,7 @@ const fr = {
         "Les illustrations faites par Grassfield (symboles, pointeurs, fond d’écran) sont sous licence CC-BY-SA-4.0. Le logo est exclu : c’est la marque de son auteur, que chacun peut redistribuer sans la modifier avec Grassfield.",
         "Les polices Inter et Fraunces sont utilisées sous licence SIL Open Font License 1.1.",
         "Les images de l’écran montrent Grassfield dans une machine virtuelle, avec des personnes et des documents inventés.",
-        "Aucune licence n’est encore choisie pour le code de ce site : vous pouvez le lire sur GitHub, pas le réutiliser.",
+        "Le code de ce site est lui aussi sous licence MIT.",
         "Une grande partie du code et des dessins de Grassfield a été faite avec un assistant d’IA, Claude, sous la direction de son auteur.",
       ],
     },

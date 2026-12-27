@@ -176,4 +176,4 @@ It needs ImageMagick 7 (`magick`) and libavif (`avifenc`); `ffprobe` is optional
   Slots, their framing and the page features are in `src/lib/shots.ts`; feature names and descriptions in
   `shots.features` of `src/i18n/fr.ts` and `en.ts`.
 
-Assets and their licences: `NOTICE.md`.
+The code of this site is under the MIT licence (`LICENSE`). Assets and their licences: `NOTICE.md`.
