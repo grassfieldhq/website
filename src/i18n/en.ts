@@ -697,7 +697,7 @@ const en: Dict = {
         "Artwork made by Grassfield (symbols, cursors, wallpaper) is under CC-BY-SA-4.0. The Grassfield logo is excluded: it is its author's mark, which anyone may redistribute unmodified with Grassfield.",
         "The Inter and Fraunces fonts are used under the SIL Open Font License 1.1.",
         "Screenshots show Grassfield's development instance, with demonstration data.",
-        "No licence has been chosen yet for the code of this site.",
+        "This site's own code is under the MIT licence too.",
         "Much of Grassfield's code and drawings was made with an AI assistant, Claude, under its author's direction.",
       ],
     },

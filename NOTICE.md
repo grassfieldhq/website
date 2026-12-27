@@ -11,7 +11,8 @@
 | `public/shots/*` (AVIF, WebP, WebM, MP4) | Captures of the Grassfield development instance, demo data, produced by `scripts/shots.mjs` from a capture set (the current set: `grassfield/docs/audits/final-1.0/screenshots/scenarios`) | Grassfield project (see note) |
 | `public/og.png` | Rendered from this site by `scripts/og.mjs` | Grassfield project |
 
-The licence of this repository's own code is not decided yet (owner decision).
+This repository's own code is under the MIT licence (`LICENSE`; owner decision, 2026-12-27). It does not cover the files above, which keep
+the licence of their row.
 
 **The mark.** It belongs to the owner. Since 2026-12-27 anyone may redistribute it unmodified with Grassfield (`TRADEMARKS.md` and
 `packaging/licenses/grassfield-logo.txt` in the grassfield repository).
