@@ -494,7 +494,7 @@ const fr = {
     eyebrow: "Le nom",
     title: "De la terre aux idées.",
     body: "Grassfield vient des Grassfields, les hauts plateaux de l’Ouest du Cameroun : des collines posées sur une même ligne, la brume du matin, l’herbe haute et la lumière qui la traverse. Tout le reste vient de là : la Brume, la ligne d’horizon, le vert.",
-    legend: "Les deux reliefs de la marque Grassfield, lus comme une carte.",
+    legend: "Les deux collines de la marque Grassfield, lues comme une carte.",
   },
   pages: {
     desktop: { title: "Le bureau · Grassfield OS", description: "La capsule, la ligne d’horizon du Dock, la Vue d’ensemble, la Recherche, Le Fil et la Brume : le bureau Grassfield, première étape de Grassfield OS.", eyebrow: "Étape 1 · Le bureau", heading: "Le bureau.", lead: "Tout ce que vous voyez et touchez dans la journée, dessiné d’un seul tenant : barre de menus, Dock, fenêtres, Recherche, notifications." },

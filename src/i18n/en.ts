@@ -491,7 +491,7 @@ const en: Dict = {
     eyebrow: "The name",
     title: "From the earth to ideas.",
     body: "Grassfield comes from the Grassfields, the highlands of western Cameroon: hills resting on one line, the morning mist, tall grass and the light that goes through it. Everything else comes from there: the Mist, the horizon line, the green.",
-    legend: "The two reliefs of the Grassfield mark, read as a map.",
+    legend: "The two hills of the Grassfield mark, read as a map.",
   },
   pages: {
     desktop: { title: "The desktop · Grassfield OS", description: "The capsule, the Dock’s horizon line, the Overview, Search, the Feed and Mist: the Grassfield desktop, first step of Grassfield OS.", eyebrow: "Step 1 · The desktop", heading: "The desktop.", lead: "Everything you see and touch during the day, designed as one piece: menu bar, Dock, windows, Search, notifications." },

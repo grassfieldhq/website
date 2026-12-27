@@ -21,7 +21,7 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 | `npm run check` | all of the above, in order |
 | `node scripts/og.mjs` | re-render `public/og.png` from the built hero |
 | `node scripts/brand.mjs <grassfield-dir> [--check]` | bring the product's mark, icons, favicon and palette (`--gf-*`) into the site; `--check` exits 1 if the site drifted from the product |
-| `node scripts/contours.mjs` | redraw `public/contours.svg`, the contour map of the two reliefs |
+| `node scripts/contours.mjs` | redraw `public/contours.svg`, the contour map of the two hills |
 | `node scripts/shots.mjs <dir>` | turn a capture manifest into `public/shots/` and `src/lib/shots.generated.ts` (see Captures) |
 
 ## Layout
@@ -43,7 +43,7 @@ prompt §14). Crawlers are refused (`robots.txt`, `noindex`) until then.
 - Visual direction "Hauts plateaux" (the highlands): paper and ink by day, "night on the plateau" in dark and in
   `.stage` sections; headlines in Fraunces (OFL, optical size follows the size), the text in Inter (the Grassfield
   session font), accent lines in Fraunces italic in the field's green (`.grad`). The ground is a contour map of the
-  two reliefs of the mark (`public/contours.svg`, drawn by `scripts/contours.mjs`, applied as a CSS mask so it takes
+  two hills of the mark (`public/contours.svg`, drawn by `scripts/contours.mjs`, applied as a CSS mask so it takes
   the theme's colour: `.contours`). The real captures stand on the plateau's ridge (`Ridge`, the wallpaper's hills
   without their sky) as figures with captions. Signature: a headline's full stop is the sun in ochre (`Dot`). Sections
   run full bleed between hairlines; numbers are set like a survey's table; the statement lights up word by word
