@@ -550,6 +550,8 @@ const en: Dict = {
       { icon: "Activity", name: "Activity", body: "What runs on the computer, and what it uses. An app is stuck? Stop it here." },
       { icon: "Memos", name: "Memos", body: "Small papers in six colours, on the desktop. Quit the app: they come back next time." },
       { icon: "Screenshot", name: "Capture", body: "A picture or a video of the screen, then arrows, text or a blur to hide what is private." },
+      { icon: "Terminal", name: "Terminal", body: "Tabs, windows split in two, and colours that follow Light and Dark." },
+      { icon: "Connect", name: "Connect", body: "Your phone or another computer, over your own network: notifications, files, calls. No account, no cloud. Off until you turn it on." },
       { icon: null, name: "Sanaga and Notes", body: "The session’s web browser and notebook. They wear the same capsule and come with Grassfield Desktop." },
     ],
   },

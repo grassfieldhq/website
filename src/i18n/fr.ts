@@ -553,6 +553,8 @@ const fr = {
       { icon: "Activity", name: "Activité", body: "Ce qui tourne sur l’ordinateur, et ce que ça consomme. Une app bloquée ? Arrêtez-la ici." },
       { icon: "Memos", name: "Mémos", body: "Des petits papiers de six couleurs, posés sur le bureau. Fermez l’app : ils reviennent la prochaine fois." },
       { icon: "Screenshot", name: "Capture", body: "Une photo ou une vidéo de l’écran, puis des flèches, du texte ou un flou pour cacher ce qui est privé." },
+      { icon: "Terminal", name: "Terminal", body: "Des onglets, des fenêtres partagées en deux, et des couleurs qui suivent le clair et le sombre." },
+      { icon: "Connect", name: "Connect", body: "Votre téléphone ou un autre ordinateur, par votre propre réseau : notifications, fichiers, appels. Sans compte ni cloud. Éteint tant que vous ne l’allumez pas." },
       { icon: null, name: "Sanaga et Notes", body: "Le navigateur web et le carnet de notes de la session. Ils portent la même capsule et viennent avec Grassfield Desktop." },
     ] as { icon: string | null; name: string; body: string }[],
   },
