@@ -283,9 +283,13 @@ test("the header's language link keeps the same page", async ({ page }) => {
 test("⌘K search reaches a page, a FAQ answer and a captured scene", async ({ page }) => {
   await page.goto("/fr/");
   await hydrated(page);
-  await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Rechercher" });
-  await expect(dialog).toBeVisible();
+  // The page listens for the shortcut from its first effects, a moment after React has the buttons (hydrated()): a key
+  // pressed in between is nobody's, so it is pressed again, only while the dialog is still closed.
+  await expect(async () => {
+    if (!(await dialog.isVisible())) await page.keyboard.press("Control+k");
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass();
   const input = dialog.getByRole("combobox");
   await expect(input).toBeFocused();
   await input.fill("sécu");
