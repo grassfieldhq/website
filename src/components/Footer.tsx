@@ -1,6 +1,5 @@
 import type { Dict, Locale } from "@/i18n";
 import { otherLocale } from "@/i18n";
-import { publisher } from "@/lib/site";
 import { Mask } from "./Mask";
 import s from "./Sections.module.css";
 
@@ -49,7 +48,8 @@ export function Footer({ t, nav, lang, path = "", privacy, tour }: { t: Dict["fo
           <nav aria-label={t.cols.about}>
             <h2>{t.cols.about}</h2>
             <a href={`${home}legal/`}>{t.cols.legal}</a>
-            {publisher && <a href={`${home}legal/#contact`}>{t.cols.contact}</a>}
+            <a href={`${home}legal/#desktop`}>{t.cols.privacy}</a>
+            <a href={`${home}legal/#contact`}>{t.cols.contact}</a>
             {t.licences.map((l) => (
               <span key={l}>{l}</span>
             ))}

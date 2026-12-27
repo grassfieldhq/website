@@ -13,6 +13,10 @@
 
 The licence of this repository's own code is not decided yet (owner decision).
 
+**The mark.** It belongs to the owner. Since 2026-12-27 anyone may redistribute it unmodified with Grassfield (`TRADEMARKS.md` and
+`packaging/licenses/grassfield-logo.txt` in the grassfield repository).
+
 **Captures and third-party names.** The captures show the Grassfield session with demonstration data (files, people,
 notifications and versions are made up). They also show third-party application icons and names (for example in the
-Dock, the Apps view, Files and Search). This needs the legal review before the public launch.
+Dock, the Apps view, Files and Search). The owner closed the legal review on 2026-12-27 (grassfield ADR-0109); these captures stay until
+new ones of the present direction replace them.
