@@ -20,25 +20,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-71d55ff763-960.avif"
+        "src": "/shots/desktop-dark-af969536e4-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-71d55ff763-1600.avif"
+        "src": "/shots/desktop-dark-af969536e4-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-dark-71d55ff763-2880.avif"
+        "src": "/shots/desktop-dark-af969536e4-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-199a9e5569-960.webp"
+        "src": "/shots/desktop-dark-907bc2bce8-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-199a9e5569-1600.webp"
+        "src": "/shots/desktop-dark-907bc2bce8-1600.webp"
       }
     ]
   },
@@ -60,25 +60,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-cb12b1a89a-960.avif"
+        "src": "/shots/desktop-dark-7a798a5371-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-cb12b1a89a-1600.avif"
+        "src": "/shots/desktop-dark-7a798a5371-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-dark-cb12b1a89a-2880.avif"
+        "src": "/shots/desktop-dark-7a798a5371-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-dark-68895bb6a2-960.webp"
+        "src": "/shots/desktop-dark-6ccaf17b19-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-dark-68895bb6a2-1600.webp"
+        "src": "/shots/desktop-dark-6ccaf17b19-1600.webp"
       }
     ]
   },
@@ -100,25 +100,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-light-1c11ad92d3-960.avif"
+        "src": "/shots/desktop-light-5d4791322f-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-light-1c11ad92d3-1600.avif"
+        "src": "/shots/desktop-light-5d4791322f-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-light-1c11ad92d3-2880.avif"
+        "src": "/shots/desktop-light-5d4791322f-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-light-0fe7414012-960.webp"
+        "src": "/shots/desktop-light-264aa809fe-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-light-0fe7414012-1600.webp"
+        "src": "/shots/desktop-light-264aa809fe-1600.webp"
       }
     ]
   },
@@ -140,25 +140,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/desktop-light-f89b3498dc-960.avif"
+        "src": "/shots/desktop-light-61a481482b-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-light-f89b3498dc-1600.avif"
+        "src": "/shots/desktop-light-61a481482b-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/desktop-light-f89b3498dc-2880.avif"
+        "src": "/shots/desktop-light-61a481482b-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/desktop-light-dfcf7aebb3-960.webp"
+        "src": "/shots/desktop-light-2786ca2364-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/desktop-light-dfcf7aebb3-1600.webp"
+        "src": "/shots/desktop-light-2786ca2364-1600.webp"
       }
     ]
   },
@@ -171,8 +171,8 @@ export const shotData: readonly ShotData[] = [
     "feature": "widgets",
     "parent": null,
     "title": "Des widgets sur le bureau",
-    "caption": "L’horloge, le calendrier et la batterie, là où vous les posez.",
-    "alt": "Le bureau Grassfield avec trois widgets en Brume : une horloge, un calendrier et la batterie.",
+    "caption": "L’horloge, le calendrier et l’activité de l’ordinateur, là où vous les posez.",
+    "alt": "Le bureau Grassfield avec trois widgets en Brume : une horloge, un calendrier et l’activité de l’ordinateur.",
     "demo": true,
     "width": 2880,
     "height": 1800,
@@ -180,25 +180,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/widgets-dark-cf85c19938-960.avif"
+        "src": "/shots/widgets-dark-2b69fe7188-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/widgets-dark-cf85c19938-1600.avif"
+        "src": "/shots/widgets-dark-2b69fe7188-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/widgets-dark-cf85c19938-2880.avif"
+        "src": "/shots/widgets-dark-2b69fe7188-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/widgets-dark-779e812b98-960.webp"
+        "src": "/shots/widgets-dark-6fe2ab6afe-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/widgets-dark-779e812b98-1600.webp"
+        "src": "/shots/widgets-dark-6fe2ab6afe-1600.webp"
       }
     ]
   },
@@ -220,25 +220,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/menubar-app-menu-dark-f06476aea4-960.avif"
+        "src": "/shots/menubar-app-menu-dark-718b8aa5da-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-app-menu-dark-f06476aea4-1600.avif"
+        "src": "/shots/menubar-app-menu-dark-718b8aa5da-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/menubar-app-menu-dark-f06476aea4-2880.avif"
+        "src": "/shots/menubar-app-menu-dark-718b8aa5da-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/menubar-app-menu-dark-0ce369398a-960.webp"
+        "src": "/shots/menubar-app-menu-dark-5d073b2867-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-app-menu-dark-0ce369398a-1600.webp"
+        "src": "/shots/menubar-app-menu-dark-5d073b2867-1600.webp"
       }
     ]
   },
@@ -260,25 +260,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/menubar-app-menu-dark-761f0c8049-960.avif"
+        "src": "/shots/menubar-app-menu-dark-4c8a856458-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-app-menu-dark-761f0c8049-1600.avif"
+        "src": "/shots/menubar-app-menu-dark-4c8a856458-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/menubar-app-menu-dark-761f0c8049-2880.avif"
+        "src": "/shots/menubar-app-menu-dark-4c8a856458-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/menubar-app-menu-dark-345a64ce59-960.webp"
+        "src": "/shots/menubar-app-menu-dark-3ef1c2d8c5-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-app-menu-dark-345a64ce59-1600.webp"
+        "src": "/shots/menubar-app-menu-dark-3ef1c2d8c5-1600.webp"
       }
     ]
   },
@@ -300,25 +300,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/menubar-system-menu-dark-fd979f16b2-960.avif"
+        "src": "/shots/menubar-system-menu-dark-4af018e677-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-system-menu-dark-fd979f16b2-1600.avif"
+        "src": "/shots/menubar-system-menu-dark-4af018e677-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/menubar-system-menu-dark-fd979f16b2-2880.avif"
+        "src": "/shots/menubar-system-menu-dark-4af018e677-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/menubar-system-menu-dark-2f7c298a5f-960.webp"
+        "src": "/shots/menubar-system-menu-dark-d1ebf889d9-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-system-menu-dark-2f7c298a5f-1600.webp"
+        "src": "/shots/menubar-system-menu-dark-d1ebf889d9-1600.webp"
       }
     ]
   },
@@ -340,25 +340,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/menubar-system-menu-dark-e6072b0f44-960.avif"
+        "src": "/shots/menubar-system-menu-dark-2ceea20317-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-system-menu-dark-e6072b0f44-1600.avif"
+        "src": "/shots/menubar-system-menu-dark-2ceea20317-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/menubar-system-menu-dark-e6072b0f44-2880.avif"
+        "src": "/shots/menubar-system-menu-dark-2ceea20317-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/menubar-system-menu-dark-3a66b65b6a-960.webp"
+        "src": "/shots/menubar-system-menu-dark-4629ba9a85-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/menubar-system-menu-dark-3a66b65b6a-1600.webp"
+        "src": "/shots/menubar-system-menu-dark-4629ba9a85-1600.webp"
       }
     ]
   },
@@ -380,25 +380,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/dock-folder-dark-796f294908-960.avif"
+        "src": "/shots/dock-folder-dark-93c0d49349-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/dock-folder-dark-796f294908-1600.avif"
+        "src": "/shots/dock-folder-dark-93c0d49349-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/dock-folder-dark-796f294908-2880.avif"
+        "src": "/shots/dock-folder-dark-93c0d49349-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/dock-folder-dark-35e1c9781d-960.webp"
+        "src": "/shots/dock-folder-dark-f90c42369f-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/dock-folder-dark-35e1c9781d-1600.webp"
+        "src": "/shots/dock-folder-dark-f90c42369f-1600.webp"
       }
     ]
   },
@@ -412,7 +412,7 @@ export const shotData: readonly ShotData[] = [
     "parent": null,
     "title": "Réglages rapides",
     "caption": "Un clic en haut à droite. Les niveaux sont dessinés comme la ligne d’horizon.",
-    "alt": "Le panneau Réglages rapides ouvert en haut à droite, avec Wi-Fi, Bluetooth, Calme, l’apparence, la luminosité et le son.",
+    "alt": "Le panneau Réglages rapides ouvert en haut à droite, avec le réseau, Calme, l’apparence, les Plateaux et le son.",
     "demo": true,
     "width": 2880,
     "height": 1800,
@@ -420,25 +420,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/controlcenter-dark-5f4e4dd589-960.avif"
+        "src": "/shots/controlcenter-dark-9d5892f7b2-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/controlcenter-dark-5f4e4dd589-1600.avif"
+        "src": "/shots/controlcenter-dark-9d5892f7b2-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/controlcenter-dark-5f4e4dd589-2880.avif"
+        "src": "/shots/controlcenter-dark-9d5892f7b2-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/controlcenter-dark-82f0f61666-960.webp"
+        "src": "/shots/controlcenter-dark-e1b57fd53f-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/controlcenter-dark-82f0f61666-1600.webp"
+        "src": "/shots/controlcenter-dark-e1b57fd53f-1600.webp"
       }
     ]
   },
@@ -452,7 +452,7 @@ export const shotData: readonly ShotData[] = [
     "parent": null,
     "title": "Quick Settings",
     "caption": "One click at the top right. Levels are drawn like the horizon line.",
-    "alt": "The Quick Settings panel open at the top right, with Wi-Fi, Bluetooth, Calm, appearance, brightness and sound.",
+    "alt": "The Quick Settings panel open at the top right, with the network, Calm, appearance, Plateaus and sound.",
     "demo": true,
     "width": 2880,
     "height": 1800,
@@ -460,25 +460,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/controlcenter-dark-aab05958f4-960.avif"
+        "src": "/shots/controlcenter-dark-0f845627c7-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/controlcenter-dark-aab05958f4-1600.avif"
+        "src": "/shots/controlcenter-dark-0f845627c7-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/controlcenter-dark-aab05958f4-2880.avif"
+        "src": "/shots/controlcenter-dark-0f845627c7-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/controlcenter-dark-e3c6924cd0-960.webp"
+        "src": "/shots/controlcenter-dark-9a1c39d8c0-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/controlcenter-dark-e3c6924cd0-1600.webp"
+        "src": "/shots/controlcenter-dark-9a1c39d8c0-1600.webp"
       }
     ]
   },
@@ -500,25 +500,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/search-dark-c24653f4c0-960.avif"
+        "src": "/shots/search-dark-7f10fb2565-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/search-dark-c24653f4c0-1600.avif"
+        "src": "/shots/search-dark-7f10fb2565-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/search-dark-c24653f4c0-2880.avif"
+        "src": "/shots/search-dark-7f10fb2565-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/search-dark-3246207a22-960.webp"
+        "src": "/shots/search-dark-6b13214fcb-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/search-dark-3246207a22-1600.webp"
+        "src": "/shots/search-dark-6b13214fcb-1600.webp"
       }
     ]
   },
@@ -540,25 +540,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/search-dark-42b3b7f73a-960.avif"
+        "src": "/shots/search-dark-bc6d4bae07-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/search-dark-42b3b7f73a-1600.avif"
+        "src": "/shots/search-dark-bc6d4bae07-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/search-dark-42b3b7f73a-2880.avif"
+        "src": "/shots/search-dark-bc6d4bae07-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/search-dark-e717272020-960.webp"
+        "src": "/shots/search-dark-488cc73b59-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/search-dark-e717272020-1600.webp"
+        "src": "/shots/search-dark-488cc73b59-1600.webp"
       }
     ]
   },
@@ -580,25 +580,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/overview-dark-53399aa7ca-960.avif"
+        "src": "/shots/overview-dark-fd15c3175a-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/overview-dark-53399aa7ca-1600.avif"
+        "src": "/shots/overview-dark-fd15c3175a-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/overview-dark-53399aa7ca-2880.avif"
+        "src": "/shots/overview-dark-fd15c3175a-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/overview-dark-5edb3f0f59-960.webp"
+        "src": "/shots/overview-dark-129f0cebdb-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/overview-dark-5edb3f0f59-1600.webp"
+        "src": "/shots/overview-dark-129f0cebdb-1600.webp"
       }
     ]
   },
@@ -620,25 +620,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/overview-dark-8408e3be73-960.avif"
+        "src": "/shots/overview-dark-a0a0431a67-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/overview-dark-8408e3be73-1600.avif"
+        "src": "/shots/overview-dark-a0a0431a67-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/overview-dark-8408e3be73-2880.avif"
+        "src": "/shots/overview-dark-a0a0431a67-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/overview-dark-324b2ad784-960.webp"
+        "src": "/shots/overview-dark-fe36446da1-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/overview-dark-324b2ad784-1600.webp"
+        "src": "/shots/overview-dark-fe36446da1-1600.webp"
       }
     ]
   },
@@ -660,25 +660,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/tiling-menu-dark-01d11e75ac-960.avif"
+        "src": "/shots/tiling-menu-dark-4c2b2f4232-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-menu-dark-01d11e75ac-1600.avif"
+        "src": "/shots/tiling-menu-dark-4c2b2f4232-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/tiling-menu-dark-01d11e75ac-2880.avif"
+        "src": "/shots/tiling-menu-dark-4c2b2f4232-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/tiling-menu-dark-455e7efdc6-960.webp"
+        "src": "/shots/tiling-menu-dark-e4b3302274-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-menu-dark-455e7efdc6-1600.webp"
+        "src": "/shots/tiling-menu-dark-e4b3302274-1600.webp"
       }
     ]
   },
@@ -700,25 +700,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/tiling-menu-dark-bd61fef751-960.avif"
+        "src": "/shots/tiling-menu-dark-45fd1ef1b6-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-menu-dark-bd61fef751-1600.avif"
+        "src": "/shots/tiling-menu-dark-45fd1ef1b6-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/tiling-menu-dark-bd61fef751-2880.avif"
+        "src": "/shots/tiling-menu-dark-45fd1ef1b6-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/tiling-menu-dark-7d83c8aba9-960.webp"
+        "src": "/shots/tiling-menu-dark-3608963d24-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-menu-dark-7d83c8aba9-1600.webp"
+        "src": "/shots/tiling-menu-dark-3608963d24-1600.webp"
       }
     ]
   },
@@ -740,25 +740,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/tiling-dark-fd90bfec4b-960.avif"
+        "src": "/shots/tiling-dark-f5d085f522-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-dark-fd90bfec4b-1600.avif"
+        "src": "/shots/tiling-dark-f5d085f522-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/tiling-dark-fd90bfec4b-2880.avif"
+        "src": "/shots/tiling-dark-f5d085f522-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/tiling-dark-190326f5ff-960.webp"
+        "src": "/shots/tiling-dark-a7c55178e1-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-dark-190326f5ff-1600.webp"
+        "src": "/shots/tiling-dark-a7c55178e1-1600.webp"
       }
     ]
   },
@@ -780,25 +780,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/tiling-dark-38db8568f0-960.avif"
+        "src": "/shots/tiling-dark-922df40e36-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-dark-38db8568f0-1600.avif"
+        "src": "/shots/tiling-dark-922df40e36-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/tiling-dark-38db8568f0-2880.avif"
+        "src": "/shots/tiling-dark-922df40e36-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/tiling-dark-3cb81e42bd-960.webp"
+        "src": "/shots/tiling-dark-785bfefe75-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/tiling-dark-3cb81e42bd-1600.webp"
+        "src": "/shots/tiling-dark-785bfefe75-1600.webp"
       }
     ]
   },
@@ -820,25 +820,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/files-columns-dark-571d5a61b8-960.avif"
+        "src": "/shots/files-columns-dark-2922db8fba-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/files-columns-dark-571d5a61b8-1600.avif"
+        "src": "/shots/files-columns-dark-2922db8fba-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/files-columns-dark-571d5a61b8-2880.avif"
+        "src": "/shots/files-columns-dark-2922db8fba-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/files-columns-dark-e2e6974f02-960.webp"
+        "src": "/shots/files-columns-dark-a7a2e35c30-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/files-columns-dark-e2e6974f02-1600.webp"
+        "src": "/shots/files-columns-dark-a7a2e35c30-1600.webp"
       }
     ]
   },
@@ -860,25 +860,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/files-columns-dark-6072f6276b-960.avif"
+        "src": "/shots/files-columns-dark-7928a511d2-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/files-columns-dark-6072f6276b-1600.avif"
+        "src": "/shots/files-columns-dark-7928a511d2-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/files-columns-dark-6072f6276b-2880.avif"
+        "src": "/shots/files-columns-dark-7928a511d2-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/files-columns-dark-e3900fe236-960.webp"
+        "src": "/shots/files-columns-dark-e1c6759cff-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/files-columns-dark-e3900fe236-1600.webp"
+        "src": "/shots/files-columns-dark-e1c6759cff-1600.webp"
       }
     ]
   },
@@ -900,25 +900,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/files-gallery-dark-bea549a2b5-960.avif"
+        "src": "/shots/files-gallery-dark-bc51987ceb-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/files-gallery-dark-bea549a2b5-1600.avif"
+        "src": "/shots/files-gallery-dark-bc51987ceb-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/files-gallery-dark-bea549a2b5-2880.avif"
+        "src": "/shots/files-gallery-dark-bc51987ceb-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/files-gallery-dark-f57f4d86e5-960.webp"
+        "src": "/shots/files-gallery-dark-edf501207d-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/files-gallery-dark-f57f4d86e5-1600.webp"
+        "src": "/shots/files-gallery-dark-edf501207d-1600.webp"
       }
     ]
   },
@@ -940,25 +940,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/files-gallery-dark-643ccdb39a-960.avif"
+        "src": "/shots/files-gallery-dark-21c41fa7da-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/files-gallery-dark-643ccdb39a-1600.avif"
+        "src": "/shots/files-gallery-dark-21c41fa7da-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/files-gallery-dark-643ccdb39a-2880.avif"
+        "src": "/shots/files-gallery-dark-21c41fa7da-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/files-gallery-dark-a42aa1d46c-960.webp"
+        "src": "/shots/files-gallery-dark-8fe34e3b55-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/files-gallery-dark-a42aa1d46c-1600.webp"
+        "src": "/shots/files-gallery-dark-8fe34e3b55-1600.webp"
       }
     ]
   },
@@ -980,25 +980,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/files-glance-dark-30849d59b4-960.avif"
+        "src": "/shots/files-glance-dark-9225ed2cb0-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/files-glance-dark-30849d59b4-1600.avif"
+        "src": "/shots/files-glance-dark-9225ed2cb0-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/files-glance-dark-30849d59b4-2880.avif"
+        "src": "/shots/files-glance-dark-9225ed2cb0-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/files-glance-dark-f1717af378-960.webp"
+        "src": "/shots/files-glance-dark-c4dbb6f36d-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/files-glance-dark-f1717af378-1600.webp"
+        "src": "/shots/files-glance-dark-c4dbb6f36d-1600.webp"
       }
     ]
   },
@@ -1020,25 +1020,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/files-glance-dark-fc679ccb1b-960.avif"
+        "src": "/shots/files-glance-dark-130efdf0c8-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/files-glance-dark-fc679ccb1b-1600.avif"
+        "src": "/shots/files-glance-dark-130efdf0c8-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/files-glance-dark-fc679ccb1b-2880.avif"
+        "src": "/shots/files-glance-dark-130efdf0c8-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/files-glance-dark-4769027c40-960.webp"
+        "src": "/shots/files-glance-dark-bad4e757e2-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/files-glance-dark-4769027c40-1600.webp"
+        "src": "/shots/files-glance-dark-bad4e757e2-1600.webp"
       }
     ]
   },
@@ -1060,25 +1060,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-appearance-dark-0b589d035c-960.avif"
+        "src": "/shots/settings-appearance-dark-e210d247ad-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-appearance-dark-0b589d035c-1600.avif"
+        "src": "/shots/settings-appearance-dark-e210d247ad-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-appearance-dark-0b589d035c-2880.avif"
+        "src": "/shots/settings-appearance-dark-e210d247ad-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-appearance-dark-5db57c11ac-960.webp"
+        "src": "/shots/settings-appearance-dark-e4428c26cb-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-appearance-dark-5db57c11ac-1600.webp"
+        "src": "/shots/settings-appearance-dark-e4428c26cb-1600.webp"
       }
     ]
   },
@@ -1100,25 +1100,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-appearance-dark-aee620b543-960.avif"
+        "src": "/shots/settings-appearance-dark-e711b1dff4-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-appearance-dark-aee620b543-1600.avif"
+        "src": "/shots/settings-appearance-dark-e711b1dff4-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-appearance-dark-aee620b543-2880.avif"
+        "src": "/shots/settings-appearance-dark-e711b1dff4-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-appearance-dark-e7605fda4a-960.webp"
+        "src": "/shots/settings-appearance-dark-272d020e8c-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-appearance-dark-e7605fda4a-1600.webp"
+        "src": "/shots/settings-appearance-dark-272d020e8c-1600.webp"
       }
     ]
   },
@@ -1140,25 +1140,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-appearance-light-553238e55b-960.avif"
+        "src": "/shots/settings-appearance-light-e7afe510df-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-appearance-light-553238e55b-1600.avif"
+        "src": "/shots/settings-appearance-light-e7afe510df-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-appearance-light-553238e55b-2880.avif"
+        "src": "/shots/settings-appearance-light-e7afe510df-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-appearance-light-15ced82083-960.webp"
+        "src": "/shots/settings-appearance-light-5cf87af85b-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-appearance-light-15ced82083-1600.webp"
+        "src": "/shots/settings-appearance-light-5cf87af85b-1600.webp"
       }
     ]
   },
@@ -1180,25 +1180,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-dock-dark-8329b0f92b-960.avif"
+        "src": "/shots/settings-dock-dark-7fbdddd99b-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-dock-dark-8329b0f92b-1600.avif"
+        "src": "/shots/settings-dock-dark-7fbdddd99b-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-dock-dark-8329b0f92b-2880.avif"
+        "src": "/shots/settings-dock-dark-7fbdddd99b-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-dock-dark-c7d4dd7c50-960.webp"
+        "src": "/shots/settings-dock-dark-811d4ee055-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-dock-dark-c7d4dd7c50-1600.webp"
+        "src": "/shots/settings-dock-dark-811d4ee055-1600.webp"
       }
     ]
   },
@@ -1220,25 +1220,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-users-dark-a27bc19a5a-960.avif"
+        "src": "/shots/settings-users-dark-f39698331f-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-users-dark-a27bc19a5a-1600.avif"
+        "src": "/shots/settings-users-dark-f39698331f-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-users-dark-a27bc19a5a-2880.avif"
+        "src": "/shots/settings-users-dark-f39698331f-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-users-dark-7caece460d-960.webp"
+        "src": "/shots/settings-users-dark-149f89b4ea-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-users-dark-7caece460d-1600.webp"
+        "src": "/shots/settings-users-dark-149f89b4ea-1600.webp"
       }
     ]
   },
@@ -1260,25 +1260,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-accessibility-dark-66458d9a89-960.avif"
+        "src": "/shots/settings-accessibility-dark-8dbfe534ad-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-accessibility-dark-66458d9a89-1600.avif"
+        "src": "/shots/settings-accessibility-dark-8dbfe534ad-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-accessibility-dark-66458d9a89-2880.avif"
+        "src": "/shots/settings-accessibility-dark-8dbfe534ad-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-accessibility-dark-f5e6e768ef-960.webp"
+        "src": "/shots/settings-accessibility-dark-1763094c44-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-accessibility-dark-f5e6e768ef-1600.webp"
+        "src": "/shots/settings-accessibility-dark-1763094c44-1600.webp"
       }
     ]
   },
@@ -1300,25 +1300,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/settings-updates-dark-0d72cb705b-960.avif"
+        "src": "/shots/settings-updates-dark-bed744db89-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-updates-dark-0d72cb705b-1600.avif"
+        "src": "/shots/settings-updates-dark-bed744db89-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/settings-updates-dark-0d72cb705b-2880.avif"
+        "src": "/shots/settings-updates-dark-bed744db89-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/settings-updates-dark-cd44be33e1-960.webp"
+        "src": "/shots/settings-updates-dark-4e255a1580-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/settings-updates-dark-cd44be33e1-1600.webp"
+        "src": "/shots/settings-updates-dark-4e255a1580-1600.webp"
       }
     ]
   },
@@ -1340,25 +1340,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/preview-pdf-dark-a41bf5602f-960.avif"
+        "src": "/shots/preview-pdf-dark-1f050b16d9-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-pdf-dark-a41bf5602f-1600.avif"
+        "src": "/shots/preview-pdf-dark-1f050b16d9-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/preview-pdf-dark-a41bf5602f-2880.avif"
+        "src": "/shots/preview-pdf-dark-1f050b16d9-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/preview-pdf-dark-5b1b911f14-960.webp"
+        "src": "/shots/preview-pdf-dark-8974ab087b-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-pdf-dark-5b1b911f14-1600.webp"
+        "src": "/shots/preview-pdf-dark-8974ab087b-1600.webp"
       }
     ]
   },
@@ -1380,25 +1380,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/preview-pdf-dark-d84a97d5d4-960.avif"
+        "src": "/shots/preview-pdf-dark-27598cb0c4-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-pdf-dark-d84a97d5d4-1600.avif"
+        "src": "/shots/preview-pdf-dark-27598cb0c4-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/preview-pdf-dark-d84a97d5d4-2880.avif"
+        "src": "/shots/preview-pdf-dark-27598cb0c4-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/preview-pdf-dark-fc879620fe-960.webp"
+        "src": "/shots/preview-pdf-dark-82449e2b96-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-pdf-dark-fc879620fe-1600.webp"
+        "src": "/shots/preview-pdf-dark-82449e2b96-1600.webp"
       }
     ]
   },
@@ -1420,25 +1420,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/preview-image-dark-b5d3eed168-960.avif"
+        "src": "/shots/preview-image-dark-157355c394-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-image-dark-b5d3eed168-1600.avif"
+        "src": "/shots/preview-image-dark-157355c394-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/preview-image-dark-b5d3eed168-2880.avif"
+        "src": "/shots/preview-image-dark-157355c394-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/preview-image-dark-110a8bc17a-960.webp"
+        "src": "/shots/preview-image-dark-921af54474-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-image-dark-110a8bc17a-1600.webp"
+        "src": "/shots/preview-image-dark-921af54474-1600.webp"
       }
     ]
   },
@@ -1460,25 +1460,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/preview-image-dark-55770bfbdd-960.avif"
+        "src": "/shots/preview-image-dark-09de936cb8-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-image-dark-55770bfbdd-1600.avif"
+        "src": "/shots/preview-image-dark-09de936cb8-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/preview-image-dark-55770bfbdd-2880.avif"
+        "src": "/shots/preview-image-dark-09de936cb8-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/preview-image-dark-453a6d6bbd-960.webp"
+        "src": "/shots/preview-image-dark-f749bfb782-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/preview-image-dark-453a6d6bbd-1600.webp"
+        "src": "/shots/preview-image-dark-f749bfb782-1600.webp"
       }
     ]
   },
@@ -1500,25 +1500,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/memos-dark-fbc1e1f5f6-960.avif"
+        "src": "/shots/memos-dark-e9714c6acc-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/memos-dark-fbc1e1f5f6-1600.avif"
+        "src": "/shots/memos-dark-e9714c6acc-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/memos-dark-fbc1e1f5f6-2880.avif"
+        "src": "/shots/memos-dark-e9714c6acc-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/memos-dark-720e1a4109-960.webp"
+        "src": "/shots/memos-dark-ba4edf67f5-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/memos-dark-720e1a4109-1600.webp"
+        "src": "/shots/memos-dark-ba4edf67f5-1600.webp"
       }
     ]
   },
@@ -1540,25 +1540,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/shortcuts-dark-f5f394b047-960.avif"
+        "src": "/shots/shortcuts-dark-411c98f6a9-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/shortcuts-dark-f5f394b047-1600.avif"
+        "src": "/shots/shortcuts-dark-411c98f6a9-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/shortcuts-dark-f5f394b047-2880.avif"
+        "src": "/shots/shortcuts-dark-411c98f6a9-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/shortcuts-dark-dfcea23fca-960.webp"
+        "src": "/shots/shortcuts-dark-b15d472834-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/shortcuts-dark-dfcea23fca-1600.webp"
+        "src": "/shots/shortcuts-dark-b15d472834-1600.webp"
       }
     ]
   },
@@ -1580,25 +1580,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/lock-dark-d9335ddf5a-960.avif"
+        "src": "/shots/lock-dark-8b4e8f1bfb-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/lock-dark-d9335ddf5a-1600.avif"
+        "src": "/shots/lock-dark-8b4e8f1bfb-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/lock-dark-d9335ddf5a-2880.avif"
+        "src": "/shots/lock-dark-8b4e8f1bfb-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/lock-dark-8dd5c7b8e7-960.webp"
+        "src": "/shots/lock-dark-9cfe811aab-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/lock-dark-8dd5c7b8e7-1600.webp"
+        "src": "/shots/lock-dark-9cfe811aab-1600.webp"
       }
     ]
   },
@@ -1620,25 +1620,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 960,
-        "src": "/shots/lock-dark-13a8084112-960.avif"
+        "src": "/shots/lock-dark-7908e223f1-960.avif"
       },
       {
         "w": 1600,
-        "src": "/shots/lock-dark-13a8084112-1600.avif"
+        "src": "/shots/lock-dark-7908e223f1-1600.avif"
       },
       {
         "w": 2880,
-        "src": "/shots/lock-dark-13a8084112-2880.avif"
+        "src": "/shots/lock-dark-7908e223f1-2880.avif"
       }
     ],
     "webp": [
       {
         "w": 960,
-        "src": "/shots/lock-dark-2651b05c4a-960.webp"
+        "src": "/shots/lock-dark-b87f742d5b-960.webp"
       },
       {
         "w": 1600,
-        "src": "/shots/lock-dark-2651b05c4a-1600.webp"
+        "src": "/shots/lock-dark-b87f742d5b-1600.webp"
       }
     ]
   },
@@ -1654,31 +1654,31 @@ export const shotData: readonly ShotData[] = [
     "caption": "Le trait s’épaissit sous l’app ouverte.",
     "alt": "Le Dock de près : des icônes posées sur une ligne blanche, plus épaisse sous Fichiers.",
     "demo": true,
-    "width": 1000,
+    "width": 1240,
     "height": 420,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-dark-24d68bba16-480.avif"
+        "src": "/shots/detail-dock-dark-5413a2a5ca-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-dark-24d68bba16-960.avif"
+        "src": "/shots/detail-dock-dark-5413a2a5ca-960.avif"
       },
       {
-        "w": 1000,
-        "src": "/shots/detail-dock-dark-24d68bba16-1000.avif"
+        "w": 1240,
+        "src": "/shots/detail-dock-dark-5413a2a5ca-1240.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-dark-8d772e6b43-480.webp"
+        "src": "/shots/detail-dock-dark-2ec16fc72d-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-dark-8d772e6b43-960.webp"
+        "src": "/shots/detail-dock-dark-2ec16fc72d-960.webp"
       }
     ]
   },
@@ -1694,31 +1694,31 @@ export const shotData: readonly ShotData[] = [
     "caption": "The line thickens under the open app.",
     "alt": "The Dock up close: icons resting on a white line, thicker under Files.",
     "demo": true,
-    "width": 1000,
+    "width": 1240,
     "height": 420,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-dark-3fd3dacbba-480.avif"
+        "src": "/shots/detail-dock-dark-9d057e7080-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-dark-3fd3dacbba-960.avif"
+        "src": "/shots/detail-dock-dark-9d057e7080-960.avif"
       },
       {
-        "w": 1000,
-        "src": "/shots/detail-dock-dark-3fd3dacbba-1000.avif"
+        "w": 1240,
+        "src": "/shots/detail-dock-dark-9d057e7080-1240.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-dark-65e57af891-480.webp"
+        "src": "/shots/detail-dock-dark-5fc6989973-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-dark-65e57af891-960.webp"
+        "src": "/shots/detail-dock-dark-5fc6989973-960.webp"
       }
     ]
   },
@@ -1734,31 +1734,31 @@ export const shotData: readonly ShotData[] = [
     "caption": "Le trait s’épaissit sous l’app ouverte.",
     "alt": "Le Dock de près : des icônes posées sur une ligne blanche, plus épaisse sous Fichiers.",
     "demo": true,
-    "width": 1000,
+    "width": 1240,
     "height": 420,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-light-6aae8b1d97-480.avif"
+        "src": "/shots/detail-dock-light-de95257ca0-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-light-6aae8b1d97-960.avif"
+        "src": "/shots/detail-dock-light-de95257ca0-960.avif"
       },
       {
-        "w": 1000,
-        "src": "/shots/detail-dock-light-6aae8b1d97-1000.avif"
+        "w": 1240,
+        "src": "/shots/detail-dock-light-de95257ca0-1240.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-light-e4b116bb96-480.webp"
+        "src": "/shots/detail-dock-light-411cbe0d28-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-light-e4b116bb96-960.webp"
+        "src": "/shots/detail-dock-light-411cbe0d28-960.webp"
       }
     ]
   },
@@ -1774,31 +1774,31 @@ export const shotData: readonly ShotData[] = [
     "caption": "The line thickens under the open app.",
     "alt": "The Dock up close: icons resting on a white line, thicker under Files.",
     "demo": true,
-    "width": 1000,
+    "width": 1240,
     "height": 420,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-light-dcb9d5c98f-480.avif"
+        "src": "/shots/detail-dock-light-6e901cbeb8-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-light-dcb9d5c98f-960.avif"
+        "src": "/shots/detail-dock-light-6e901cbeb8-960.avif"
       },
       {
-        "w": 1000,
-        "src": "/shots/detail-dock-light-dcb9d5c98f-1000.avif"
+        "w": 1240,
+        "src": "/shots/detail-dock-light-6e901cbeb8-1240.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-dock-light-930a18b44b-480.webp"
+        "src": "/shots/detail-dock-light-7b02990826-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-dock-light-930a18b44b-960.webp"
+        "src": "/shots/detail-dock-light-7b02990826-960.webp"
       }
     ]
   },
@@ -1820,25 +1820,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-menus-dark-75f53d4ae7-480.avif"
+        "src": "/shots/detail-menus-dark-4a19ff618a-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-menus-dark-75f53d4ae7-960.avif"
+        "src": "/shots/detail-menus-dark-4a19ff618a-960.avif"
       },
       {
         "w": 1040,
-        "src": "/shots/detail-menus-dark-75f53d4ae7-1040.avif"
+        "src": "/shots/detail-menus-dark-4a19ff618a-1040.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-menus-dark-f6d06ddab6-480.webp"
+        "src": "/shots/detail-menus-dark-01bdb594e9-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-menus-dark-f6d06ddab6-960.webp"
+        "src": "/shots/detail-menus-dark-01bdb594e9-960.webp"
       }
     ]
   },
@@ -1860,25 +1860,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-menus-dark-8468ac4ae6-480.avif"
+        "src": "/shots/detail-menus-dark-22775f261e-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-menus-dark-8468ac4ae6-960.avif"
+        "src": "/shots/detail-menus-dark-22775f261e-960.avif"
       },
       {
         "w": 1040,
-        "src": "/shots/detail-menus-dark-8468ac4ae6-1040.avif"
+        "src": "/shots/detail-menus-dark-22775f261e-1040.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-menus-dark-2abc7f56f8-480.webp"
+        "src": "/shots/detail-menus-dark-18ac0be1ea-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-menus-dark-2abc7f56f8-960.webp"
+        "src": "/shots/detail-menus-dark-18ac0be1ea-960.webp"
       }
     ]
   },
@@ -1895,26 +1895,26 @@ export const shotData: readonly ShotData[] = [
     "alt": "Le panneau Réglages rapides de près.",
     "demo": true,
     "width": 700,
-    "height": 900,
+    "height": 800,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-controlcenter-dark-b10b647631-480.avif"
+        "src": "/shots/detail-controlcenter-dark-470941f648-480.avif"
       },
       {
         "w": 700,
-        "src": "/shots/detail-controlcenter-dark-b10b647631-700.avif"
+        "src": "/shots/detail-controlcenter-dark-470941f648-700.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-controlcenter-dark-7bebb2f2dd-480.webp"
+        "src": "/shots/detail-controlcenter-dark-c90f625281-480.webp"
       },
       {
         "w": 700,
-        "src": "/shots/detail-controlcenter-dark-7bebb2f2dd-700.webp"
+        "src": "/shots/detail-controlcenter-dark-c90f625281-700.webp"
       }
     ]
   },
@@ -1931,26 +1931,26 @@ export const shotData: readonly ShotData[] = [
     "alt": "The Quick Settings panel up close.",
     "demo": true,
     "width": 700,
-    "height": 900,
+    "height": 800,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-controlcenter-dark-34fcae39c5-480.avif"
+        "src": "/shots/detail-controlcenter-dark-e9a2dc1eb5-480.avif"
       },
       {
         "w": 700,
-        "src": "/shots/detail-controlcenter-dark-34fcae39c5-700.avif"
+        "src": "/shots/detail-controlcenter-dark-e9a2dc1eb5-700.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-controlcenter-dark-e42cfd70ae-480.webp"
+        "src": "/shots/detail-controlcenter-dark-160cc0c332-480.webp"
       },
       {
         "w": 700,
-        "src": "/shots/detail-controlcenter-dark-e42cfd70ae-700.webp"
+        "src": "/shots/detail-controlcenter-dark-160cc0c332-700.webp"
       }
     ]
   },
@@ -1967,30 +1967,30 @@ export const shotData: readonly ShotData[] = [
     "alt": "Le panneau de Recherche de près, avec les résultats rangés par groupes.",
     "demo": true,
     "width": 1200,
-    "height": 560,
+    "height": 680,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-search-dark-da60ce2303-480.avif"
+        "src": "/shots/detail-search-dark-3370cd8ac0-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-search-dark-da60ce2303-960.avif"
+        "src": "/shots/detail-search-dark-3370cd8ac0-960.avif"
       },
       {
         "w": 1200,
-        "src": "/shots/detail-search-dark-da60ce2303-1200.avif"
+        "src": "/shots/detail-search-dark-3370cd8ac0-1200.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-search-dark-0e2be62aa4-480.webp"
+        "src": "/shots/detail-search-dark-f0cfda9ddf-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-search-dark-0e2be62aa4-960.webp"
+        "src": "/shots/detail-search-dark-f0cfda9ddf-960.webp"
       }
     ]
   },
@@ -2007,30 +2007,30 @@ export const shotData: readonly ShotData[] = [
     "alt": "The Search panel up close, with results in groups.",
     "demo": true,
     "width": 1200,
-    "height": 560,
+    "height": 680,
     "scale": 2,
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-search-dark-375acb6155-480.avif"
+        "src": "/shots/detail-search-dark-80bb1e40ac-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-search-dark-375acb6155-960.avif"
+        "src": "/shots/detail-search-dark-80bb1e40ac-960.avif"
       },
       {
         "w": 1200,
-        "src": "/shots/detail-search-dark-375acb6155-1200.avif"
+        "src": "/shots/detail-search-dark-80bb1e40ac-1200.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-search-dark-f24ef5bf34-480.webp"
+        "src": "/shots/detail-search-dark-e4a262764d-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-search-dark-f24ef5bf34-960.webp"
+        "src": "/shots/detail-search-dark-e4a262764d-960.webp"
       }
     ]
   },
@@ -2052,21 +2052,21 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-tiling-dark-e2831a37f5-480.avif"
+        "src": "/shots/detail-tiling-dark-d9f33b8c24-480.avif"
       },
       {
         "w": 840,
-        "src": "/shots/detail-tiling-dark-e2831a37f5-840.avif"
+        "src": "/shots/detail-tiling-dark-d9f33b8c24-840.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-tiling-dark-e3f8a791d2-480.webp"
+        "src": "/shots/detail-tiling-dark-e777db08ce-480.webp"
       },
       {
         "w": 840,
-        "src": "/shots/detail-tiling-dark-e3f8a791d2-840.webp"
+        "src": "/shots/detail-tiling-dark-e777db08ce-840.webp"
       }
     ]
   },
@@ -2088,21 +2088,21 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-tiling-dark-c8c01928bb-480.avif"
+        "src": "/shots/detail-tiling-dark-4541d1523e-480.avif"
       },
       {
         "w": 840,
-        "src": "/shots/detail-tiling-dark-c8c01928bb-840.avif"
+        "src": "/shots/detail-tiling-dark-4541d1523e-840.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-tiling-dark-8db6bb6601-480.webp"
+        "src": "/shots/detail-tiling-dark-302e36699b-480.webp"
       },
       {
         "w": 840,
-        "src": "/shots/detail-tiling-dark-8db6bb6601-840.webp"
+        "src": "/shots/detail-tiling-dark-302e36699b-840.webp"
       }
     ]
   },
@@ -2124,25 +2124,25 @@ export const shotData: readonly ShotData[] = [
     "avif": [
       {
         "w": 480,
-        "src": "/shots/detail-widgets-dark-a5052168f6-480.avif"
+        "src": "/shots/detail-widgets-dark-4f97b14dca-480.avif"
       },
       {
         "w": 960,
-        "src": "/shots/detail-widgets-dark-a5052168f6-960.avif"
+        "src": "/shots/detail-widgets-dark-4f97b14dca-960.avif"
       },
       {
         "w": 1040,
-        "src": "/shots/detail-widgets-dark-a5052168f6-1040.avif"
+        "src": "/shots/detail-widgets-dark-4f97b14dca-1040.avif"
       }
     ],
     "webp": [
       {
         "w": 480,
-        "src": "/shots/detail-widgets-dark-beee029db7-480.webp"
+        "src": "/shots/detail-widgets-dark-d5933e3585-480.webp"
       },
       {
         "w": 960,
-        "src": "/shots/detail-widgets-dark-beee029db7-960.webp"
+        "src": "/shots/detail-widgets-dark-d5933e3585-960.webp"
       }
     ]
   }
