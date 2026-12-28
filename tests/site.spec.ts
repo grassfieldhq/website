@@ -211,8 +211,8 @@ for (const [lang, copyLabel, copiedLabel, beta, date] of [
       await expect(page.locator("#install-steps dt code", { hasText: option })).toHaveCount(1);
     }
     await expect(page.locator("code", { hasText: "E492 1A38 2C34 9308 BAA5" })).toBeVisible();
-    // ADR-0043 IN8: the script's SHA-256 on the site, next to the download-check-run form (the 1.0.0-rc13 render, 2026-12-11)
-    await expect(page.locator("#install-steps code", { hasText: "eda7ef21 23b3b6fa 27b832c3 b1471d65 5c4c5de6 477953d7 044b745f c4095131" })).toBeVisible();
+    // ADR-0043 IN8: the script's SHA-256 on the site, next to the download-check-run form (the 1.0.0-rc16 render, 2026-12-28)
+    await expect(page.locator("#install-steps code", { hasText: "5d199ec7 4b044fae 0d3f7874 038ace23 60b5e1fa 55f6ded8 3300918b 0735b46d" })).toBeVisible();
     await expect(page.locator('a[href="https://packages.grassfield.site/grassfield-signing-key.asc"]')).toBeVisible();
 
     // the one-liner first, then the download-check-run form, then the way back
