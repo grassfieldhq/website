@@ -15,11 +15,14 @@ export const release = {
   // The stable channel is empty while the release is a prerelease: the script refuses `--channel stable`.
   channel: "beta" as "stable" | "beta",
   arch: "x86_64",
-  omarchyMin: "4.0.6",
-  omarchyTested: "4.0.6",
-  // What Omarchy 4.0.6 ships, the stack the release was tested on.
-  tested: { hyprland: "0.56.2", quickshell: "0.3.2.r7", qt: "6.12" },
-  hyprland: "0.56",
+  // The oldest Omarchy Grassfield runs on (greetd, ADR-0071), and the oldest one the script offers to update to it first
+  // (GF_MIN_OMARCHY and GF_MIN_OMARCHY_UPDATE in the script).
+  omarchyMin: "4.6",
+  omarchyUpdateFrom: "4.0.6",
+  omarchyTested: "4.6.3",
+  // What Omarchy 4.6.3 ships, the stack the release was tested on.
+  tested: { hyprland: "0.57.2", quickshell: "0.3.2.r7", qt: "6.12.1" },
+  hyprland: "0.57",
   host,
   publish: {
     date: published.date, // ISO date of this version on the beta channel (the first beta, 1.0.0-rc2: 2026-11-04)
@@ -28,7 +31,7 @@ export const release = {
     // ADR-0043 IN8: the script's SHA-256 is also published here, a copy independent of the package server. It MUST
     // change with every new render of the script (`just render-install` in grassfield: the template, repository.conf
     // and VERSION are its inputs); check it against the live .sha256 above before each release of this site.
-    sha256: "eda7ef2123b3b6fa27b832c3b1471d655c4c5de6477953d7044b745fc4095131",
+    sha256: "5d199ec74b044fae0d3f7874038ace2360b5e1fa55f6ded83300918b0735b46d",
     // ADR-0043 IN3 (owner decision): both forms, unranked, the one-liner first and the download-check-run form below it;
     // the page says what each protects against.
     oneLine: `curl -fsSL ${script} | bash`,
@@ -50,16 +53,19 @@ export const release = {
   },
   // The script's own way back (ADR-0043 e): themes, packages, the [grassfield] section, the key, the session choice.
   uninstall: "bash grassfield-install.sh --uninstall",
-  // What the script installs: three packages by name, the login and boot themes unless --without-login-themes, and
-  // grassfield-desktop's own Grassfield dependencies.
+  // What the script installs: three packages by name, the boot theme (grassfield-login-themes keeps its old name) unless
+  // --without-login-themes, and grassfield-desktop's own Grassfield dependencies (packaging/arch/PKGBUILD).
   packages: [
     { name: "grassfield-desktop", role: "installed" },
     { name: "grassfield-compositor", role: "installed" },
     { name: "grassfield-store", role: "installed" },
     { name: "grassfield-login-themes", role: "optional" },
+    { name: "grassfield-sanaga", role: "dependency" },
+    { name: "grassfield-notes", role: "dependency" },
     { name: "grassfield-icons", role: "dependency" },
     { name: "grassfield-wallpapers", role: "dependency" },
     { name: "grassfield-keyring", role: "dependency" },
+    { name: "grassfield-hold", role: "dependency" },
   ],
 } as const;
 

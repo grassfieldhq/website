@@ -1,13 +1,15 @@
 import type { Dict } from "@/i18n";
 import { appIcon } from "@/lib/site";
+import { Capsule } from "./Capsule";
 import { Clock } from "./Clock";
-import { Dock } from "./Dock";
+import { Dock, DockItem, DockSeparator, Trash } from "./Dock";
+import { Folder } from "./Folder";
 import { Mask } from "./Mask";
 import { Wallpaper } from "./Wallpaper";
 import s from "./Scene.module.css";
 
-const sideIcons = ["person", "folder", "download", "laptop", "globe", "trash"];
-const docKinds = ["MD", "TXT", "CSV", "PDF", "SH"];
+const sideIcons = ["home", "document", "download", "drive", "globe", "trash"];
+const docKinds = ["MD", "TXT", "CSV", "PDF", "TXT"];
 
 export function MenuBar({ t, locale, app }: { t: Dict["scene"]; locale: string; app: string }) {
   return (
@@ -18,6 +20,10 @@ export function MenuBar({ t, locale, app }: { t: Dict["scene"]; locale: string; 
         <span key={m}>{m}</span>
       ))}
       <div className={s.mright}>
+        <span className={s.space}>
+          <Mask name="desktop" />
+          {t.space}
+        </span>
         <Mask name="wifi-3" />
         <Mask name="volume-2" />
         <Mask name="search" />
@@ -25,6 +31,26 @@ export function MenuBar({ t, locale, app }: { t: Dict["scene"]; locale: string; 
         <Clock variant="bar" locale={locale} placeholder="" />
       </div>
     </div>
+  );
+}
+
+/** The desktop with nothing open, for scenes that end on it while the capture set has no desktop. */
+export function DesktopGround() {
+  return (
+    <>
+      <Wallpaper />
+      <div className={s.dock}>
+        {["Files", "Apps", "Store", "Preview", "Memos", "Settings"].map((app) => (
+          <DockItem key={app}>
+            <img src={appIcon(app)} alt="" />
+          </DockItem>
+        ))}
+        <DockSeparator />
+        <DockItem>
+          <Trash />
+        </DockItem>
+      </div>
+    </>
   );
 }
 
@@ -38,11 +64,9 @@ export function DesktopScene({ t, locale }: { t: Dict["scene"]; locale: string }
 
       <div className={s.win} style={{ left: "calc(var(--u) * 250)", top: "calc(var(--u) * 120)", width: "calc(var(--u) * 820)", height: "calc(var(--u) * 520)" }}>
         <div className={s.side}>
-          <div className={s.lights}>
-            <i />
-            <i />
-            <i />
-          </div>
+          <span>
+            <Capsule />
+          </span>
           <span className={s.group}>{t.favourites}</span>
           {t.sidebar.slice(0, 3).map((label, i) => (
             <span key={label} data-on={i === 1 || undefined}>
@@ -70,7 +94,7 @@ export function DesktopScene({ t, locale }: { t: Dict["scene"]; locale: string }
           <div className={s.files}>
             {folders.map((f, i) => (
               <div key={f} className={s.file} data-sel={i === 1 || undefined}>
-                <img src={appIcon("Files")} alt="" />
+                <Folder />
                 <span>{f}</span>
               </div>
             ))}
@@ -85,7 +109,7 @@ export function DesktopScene({ t, locale }: { t: Dict["scene"]; locale: string }
       </div>
 
       <div className={s.banner}>
-        <img src={appIcon("Store")} alt="" />
+        <img src={appIcon("Settings")} alt="" />
         <div>
           <b>{t.bannerTitle}</b>
           <span>{t.bannerBody}</span>

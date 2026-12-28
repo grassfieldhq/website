@@ -1,69 +1,54 @@
-"use client";
-
-import { useRef } from "react";
+import type { ReactNode } from "react";
 import type { Dict } from "@/i18n";
 import { appIcon } from "@/lib/site";
 import { Mask } from "./Mask";
 import s from "./Scene.module.css";
 
-// Magnification as in grassfield tokens.json: dock.magnificationMax 1.6 over a radius of 3 icons.
-const MAX = 1.6;
-const RADIUS = 3;
-
-function Item({ label, run, children }: { label: string; run?: boolean; children: React.ReactNode }) {
+// The Dock in its default form (grassfield/docs/design-system.md, section 12.4): the icons rest on the horizon line, which
+// thickens under an open app over a length that tells how many windows it has (one 25 %, two 50 %, three or more 70 % of the
+// icon). Under the pointer a veil of Mist rises behind the icon and its name shows; nothing grows, nothing jumps.
+export function DockItem({ label, windows = 0, children }: { label?: string; windows?: 0 | 1 | 2 | 3; children: ReactNode }) {
   return (
-    <div className={s.it} data-it data-run={run || undefined}>
+    <div className={s.it} data-windows={windows || undefined}>
       {children}
-      <span className={s.tip}>{label}</span>
+      {label && <span className={s.tip}>{label}</span>}
     </div>
   );
 }
 
+export const Trash = () => (
+  <span className={s.bin}>
+    <Mask name="trash" />
+  </span>
+);
+
+export const DockSeparator = () => <div className={s.sep} />;
+
 export function Dock({ t }: { t: Dict["scene"]["dock"] }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const items = ref.current?.querySelectorAll<HTMLElement>("[data-it]");
-    items?.forEach((it) => {
-      const b = it.getBoundingClientRect();
-      const scale = parseFloat(it.style.getPropertyValue("--s") || "1");
-      const base = b.width / scale;
-      const dist = Math.abs(e.clientX - (b.left + b.width / 2)) / base;
-      const v = dist >= RADIUS ? 1 : 1 + (MAX - 1) * ((Math.cos((Math.PI * dist) / RADIUS) + 1) / 2);
-      it.style.setProperty("--s", v.toFixed(3));
-    });
-  };
-  const onLeave = () => ref.current?.querySelectorAll<HTMLElement>("[data-it]").forEach((it) => it.style.setProperty("--s", "1"));
-
   return (
-    <div className={s.dock} ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <Item label={t.files} run>
+    <div className={s.dock}>
+      <DockItem label={t.files} windows={2}>
         <img src={appIcon("Files")} alt="" />
-      </Item>
-      <Item label={t.apps}>
-        <div className={`${s.dk} ${s.apps}`}>
-          <Mask name="apps" />
-        </div>
-      </Item>
-      <Item label={t.terminal}>
-        <div className={`${s.dk} ${s.term}`}>&gt;_</div>
-      </Item>
-      <Item label={t.settings} run>
-        <img src={appIcon("Settings")} alt="" />
-      </Item>
-      <Item label={t.preview}>
-        <img src={appIcon("Preview")} alt="" />
-      </Item>
-      <Item label={t.store}>
+      </DockItem>
+      <DockItem label={t.apps}>
+        <img src={appIcon("Apps")} alt="" />
+      </DockItem>
+      <DockItem label={t.store}>
         <img src={appIcon("Store")} alt="" />
-      </Item>
-      <div className={s.sep} />
-      <Item label={t.trash}>
-        <div className={`${s.dk} ${s.bin}`}>
-          <Mask name="trash" />
-        </div>
-      </Item>
+      </DockItem>
+      <DockItem label={t.preview} windows={1}>
+        <img src={appIcon("Preview")} alt="" />
+      </DockItem>
+      <DockItem label={t.memos}>
+        <img src={appIcon("Memos")} alt="" />
+      </DockItem>
+      <DockItem label={t.settings} windows={1}>
+        <img src={appIcon("Settings")} alt="" />
+      </DockItem>
+      <DockSeparator />
+      <DockItem label={t.trash}>
+        <Trash />
+      </DockItem>
     </div>
   );
 }

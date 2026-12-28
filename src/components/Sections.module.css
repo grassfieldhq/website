@@ -235,7 +235,7 @@
 }
 .cols {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 24px 32px;
   margin-block: 36px 28px;
   padding-block: 32px;
@@ -256,6 +256,7 @@
   min-height: 24px;
 }
 .tourCol {
+  grid-column: span 2;
   column-count: 2;
   column-gap: 32px;
 }

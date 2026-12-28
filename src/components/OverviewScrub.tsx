@@ -3,8 +3,10 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Dict } from "@/i18n";
 import { appIcon } from "@/lib/site";
+import { Capsule } from "./Capsule";
 import { Dock } from "./Dock";
 import { MenuBar } from "./DesktopScene";
+import { Folder } from "./Folder";
 import { Wallpaper } from "./Wallpaper";
 import s from "./Overview.module.css";
 
@@ -97,7 +99,7 @@ export function OverviewScrub({ t, scene, locale }: { t: Dict["overview"]; scene
                 </div>
                 <div className={s.filesGrid}>
                   {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                    <img key={i} src={appIcon("Files")} alt="" />
+                    <Folder key={i} />
                   ))}
                 </div>
               </div>
@@ -143,11 +145,7 @@ export function OverviewScrub({ t, scene, locale }: { t: Dict["overview"]; scene
 function WinBar({ title, light }: { title: string; light?: boolean }) {
   return (
     <div className={s.winbar} data-light={light || undefined}>
-      <span className={s.lights}>
-        <i />
-        <i />
-        <i />
-      </span>
+      <Capsule light={light} />
       <b>{title}</b>
     </div>
   );

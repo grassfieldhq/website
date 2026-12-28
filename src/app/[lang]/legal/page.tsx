@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/i18n";
 import { pageMeta } from "@/lib/meta";
-import { privacyNotice, publisher } from "@/lib/site";
+import { hostPrivacy, privacyNotice, project, publisher } from "@/lib/site";
 import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/PageHero";
 import s from "@/components/Legal.module.css";
@@ -32,6 +32,14 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
           <p>
             {publisher.name}, {l.publisher.status}
           </p>
+          <p>{l.publisher.reach}</p>
+          <ul className={s.links}>
+            {["discussions", "report", "vulnerability", "code"].map((k) => (
+              <li key={k}>
+                <a href={project[k]}>{t.links[k]}</a>
+              </li>
+            ))}
+          </ul>
         </section>
         <section aria-labelledby="host">
           <h2 id="host" className="h-3">
@@ -50,6 +58,9 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
               <li key={it}>{it}</li>
             ))}
           </ul>
+          <p>
+            <a href={hostPrivacy}>{l.privacy.policy}</a>
+          </p>
         </section>
         <section aria-labelledby="desktop">
           <h2 id="desktop" className="h-3">

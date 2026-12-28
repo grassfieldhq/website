@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/meta";
 import { PageShell } from "@/components/PageShell";
 import { PageHero } from "@/components/PageHero";
 import { AppsDetail } from "@/components/AppsDetail";
+import { AppsMore } from "@/components/AppsMore";
 import { AppsScene } from "@/components/AppsScene";
 import { Gallery } from "@/components/Gallery";
 import { Lightbox } from "@/components/Lightbox";
@@ -28,6 +29,7 @@ export default async function AppsPage({ params }: PageProps<"/[lang]/apps">) {
         <AppsScene t={t.scenes.apps} names={t.appsDetail.map((a) => a.name)} lang={lang} />
       </section>
       <AppsDetail apps={t.appsDetail} captureNote={t.overview.captureNote} lang={lang} shots={t.shots} />
+      <AppsMore t={t.appsMore} />
       <Gallery lang={lang} t={t.shots} features={pageFeatures.appsMore} />
       <Lightbox t={{ close: t.shots.close, prev: t.shots.prev, next: t.shots.next, of: t.shots.of }} />
     </PageShell>

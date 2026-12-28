@@ -3,6 +3,7 @@ import { Dot } from "./Dot";
 import { appIcon } from "@/lib/site";
 import { slot } from "@/lib/shots";
 import { Calendar } from "./Calendar";
+import { Capsule } from "./Capsule";
 import { Mask } from "./Mask";
 import { Shot } from "./Shot";
 import { Wallpaper } from "./Wallpaper";
@@ -17,9 +18,10 @@ export function Everyday({ t, scene, locale, lang }: { t: Dict["everyday"]; scen
   const shot = {
     search: slot(lang, "search"),
     cc: slot(lang, "controlcenter"),
-    notifications: slot(lang, "notifications"),
+    feed: slot(lang, "feed"),
     menus: slot(lang, "menus"),
     tiling: slot(lang, "tiling"),
+    plateaus: slot(lang, "plateaus"),
   };
   return (
     <section className="chapter" aria-labelledby="everyday-title">
@@ -77,7 +79,7 @@ export function Everyday({ t, scene, locale, lang }: { t: Dict["everyday"]; scen
                 <Wallpaper ratio={1} />
                 <div className={s.cc}>
                   <Toggle on icon="wifi-3" title={cc.wifi} value={cc.wifiValue} />
-                  <Toggle icon="moon" title={cc.focus} value={cc.off} />
+                  <Toggle icon="moon" title={cc.calm} value={cc.off} />
                   <Toggle on icon="bluetooth" title={cc.bluetooth} value={cc.on} />
                   <Toggle icon="sun" title={cc.appearance} value={cc.dark} />
                   <Toggle icon="airplane" title={cc.airplane} value={cc.airplaneOff} wide />
@@ -97,26 +99,26 @@ export function Everyday({ t, scene, locale, lang }: { t: Dict["everyday"]; scen
 
           <article className={`${s.tile} ${s.span3} reveal`}>
             <div className={s.head}>
-              <h3 className="h-3">{t.widgets.title}</h3>
-              <p>{t.widgets.body}</p>
+              <h3 className="h-3">{t.feed.title}</h3>
+              <p>{t.feed.body}</p>
             </div>
             <div className={s.art}>
-              {shot.notifications ? (
-                <Shot scene={shot.notifications.scene} focus={shot.notifications.focus} sizes={TILE.span3} />
+              {shot.feed ? (
+                <Shot scene={shot.feed.scene} focus={shot.feed.focus} sizes={TILE.span3} />
               ) : (
-              <div className="mini" style={{ ["--ar" as string]: "1 / 1", ["--base" as string]: 1000 }} role="img" aria-label={t.widgets.title}>
+              <div className="mini" style={{ ["--ar" as string]: "1 / 1", ["--base" as string]: 1000 }} role="img" aria-label={t.feed.title}>
                 <Wallpaper ratio={1} />
                 <div className={s.wd}>
                   <div className={s.notif}>
                     <img src={appIcon("Settings")} alt="" />
                     <div>
-                      <b>{t.widgets.notifTitle}</b>
-                      <span>{t.widgets.notifBody}</span>
+                      <b>{t.feed.notifTitle}</b>
+                      <span>{t.feed.notifBody}</span>
                     </div>
                     <time>{scene.now}</time>
                   </div>
                   <div className={s.widget}>
-                    <Calendar locale={locale} weekdays={t.widgets.weekdays} />
+                    <Calendar locale={locale} weekdays={t.feed.weekdays} />
                   </div>
                 </div>
               </div>
@@ -184,23 +186,30 @@ export function Everyday({ t, scene, locale, lang }: { t: Dict["everyday"]; scen
           </article>
 
           <article className={`${s.tile} ${s.span6} ${s.split} ${s.splitRev} reveal`}>
-            <div className="mini" style={{ ["--ar" as string]: "16 / 9" }} role="img" aria-label={t.stages.title}>
-              <Wallpaper ratio={16 / 9} />
-              <div className={s.stg}>
-                <div className={s.strip}>
-                  <i />
-                  <i />
-                  <i />
+            {shot.plateaus ? (
+              <div>
+                <Shot scene={shot.plateaus.scene} focus={shot.plateaus.focus} sizes={TILE.split} />
+              </div>
+            ) : (
+              <div className="mini" style={{ ["--ar" as string]: "16 / 9" }} role="img" aria-label={t.plateaus.title}>
+                <Wallpaper ratio={16 / 9} />
+                <div className={s.tiers} aria-hidden="true">
+                  {(["Preview", "Memos", "Files"] as const).map((app) => (
+                    <div key={app}>
+                      <i />
+                      <img src={appIcon(app)} alt="" />
+                    </div>
+                  ))}
                 </div>
                 <div className={s.front}>
-                  <span />
+                  <Capsule />
                 </div>
               </div>
-            </div>
+            )}
             <div className={s.head}>
-              <span className="tag">{t.stages.tag}</span>
-              <h3 className="h-2">{t.stages.title}</h3>
-              <p>{t.stages.body}</p>
+              <span className="tag">{t.plateaus.tag}</span>
+              <h3 className="h-2">{t.plateaus.title}</h3>
+              <p>{t.plateaus.body}</p>
             </div>
           </article>
         </div>

@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Doorway, DoorwayScript } from "@/components/Doorway";
 
-// Static export has no server redirect: the root picks a language in the browser, with a plain link as fallback.
-export const metadata: Metadata = { title: "Grassfield Desktop", robots: { index: false } };
+// / goes to the page in the browser's language (components/Doorway.tsx).
+export const metadata: Metadata = { title: "Grassfield OS", robots: { index: false }, alternates: { canonical: "/fr/" } };
 
-const pick = `try{var l=(navigator.languages||[navigator.language||"fr"]).find(function(x){return/^(fr|en)/i.test(x)})||"fr";location.replace("/"+(/^en/i.test(l)?"en":"fr")+"/")}catch(e){location.replace("/fr/")}`;
-
-export default function RootPage() {
+export default function Page() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: pick }} />
-      <noscript>
-        <meta httpEquiv="refresh" content="0; url=/fr/" />
-      </noscript>
-      <p style={{ padding: 24 }}>
-        <Link href="/fr/">Français</Link> · <Link href="/en/">English</Link>
-      </p>
+      <DoorwayScript path="" />
+      <Doorway path="" />
     </>
   );
 }

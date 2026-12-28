@@ -3,62 +3,55 @@
 import { useState } from "react";
 import type { Dict } from "@/i18n";
 import { appIcon } from "@/lib/site";
-import { Mask } from "./Mask";
+import { Capsule } from "./Capsule";
+import { DockItem, DockSeparator, Trash } from "./Dock";
 import { Wallpaper } from "./Wallpaper";
 import sc from "./Scene.module.css";
 import s from "./Proof.module.css";
 
-// The window tucks into its Dock slot (the thumbnail before the Trash), as grassfield-compositor's animated minimise does.
+// The fold (grassfield/docs/design-system.md, section 8): the window folds into a band around its middle, then joins its place
+// in the Dock, before the Trash; a click plays it backwards. Under reduced motion it is a short fade.
 export function MinimiseDemo({ t }: { t: Dict["proof"] }) {
-  const [min, setMin] = useState(false);
+  // "open" before the first click, so the page does not start with the way back
+  const [state, setState] = useState<"open" | "folded" | "back">("open");
+  const folded = state === "folded";
   return (
     <div className={s.demoWrap}>
-      <div className="mini" style={{ ["--ar" as string]: "16 / 10" }} data-min={min || undefined}>
+      <div className="mini" style={{ ["--ar" as string]: "16 / 10" }} data-state={state}>
         <Wallpaper />
-        <div className={s.win} aria-hidden={min || undefined} inert={min || undefined}>
+        <div className={s.win} aria-hidden={folded || undefined} inert={folded || undefined} role="group" aria-label={t.capsule}>
           <div className={s.bar}>
-            <span className={s.lights}>
-              <i />
-              <button type="button" className={s.yellow} onClick={() => setMin(true)} aria-label={t.minimise} />
-              <i />
-            </span>
+            <Capsule light minimise={t.minimise} onMinimise={() => setState("folded")} />
             <b>{t.demoTitle}</b>
           </div>
           <div className={s.body}>
             <b className={s.h}>{t.demoBody[0]}</b>
             {t.demoBody.slice(1).map((line) => (
-              <p key={line}>
-                <span className={s.box} aria-hidden="true" />
-                {line}
-              </p>
+              <p key={line}>{line}</p>
             ))}
           </div>
         </div>
         <div className={sc.dock}>
-          <div className={sc.it} data-run>
+          <DockItem windows={2}>
             <img src={appIcon("Files")} alt="" />
-          </div>
-          <div className={sc.it}>
-            <div className={`${sc.dk} ${sc.apps}`}>
-              <Mask name="apps" />
-            </div>
-          </div>
-          <div className={sc.it}>
-            <img src={appIcon("Preview")} alt="" />
-          </div>
-          <div className={sc.sep} />
-          <button type="button" className={`${sc.it} ${s.thumb}`} onClick={() => setMin(false)} aria-label={t.restore} tabIndex={min ? 0 : -1} aria-hidden={!min || undefined}>
+          </DockItem>
+          <DockItem>
+            <img src={appIcon("Apps")} alt="" />
+          </DockItem>
+          <DockItem windows={1}>
+            <img src={appIcon("Memos")} alt="" />
+          </DockItem>
+          <DockSeparator />
+          <button type="button" className={`${sc.it} ${s.thumb}`} onClick={() => setState("back")} aria-label={t.restore} tabIndex={folded ? 0 : -1} aria-hidden={!folded || undefined}>
             <span />
           </button>
-          <div className={sc.it}>
-            <div className={`${sc.dk} ${sc.bin}`}>
-              <Mask name="trash" />
-            </div>
-          </div>
+          <DockItem>
+            <Trash />
+          </DockItem>
         </div>
       </div>
       <p className={s.hint} aria-live="polite">
-        {min ? t.hintBack : t.hint}
+        {folded ? t.hintBack : t.hint}
       </p>
     </div>
   );

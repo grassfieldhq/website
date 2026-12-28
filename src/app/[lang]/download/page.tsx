@@ -14,10 +14,13 @@ const pkgIcons: Record<string, string> = {
   "grassfield-desktop": "display",
   "grassfield-compositor": "apps",
   "grassfield-store": "download",
-  "grassfield-login-themes": "person",
+  "grassfield-login-themes": "laptop",
+  "grassfield-sanaga": "globe",
+  "grassfield-notes": "document",
   "grassfield-icons": "folder",
   "grassfield-wallpapers": "sun",
   "grassfield-keyring": "shield",
+  "grassfield-hold": "lock",
 };
 
 // The dictionaries mark commands, options and pacman settings with backticks: they are set as code.
@@ -69,7 +72,7 @@ export default async function DownloadPage({ params }: PageProps<"/[lang]/downlo
                 <dd>Omarchy {release.omarchyMin}+</dd>
               </div>
               <div>
-                <dt>{t.requirements[1]!.k}</dt>
+                <dt>{t.requirements[3]!.k}</dt>
                 <dd>{release.arch}</dd>
               </div>
               <div>

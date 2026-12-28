@@ -66,6 +66,24 @@
   font-size: 17px;
   text-wrap: pretty;
 }
+.item p.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.item:has(.links) p:not(.links) {
+  padding-bottom: 14px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
 @media (prefers-reduced-motion: no-preference) {
   .item[open] p {
     animation: open 0.35s var(--ease-out);

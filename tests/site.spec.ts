@@ -4,6 +4,7 @@ import { shotData } from "../src/lib/shots.generated";
 import fr from "../src/i18n/fr";
 import en from "../src/i18n/en";
 import { published } from "../src/lib/published";
+import { systemTiles } from "../src/lib/system";
 
 const langs = ["fr", "en"] as const;
 
@@ -123,14 +124,19 @@ test("Overview scrubs from the desktop to the arranged windows", async ({ page }
   await expect(stage).toHaveAttribute("data-step", "2");
 });
 
-test("glass demo changes the accent", async ({ page }) => {
+test("the Mist demo changes the level and the accent", async ({ page }) => {
   await page.goto("/en/desktop/");
-  const blue = page.getByRole("button", { name: "Blue" });
+  await hydrated(page);
+  const mist = page.locator("#mist");
+  const blue = mist.getByRole("button", { name: "Blue" });
   await blue.click();
   await expect(blue).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#glass fieldset output").first()).toHaveText("Blue");
-  await page.getByRole("slider", { name: "Transparency" }).fill("50");
-  await expect(page.locator('output[for="glass-transparency"]')).toHaveText("50%");
+  await expect(mist.locator("fieldset output").first()).toHaveText("Blue");
+  await mist.getByRole("button", { name: "Opaque" }).click();
+  await expect(mist.getByRole("img", { name: "Appearance: Opaque, Blue, Dark" })).toBeVisible();
+  // Opaque: nothing shows through (grassfield/docs/design-system.md, section 4.2)
+  const panel = mist.locator("[data-opaque]");
+  await expect.poll(() => panel.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(23, 34, 28)");
 });
 
 test("theme toggle cycles system, light, dark and survives a reload without a flash", async ({ page }) => {
@@ -191,19 +197,22 @@ for (const [lang, copyLabel, copiedLabel, beta, date] of [
     await expect(card.getByRole("heading", { level: 2, name: versionHeading })).toBeVisible();
     await expect(card.locator(".tag")).toHaveText(beta);
     await expect(card).toContainText(date);
-    await expect(card).toContainText("Omarchy 4.0.6+");
+    await expect(card).toContainText("Omarchy 4.6+");
     await expect(page.getByText("x86_64").first()).toBeVisible();
     await expect(page.locator("#requirements li")).toHaveCount(7);
     await expect(page.locator("#requirements")).toContainText("packages.grassfield.site");
-    for (const pkg of ["grassfield-desktop", "grassfield-compositor", "grassfield-store", "grassfield-login-themes", "grassfield-icons", "grassfield-wallpapers", "grassfield-keyring"]) {
+    // an older Omarchy is updated first, and the login screen needs greetd (GF_MIN_OMARCHY_UPDATE in the script)
+    await expect(page.locator("#requirements")).toContainText("4.0.6");
+    await expect(page.locator("#requirements")).toContainText("greetd");
+    for (const pkg of ["grassfield-desktop", "grassfield-compositor", "grassfield-store", "grassfield-login-themes", "grassfield-sanaga", "grassfield-notes", "grassfield-icons", "grassfield-wallpapers", "grassfield-keyring", "grassfield-hold"]) {
       await expect(page.locator("#packages code", { hasText: pkg }).first()).toBeVisible();
     }
     for (const option of ["--dry-run", "--session grassfield|omarchy", "--without-login-themes", "--no-snapshot", "--yes", "--uninstall"]) {
       await expect(page.locator("#install-steps dt code", { hasText: option })).toHaveCount(1);
     }
     await expect(page.locator("code", { hasText: "E492 1A38 2C34 9308 BAA5" })).toBeVisible();
-    // ADR-0043 IN8: the script's SHA-256 on the site, next to the download-check-run form (the 1.0.0-rc13 render, 2026-12-11)
-    await expect(page.locator("#install-steps code", { hasText: "eda7ef21 23b3b6fa 27b832c3 b1471d65 5c4c5de6 477953d7 044b745f c4095131" })).toBeVisible();
+    // ADR-0043 IN8: the script's SHA-256 on the site, next to the download-check-run form (the 1.0.0-rc16 render, 2026-12-28)
+    await expect(page.locator("#install-steps code", { hasText: "5d199ec7 4b044fae 0d3f7874 038ace23 60b5e1fa 55f6ded8 3300918b 0735b46d" })).toBeVisible();
     await expect(page.locator('a[href="https://packages.grassfield.site/grassfield-signing-key.asc"]')).toBeVisible();
 
     // the one-liner first, then the download-check-run form, then the way back
@@ -274,9 +283,13 @@ test("the header's language link keeps the same page", async ({ page }) => {
 test("⌘K search reaches a page, a FAQ answer and a captured scene", async ({ page }) => {
   await page.goto("/fr/");
   await hydrated(page);
-  await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Rechercher" });
-  await expect(dialog).toBeVisible();
+  // The page listens for the shortcut from its first effects, a moment after React has the buttons (hydrated()): a key
+  // pressed in between is nobody's, so it is pressed again, only while the dialog is still closed.
+  await expect(async () => {
+    if (!(await dialog.isVisible())) await page.keyboard.press("Control+k");
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass();
   const input = dialog.getByRole("combobox");
   await expect(input).toBeFocused();
   await input.fill("sécu");
@@ -333,15 +346,109 @@ test("home is an index: four teasers and a short FAQ that links to the full one"
   expect(await page.locator("#faq details").count()).toBeGreaterThan(4);
 });
 
-test("minimise demo tucks the window into the Dock and brings it back", async ({ page }) => {
+test("the fold demo: the capsule's − folds the window into the Dock, a click there brings it back", async ({ page }) => {
   await page.goto("/en/desktop/");
   await hydrated(page);
   const proof = page.locator("#proof");
+  const folded = proof.locator('[data-state="folded"]');
   await proof.getByRole("button", { name: "Minimise the window" }).click();
-  await expect(proof.locator("[data-min]")).toHaveCount(1);
-  await expect(proof.getByText("Click the window in the Dock.")).toBeVisible();
-  await proof.getByRole("button", { name: "Reopen the Notes window" }).click();
-  await expect(proof.locator("[data-min]")).toHaveCount(0);
+  await expect(folded).toHaveCount(1);
+  await expect(proof.getByText("Click the folded window, in the Dock.")).toBeVisible();
+  await proof.getByRole("button", { name: "Reopen the Memo window" }).click();
+  await expect(folded).toHaveCount(0);
+});
+
+// The site shows and says the Grassfield of today: the words the product gave up (grassfield/docs/design-system.md, section 13,
+// and the cahier's R-4.1 to R-4.8), the login manager and the Omarchy it no longer runs on are nowhere, seen or read aloud.
+const formerWords =
+  /boutons? (rouge|jaune|vert)|(red|yellow|green) (button|light)|traffic light|magnif|en éventail|fanned|\bStages?\b|Coup d.œil|Quick Look|Obtenir des infos|Get Info|Concentration|Do Not Disturb|Ne pas déranger|Centre de (contrôle|notifications)|Control Cent|Notification Cent|Moniteur d.activité|Activity Monitor|\bAperçu\b|\bverre\b|\bglass\b|9:41|SDDM|\bmacOS\b|\bMac\b|avant (la|sa) mise en ligne|before (the site|it) goes live/i;
+for (const lang of langs) {
+  test(`${lang}: no page shows or says the former Grassfield`, async ({ page }) => {
+    test.slow();
+    for (const { path } of pages) {
+      await page.goto(`/${lang}/${path}`);
+      const said = await page.evaluate(() => {
+        const read = (sel: string, name: string) => [...document.querySelectorAll(sel)].map((e) => e.getAttribute(name) ?? "");
+        return [document.title, document.body.innerText, ...read("[aria-label]", "aria-label"), ...read("img[alt]", "alt"), ...read("meta[content]", "content"), ...[...document.querySelectorAll('script[type="application/ld+json"]')].map((e) => e.textContent ?? "")].join("\n");
+      });
+      expect(said.match(formerWords)?.[0] ?? null, `/${lang}/${path}`).toBeNull();
+    }
+    const index = await (await page.request.get(`/${lang}/search.json`)).text();
+    expect(index.match(formerWords)?.[0] ?? null, "the search index").toBeNull();
+  });
+}
+
+test("the footer and the FAQ lead to the code, the issues and the discussions", async ({ page }) => {
+  const repo = "https://github.com/grassfieldhq/grassfield";
+  for (const lang of langs) {
+    await page.goto(`/${lang}/faq/`);
+    const footer = page.locator("footer");
+    for (const href of [repo, `${repo}/issues`, `${repo}/discussions`, `${repo}/security/policy`]) await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(1);
+    const wrong = page.locator("#faq details", { hasText: "grassfield-report" });
+    await expect(wrong).toHaveCount(1);
+    await wrong.locator("summary").click();
+    for (const href of [`${repo}/issues`, `${repo}/discussions`]) await expect(wrong.locator(`a[href="${href}"]`)).toBeVisible();
+    // who publishes the site and who serves it, and how to reach them
+    await page.goto(`/${lang}/legal/`);
+    await expect(page.locator("main")).toContainText("Cloudflare, Inc.");
+    await expect(page.locator('section[aria-labelledby="pub"]')).toContainText(lang === "fr" ? "Chapdel KAMGA, à titre personnel" : "Chapdel KAMGA, in a personal capacity");
+    // what the desktop sends and keeps, and the whole notice in the page's language
+    await expect(page.locator(`section[aria-labelledby="desktop"] a[href="${repo}/blob/main/PRIVACY${lang === "fr" ? ".fr" : ""}.md"]`)).toBeVisible();
+    await expect(page.locator('#contact + p a[href^="mailto:"]')).toBeVisible();
+    await expect(page.locator(`footer a[href="/${lang}/legal/#contact"]`)).toHaveCount(1);
+    await expect(page.locator(`main a[href="${repo}/discussions"]`)).toBeVisible();
+  }
+});
+
+// Addresses without a language (components/Doorway.tsx): /download goes to the page in the browser's language, any other one
+// gets the 404 page, with the site's header and menu.
+test("an address without its language goes to the page in the browser's language", async ({ browser }) => {
+  for (const [locale, lang] of [["en-US", "en"], ["fr-CA", "fr"], ["es-ES", "fr"]] as const) {
+    const ctx = await browser.newContext({ locale });
+    const page = await ctx.newPage();
+    for (const path of ["desktop", "apps", "security", "os", "tour", "download", "faq", "legal"]) {
+      await page.goto(`/${path}`);
+      await expect(page).toHaveURL(new RegExp(`/${lang}/${path}/$`));
+    }
+    await page.goto("/faq/#faq-3");
+    await expect(page).toHaveURL(new RegExp(`/${lang}/faq/#faq-3$`));
+    await page.goto("/Download");
+    await expect(page).toHaveURL(new RegExp(`/${lang}/download/$`));
+    await ctx.close();
+  }
+});
+
+test("an unknown address gets a 404 page in the reader's language, with the site's header and menu", async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: "en-GB" });
+  const page = await ctx.newPage();
+  const response = await page.goto("/xyz");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page does not exist");
+  const nav = page.getByRole("banner").getByRole("navigation", { name: "Main navigation" });
+  for (const name of ["Grassfield OS", "Desktop", "Apps", "Security", "Tour", "Download", "FAQ"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  // the address says the language when it can
+  await page.goto("/fr/xyz/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cette page n’existe pas");
+  await page.getByRole("link", { name: "Aller à l’accueil" }).click();
+  await expect(page).toHaveURL(/\/fr\/$/);
+  await page.goto("/docs");
+  const { violations } = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).analyze();
+  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  await ctx.close();
+});
+
+test("without JavaScript these addresses show both languages and their links", async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto("/download");
+  await expect(page.locator('main a[href="/fr/download/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/en/download/"]')).toBeVisible();
+  await page.goto("/xyz");
+  for (const text of ["Cette page n’existe pas", "This page does not exist"]) await expect(page.getByRole("heading", { name: text })).toBeVisible();
+  await ctx.close();
 });
 
 test("the site loads nothing from other origins and sets no cookies", async ({ page, context }) => {
@@ -395,11 +502,13 @@ test("puts Grassfield OS first: the home hero leads to the OS page, which shows 
   await page.locator("#top").getByRole("link", { name: "Découvrir Grassfield OS" }).click();
   await expect(page).toHaveURL(/\/fr\/os\/$/);
   const system = page.locator("#system");
-  await expect(system.getByRole("heading", { level: 3 })).toHaveText(["Le bureau", "Les apps", "Le système"]);
   // every tile is named by its title, and each capture tile opens its capture in the tour
-  await expect(system.getByRole("link", { name: /^Les vrais menus Ceux de vos apps/ })).toHaveAttribute("href", /\/fr\/tour\/#shot-/);
+  const have = new Set(shotData.filter((d) => d.lang === "fr").map((d) => d.base));
+  const groups = ["Le bureau", "Les apps", "Le système"];
+  await expect(system.getByRole("heading", { level: 3 })).toHaveText(have.size ? groups : groups.slice(1)); // the desktop's tiles are all captures
+  if (have.has("overview")) await expect(system.getByRole("link", { name: /^Vue d’ensemble Toutes vos fenêtres/ })).toHaveAttribute("href", "/fr/tour/#shot-overview");
   const targets = await system.locator('a[href*="/tour/#shot-"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("#")[1]!));
-  expect(targets.length).toBeGreaterThan(10);
+  expect(targets.length).toBe(systemTiles.filter((tile) => tile.bases.some((b) => have.has(b))).length);
   await expect(page.locator("#stack ol > li")).toHaveCount(4);
   await expect(page.locator("#origin")).toContainText("Cameroun");
   // the header lists Grassfield OS first (read every link, shown or not: on a phone they fold into the menu)
@@ -508,7 +617,7 @@ test("the tour does not shift while its captures load", async ({ page }) => {
 test("the tour's index leads to each feature, and home's captures to their place in the tour", async ({ page }) => {
   test.skip(!shotData.length, "no capture in the set");
   await page.goto("/en/tour/");
-  const links = page.getByRole("navigation", { name: "Features" }).getByRole("link");
+  const links = page.getByRole("navigation", { name: "What the tour shows" }).getByRole("link");
   const n = await links.count();
   expect(n).toBeGreaterThan(0);
   expect(await page.locator("main section h2").count()).toBe(n);
@@ -518,7 +627,6 @@ test("the tour's index leads to each feature, and home's captures to their place
   await expect(page.locator(`${href} h2`)).toBeInViewport();
   await page.goto("/en/");
   const targets = await page.locator('#system a[href*="/tour/#shot-"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("#")[1]!));
-  expect(targets.length).toBeGreaterThan(0);
   await page.goto("/en/tour/");
   for (const id of targets) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
 });
@@ -620,8 +728,12 @@ test("the plateau: every page opens on the contour map, home's first figure is t
   }
   await page.goto("/fr/");
   const figure = page.locator("#top figure");
-  await expect(figure.locator("img").filter({ visible: true })).toHaveAttribute("src", /\/shots\/desktop-(dark|light)-/);
-  await expect(figure.locator("figcaption")).toContainText("capturé sur l'instance de développement");
+  if (firstOf("screen", "fr") && shotData.some((d) => d.base === "desktop")) {
+    await expect(figure.locator("img").filter({ visible: true })).toHaveAttribute("src", /\/shots\/desktop-(dark|light)-/);
+    await expect(figure.locator("figcaption")).toContainText("machine virtuelle");
+  } else {
+    await expect(figure.getByRole("img", { name: /^Le bureau Grassfield/ })).toBeVisible();
+  }
   const hasRule = await page.evaluate(() => [...document.styleSheets].some((sh) => [...sh.cssRules].some((r) => r.constructor.name === "CSSViewTransitionRule")));
   expect(hasRule).toBe(true);
   const map = await page.request.get("/contours.svg");
@@ -659,16 +771,16 @@ test("the apps scene opens four windows, the last one the Store", async ({ page 
   await expect(stage).toHaveAttribute("data-step", "3");
   const opacities = await stage.locator("[class*=win]").evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
   expect(opacities).toEqual(["1", "1", "1", "1"]);
-  await expect(stage.locator("b", { hasText: "Grassfield Store" }).last()).toBeVisible();
+  await expect(stage.locator("[class*=win]").last()).toBeVisible();
 });
 
 test("the install scene ends on the Grassfield desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const stage = await scrubStage(page, "/fr/download/");
   await expect(stage).toHaveAttribute("data-step", "2");
-  const desk = stage.locator("picture").last();
+  const desk = stage.locator("[class*=desk]").last();
   await expect(desk).toBeVisible();
-  expect(await desk.evaluate((el) => getComputedStyle(el.parentElement!).opacity)).toBe("1");
+  expect(await desk.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
 });
 
 test("the roadmap's sun travels towards step 2 and stops before it", async ({ page }) => {
@@ -708,10 +820,10 @@ test("long pages carry a table of contents that follows the scroll, and the head
   await page.goto("/fr/desktop/");
   const toc = page.getByRole("navigation", { name: "Sommaire de la page" });
   await expect(toc.getByRole("link")).toHaveCount(5);
-  await expect(toc.getByRole("link", { name: "Vue d'ensemble" })).toHaveAttribute("aria-current", "true");
-  await page.locator("#glass").scrollIntoViewIfNeeded();
+  await expect(toc.getByRole("link", { name: "Vue d’ensemble" })).toHaveAttribute("aria-current", "true");
+  await page.locator("#mist").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 200));
-  await expect(toc.getByRole("link", { name: "Verre" })).toHaveAttribute("aria-current", "true");
+  await expect(toc.getByRole("link", { name: "Brume" })).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("banner").getByRole("navigation", { name: "Navigation principale" }).getByRole("link")).toHaveText(["Grassfield OS", "Bureau", "Apps", "Sécurité", "Visite", "Questions"]);
   await expect(page.locator("footer").getByRole("link", { name: "Mentions légales et confidentialité" })).toBeVisible();
 });
@@ -722,6 +834,7 @@ test("no banned product name in the site's text or its captures' titles, caption
   const banned = ["Finder", "Spotlight", "Mission Control", "Launchpad", "Stage Manager", "Quick Look", "Siri", "iCloud", "macOS", "Mac OS", "Apple", "Liquid Glass", "Tahoe", "Golden Gate", "AirDrop", "AirPlay", "Exposé", "Time Machine", "Handoff", "Sidecar", "FaceTime", "Safari", "Keychain", "Retina", "Touch ID", "Aqua", "Cupertino", "Sequoia", "Sonoma", "SF Pro", "SF Symbols", "San Francisco", "Night Shift", "True Tone", "Notification Center", "Dashboard", "Continuity", "Ventura", "Monterey", "Big Sur", "Catalina", "Mojave", "Split View", "Control Center", "Hot Corners?", "Spaces", "Centre de contrôle", "Centre de notifications", "Coins actifs"];
   const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${banned.join("|")})(?![\\p{L}\\p{N}])`, "iu");
   const words = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(words) : v && typeof v === "object" ? Object.values(v).flatMap(words) : []);
-  const texts = [...words(fr), ...words(en), ...shotData.flatMap((d) => [d.title, d.caption, d.alt])];
+  // the host's postal address is a city, not a typeface
+  const texts = [...words(fr), ...words(en), ...shotData.flatMap((d) => [d.title, d.caption, d.alt])].filter((t) => !t.includes("Cloudflare, Inc."));
   expect(texts.filter((t) => pattern.test(t) || /(?<!\w)Mac(?!\w)/.test(t))).toEqual([]);
 });

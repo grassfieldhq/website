@@ -27,19 +27,25 @@
 
   --gf-text: #f8f5f0;
   --gf-text-2: #dfddd7;
-  --gf-tint: rgb(33 31 27 / 0.72);
-  --gf-tint-rgb: 33 31 27;
-  --gf-light-tint-rgb: 246 244 239;
+  --gf-tint: rgb(23 34 28 / 0.72);
+  --gf-tint-rgb: 23 34 28;
+  --gf-light-tint-rgb: 232 241 230;
   --gf-light-text: #1d1b18;
   --gf-light-text-2: #3d3b37;
-  --gf-window: #2b2925;
-  --gf-sidebar: #25231f;
-  --gf-close: #e5534b;
-  --gf-min: #d9a93b;
-  --gf-zoom: #4fa64f;
-  --gf-green: #4fb36b;
+  --gf-window: #1f2722;
+  --gf-sidebar: #1a221e;
+  --gf-light-window: #fbfcfa;
+  --gf-light-sidebar: #eef3ed;
+  --gf-terre: #9b4a35;
+  --gf-ground: #f4f7f2;
+  --gf-forest: #173c2b;
+  --gf-green: #52ae71;
   --gf-green-ink: #06240f;
-  --gf-rim: rgb(255 255 255 / 0.16);
+  --gf-light-green: #27723f;
+  --gf-horizon: #8fcb9b;
+  --gf-rim: rgb(255 255 255 / 0.1);
+  /* Mist's grain: fixed noise in a tile of 140, very light (grassfield/docs/design-system.md, section 4.1) */
+  --gf-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .92 0 0 0 0 .87 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --font: var(--font-inter), "Noto Sans", system-ui, sans-serif;
   --display: var(--font-fraunces), Georgia, "Noto Serif", serif;

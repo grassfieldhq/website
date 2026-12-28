@@ -73,10 +73,10 @@
   align-items: center;
   gap: calc(var(--u) * 40);
   padding-bottom: calc(var(--u) * 14);
-  background: rgb(20 24 26 / 0.55);
-  -webkit-backdrop-filter: blur(calc(var(--u) * 30));
-  backdrop-filter: blur(calc(var(--u) * 30));
-  border-bottom: calc(var(--u) * 1) solid rgb(255 255 255 / 0.08);
+  background: var(--gf-grain), rgb(var(--gf-tint-rgb) / 0.6);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 28)) saturate(115%);
+  backdrop-filter: blur(calc(var(--u) * 28)) saturate(115%);
+  border-bottom: max(1px, calc(var(--u) * 1)) solid var(--gf-rim);
   transform: translateY(calc((1 - var(--e)) * -100%));
   opacity: var(--e);
 }
@@ -89,8 +89,18 @@
   isolation: isolate;
   box-shadow: 0 0 0 calc(var(--u) * 1) rgb(255 255 255 / 0.2);
 }
-.desk[data-on] {
-  box-shadow: 0 0 0 calc(var(--u) * 3) var(--gf-green);
+/* the current desktop wears the horizon line along its top, and its name is stronger */
+.desk[data-on]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 calc(var(--u) * 8) auto;
+  height: max(2px, calc(var(--u) * 2));
+  border-radius: calc(var(--u) * 1);
+  background: var(--gf-horizon);
+}
+.desk[data-on] span {
+  font-weight: 650;
 }
 .desk span {
   position: absolute;
@@ -130,7 +140,7 @@
   top: calc(var(--y0) * var(--u));
   width: calc(var(--w0) * var(--u));
   height: calc(var(--w0) * 0.66 * var(--u));
-  border-radius: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 16.7);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -145,47 +155,27 @@
 }
 .sticky[data-step="2"] .files {
   box-shadow:
-    0 0 0 calc(var(--u) * 5) var(--gf-green),
+    0 0 0 calc(var(--u) * 2) var(--gf-window),
+    0 0 0 calc(var(--u) * 7) var(--gf-horizon),
     0 calc(var(--u) * 30) calc(var(--u) * 70) rgb(0 0 0 / 0.5);
 }
 .winbar {
   flex: none;
-  height: calc(var(--u) * 40);
+  height: calc(var(--u) * 44);
   display: flex;
   align-items: center;
-  padding: 0 calc(var(--u) * 14);
-  background: #28282c;
-  border-bottom: calc(var(--u) * 1) solid rgb(0 0 0 / 0.4);
+  gap: calc(var(--u) * 14);
+  padding: 0 calc(var(--u) * 10);
+  background: var(--gf-sidebar);
   font-size: calc(var(--u) * 15);
 }
 .winbar[data-light] {
-  background: #ececee;
-  color: #28282c;
-  border-bottom-color: rgb(0 0 0 / 0.08);
+  background: #f0ddac;
+  color: #26231e;
 }
 .winbar b {
-  flex: 1;
-  text-align: center;
-  font-weight: 650;
-  margin-right: calc(var(--u) * 60);
+  font-weight: 600;
 }
-.lights {
-  display: flex;
-  gap: calc(var(--u) * 9);
-}
-.lights i {
-  width: calc(var(--u) * 14);
-  height: calc(var(--u) * 14);
-  border-radius: 50%;
-  background: var(--gf-close);
-}
-.lights i:nth-child(2) {
-  background: var(--gf-min);
-}
-.lights i:nth-child(3) {
-  background: var(--gf-zoom);
-}
-
 .filesBody {
   flex: 1;
   display: grid;
@@ -204,7 +194,7 @@
   background: rgb(255 255 255 / 0.14);
 }
 .filesSide i:nth-child(2) {
-  background: rgb(79 179 107 / 0.6);
+  background: var(--gf-green);
   width: 80%;
 }
 .filesGrid {
@@ -214,12 +204,13 @@
   padding: calc(var(--u) * 34);
   align-content: start;
 }
-.filesGrid img {
+.filesGrid svg {
   width: 100%;
 }
 
+/* a memo on its Gold paper */
 .notes {
-  background: #fbfbf8;
+  background: #f2e1b6;
 }
 .notesBody {
   padding: calc(var(--u) * 36) calc(var(--u) * 44);
@@ -230,20 +221,20 @@
   height: calc(var(--u) * 26);
   width: 55%;
   border-radius: 99px;
-  background: #1b1b1f;
+  background: #26231e;
   margin-bottom: calc(var(--u) * 10);
 }
 .notesBody i {
   height: calc(var(--u) * 12);
   border-radius: 99px;
-  background: #c9ccc8;
+  background: rgb(38 35 30 / 0.28);
 }
 .notesBody span {
   height: calc(var(--u) * 6);
 }
 
 .term {
-  background: #15171a;
+  background: #10181a;
 }
 .termBody {
   flex: 1;
@@ -280,13 +271,8 @@
   align-items: center;
   gap: calc(var(--u) * 8);
   padding: calc(var(--u) * 6) calc(var(--u) * 16) calc(var(--u) * 6) calc(var(--u) * 8);
-  border-radius: 99px;
   font-size: calc(var(--u) * 15);
   font-weight: 550;
-  background: var(--gf-tint);
-  -webkit-backdrop-filter: blur(calc(var(--u) * 20));
-  backdrop-filter: blur(calc(var(--u) * 20));
-  box-shadow: 0 0 0 calc(var(--u) * 1) var(--gf-rim) inset;
   opacity: 0;
   transform: translateY(calc(var(--u) * 8));
   transition:

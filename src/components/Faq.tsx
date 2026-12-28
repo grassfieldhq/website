@@ -1,9 +1,10 @@
 import type { Dict } from "@/i18n";
+import { project } from "@/lib/site";
 import { Dot } from "./Dot";
 import s from "./Faq.module.css";
 
 // Native <details>: keyboard and screen-reader support without script. FAQPage structured data for search engines.
-export function Faq({ t, limit, all, head = true }: { t: Dict["faq"]; limit?: number; all?: { href: string; label: string }; head?: boolean }) {
+export function Faq({ t, links, limit, all, head = true }: { t: Dict["faq"]; links: Dict["links"]; limit?: number; all?: { href: string; label: string }; head?: boolean }) {
   const items = limit ? t.items.slice(0, limit) : t.items;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -36,6 +37,15 @@ export function Faq({ t, limit, all, head = true }: { t: Dict["faq"]; limit?: nu
                 <i aria-hidden="true" />
               </summary>
               <p>{it.a}</p>
+              {it.links && (
+                <p className={s.links}>
+                  {it.links.map((k) => (
+                    <a key={k} href={project[k]}>
+                      {links[k]}
+                    </a>
+                  ))}
+                </p>
+              )}
             </details>
           ))}
         </div>

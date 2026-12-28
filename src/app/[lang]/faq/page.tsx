@@ -20,7 +20,7 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
   return (
     <PageShell t={t} lang={lang} path="faq/">
       <PageHero {...t.pages.faq} />
-      <Faq t={t.faq} head={false} />
+      <Faq t={t.faq} links={t.links} head={false} />
     </PageShell>
   );
 }

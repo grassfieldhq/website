@@ -14,7 +14,7 @@ export function Security({ t, locale, lang }: { t: Dict["security"]; locale: str
       <div className={`wrap ${s.grid}`}>
         {lock ? (
           <div className="reveal">
-            <Shot scene={lock.scene} mode="dark" sizes="(max-width: 900px) calc(100vw - 44px), 620px" />
+            <Shot scene={lock.scene} sizes="(max-width: 900px) calc(100vw - 44px), 620px" />
           </div>
         ) : (
         <div className="display reveal">
@@ -24,11 +24,11 @@ export function Security({ t, locale, lang }: { t: Dict["security"]; locale: str
               <Clock variant="date" locale={locale} placeholder="" />
             </div>
             <div className={s.time}>
-              <Clock variant="time" locale={locale} placeholder="9:41" />
+              <Clock variant="time" locale={locale} placeholder="10:24" />
             </div>
             <div className={s.user}>
-              <span className={s.av}>G</span>
-              <span>Grassfield</span>
+              <span className={s.av}>A</span>
+              <span>Awa</span>
               <span className={s.pw}>{t.password}</span>
             </div>
           </div>
