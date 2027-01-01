@@ -35,6 +35,8 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
 
 - `SUM` in `build.py` is the checksum of the install script that `packages.grassfield.site` serves (today's: 1.0.0-rc24). The check
   fails when they differ. Read the script before copying a new one.
+- The times on the home page (`bars` in `build.py`) come from `docs/testing/runs/` of the checkout: show the slowest or the 95 % value against the
+  300 ms limit, never the median, and name the version and the conditions.
 - The privacy page is `PRIVACY.md` and `PRIVACY.fr.md` of the checkout: build again when they change.
 
 ## Before it replaces the earlier site
@@ -45,4 +47,5 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
 - [ ] The earlier site has a page for security and one for legal terms. `src/_redirects` sends their addresses to Privacy and About:
       decide whether one of them needs a page of its own.
 - [ ] José and a part of Search are described as they are in 1.0.0-rc25: publish that version first, or change the text.
+- [ ] The phone section describes what no real phone has confirmed yet (`docs/release/1.0-plan.md` of the checkout): try it, then take its note out.
 - [ ] `noindex`, `robots.txt` and `X-Robots-Tag` stay until the owner announces Grassfield.

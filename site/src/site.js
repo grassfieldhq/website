@@ -3,16 +3,17 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const all = (s, r = document) => [...r.querySelectorAll(s)];
 
-// The end of the title goes through its words once, then stays on the first.
+// The end of the title goes through its words once, then stays on the first. All of it takes less than five seconds: past that, WCAG 2.2.2
+// asks for a way to stop it.
 for (const b of all('.hero h1 b')) {
   const words = b.dataset.words.split('|');
   let i = 0;
   const next = () => {
     if (i >= words.length) return;
     b.classList.add('out');
-    setTimeout(() => { i++; b.textContent = words[i % words.length]; b.classList.remove('out'); setTimeout(next, 2300); }, 330);
+    setTimeout(() => { i++; b.textContent = words[i % words.length]; b.classList.remove('out'); setTimeout(next, 1100); }, 330);
   };
-  if (!still) setTimeout(next, 2300);
+  if (!still) setTimeout(next, 1000);
 }
 
 // The desktop: the moment of the day (the visitor's own hour first) and the form of the Dock.

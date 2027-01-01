@@ -21,7 +21,7 @@ const server = http.createServer((q, r) => {
   r.writeHead(f ? 200 : 404, { ...headers, 'content-type': TYPE[path.extname(f ?? '.html')] ?? 'text/plain' }).end(fs.readFileSync(f ?? D + '/404.html'));
 });
 
-let failed = 0;
+let failed = 0, stops = 0;
 const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL', name); };
 
 (async () => {
@@ -40,7 +40,7 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
   // Every page, at six widths and in both themes: nothing wider than the screen, no error, nothing the policy refuses,
   // and at two widths nothing axe finds against WCAG 2.2 AA.
   const jobs = [];
-  for (const l of ['fr', 'en']) for (const n of PAGES[l]) for (const w of [360, 390, 768, 1024, 1366, 1440]) for (const dark of [0, 1]) jobs.push([l, n, w, dark]);
+  for (const l of ['fr', 'en']) for (const n of PAGES[l]) for (const w of [320, 390, 768, 1024, 1366, 1440]) for (const dark of [0, 1]) jobs.push([l, n, w, dark]);
   const count = jobs.length, wrong = [];
   const views = Promise.all([1, 2, 3, 4].map(async () => {
     while (jobs.length) {
@@ -61,12 +61,14 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
   await p.goto(U + '/');
   await p.waitForURL(U + '/fr/');
   ok('the bare address opens French for a browser in French', true);
-  const seen = new Set();
-  for (let i = 0; i < 30; i++) { seen.add(await p.locator('h1 b').textContent()); await p.waitForTimeout(480); }
-  await p.waitForTimeout(2500);
-  const rest = await p.locator('h1 b').textContent();
-  await p.waitForTimeout(2800);
-  ok(`the title shows ${seen.size} endings, then rests`, seen.size === 5 && rest === await p.locator('h1 b').textContent());
+  await p.addInitScript(() => addEventListener('DOMContentLoaded', () => {
+    const b = document.querySelector('.hero h1 b'); window.turns = [];
+    if (b) new MutationObserver(() => window.turns.push([b.textContent, performance.now()])).observe(b, { childList: true });
+  }));
+  await p.reload();
+  await p.waitForTimeout(8000);
+  const turns = await p.evaluate(() => window.turns);
+  ok(`the title changes ${turns.length} times and rests after ${(turns.at(-1)[1] / 1000).toFixed(1)} s, under five`, turns.length === 3 && turns.at(-1)[1] < 4700);
   await p.getByRole('button', { name: 'Nuit' }).click();
   await p.getByRole('button', { name: 'Étagère' }).click();
   ok('the desktop changes', await p.locator('.desk.night').count() === 1 && await p.locator('.dk.shelf').count() === 1);
@@ -87,6 +89,30 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
   await p.waitForURL(U + '/en/discover');
   ok('the menu on a phone', true);
   ok('no error ' + bad.join(' | '), !bad.length);
+
+  // The focus ring, as drawn: each stop of the Tab key, 3:1 against what is around it.
+  const faint = [];
+  await Promise.all([['fr/', 0], ['fr/', 1], ['fr/installer', 0], ['fr/installer', 1], ['fr/a-propos', 0], ['en/', 0]].map(async ([at, dark]) => {
+    const { p: q, c } = await open({ colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' }), look = await b.newPage();
+    await q.goto(`${U}/${at}`);
+    for (let n = 0; n < 80; n++) {
+      await q.keyboard.press('Tab');
+      const r = await q.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return e === document.body ? null : { x: r.x + r.width / 2, y: r.y, name: (e.getAttribute('aria-label') ?? e.textContent).trim().slice(0, 30) }; });
+      if (!r) break;
+      if (r.y < 16 || r.y > 850) continue;
+      const png = (await q.screenshot({ clip: { x: Math.round(r.x), y: Math.round(r.y) - 14, width: 1, height: 15 } })).toString('base64');
+      const ratio = await look.evaluate(async png => {
+        const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + png)).blob()), k = new OffscreenCanvas(1, m.height).getContext('2d');
+        k.drawImage(m, 0, 0);
+        const light = y => { const [r, g, b] = [...k.getImageData(0, y, 1, 1).data].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+        return Math.max(...Array.from({ length: m.height }, (_, y) => { const a = light(0), b = light(y); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }));
+      }, png);
+      stops++;
+      if (ratio < 3) faint.push(`${at}${dark ? ' dark' : ''} "${r.name}" ${ratio.toFixed(2)}`);
+    }
+    await c.close();
+  }));
+  ok(`the focus ring is seen on ${stops} stops of the keyboard ${faint.join(' | ')}`, stops > 100 && !faint.length);
 
   let lost = 0;
   for (const [from, to] of moved) { const r = await p.request.get(U + from); if (!r.ok() || new URL(r.url()).pathname !== to) { lost++; console.log('  lost', from); } }
