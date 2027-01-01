@@ -1,13 +1,14 @@
-// Cloudflare Workers project "website": the static export in out/ served as static assets, no Worker code. Cloudflare's
-// Git integration (Workers Builds) runs `npx wrangler deploy` on every push to main; wrangler runs the build below first.
-// Headers: public/_headers (copied to out/_headers). The site answers on its custom domains, grassfield.site and
-// www.grassfield.site (owner decision of 2026-11-05), and on the workers.dev address.
+// Cloudflare Workers project "website": the files of site/dist served as static assets, no Worker code. They are committed, so there is
+// nothing to build here. Cloudflare's Git integration (Workers Builds) runs `npx wrangler deploy` on every push to main: merging publishes.
+// Headers and the earlier site's addresses: site/src/_headers and site/src/_redirects, copied to site/dist by site/build.py. The site
+// answers on its custom domains, grassfield.site and www.grassfield.site (owner decision of 2026-11-05), and on the workers.dev address.
 {
   "name": "website",
   "compatibility_date": "2026-10-01",
-  "build": { "command": "npm ci && npm run build" },
+  // Not a build: a lock. On Cloudflare, a branch other than main stops here, whatever the project's settings say.
+  "build": { "command": "[ -z \"$WORKERS_CI\" ] || [ \"$WORKERS_CI_BRANCH\" = main ] || { echo 'Only main publishes the site.'; exit 1; }" },
   "assets": {
-    "directory": "./out",
+    "directory": "./site/dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },

@@ -1,7 +1,7 @@
-# The new Grassfield website
+# The Grassfield website
 
 Five pages in French and English: home, discover, install, privacy, about. Plain files, no framework, no request to another
-host. **Not online**: Cloudflare still serves the earlier site (`out/`), and nothing outside this folder changed but `NOTICE.md`.
+host. Cloudflare serves `dist/` as it is committed, from `main` (`../wrangler.jsonc`, and Deployment in `../README.md`).
 
 | Path | What it is |
 |---|---|
@@ -39,13 +39,16 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
   300 ms limit, never the median, and name the version and the conditions.
 - The privacy page is `PRIVACY.md` and `PRIVACY.fr.md` of the checkout: build again when they change.
 
-## Before it replaces the earlier site
+## Before the merge that puts it online
 
-- [ ] In `wrangler.jsonc`: `assets.directory` to `./site/dist`, and no `build`.
-- [ ] `.github/workflows/release-sync.yml` writes `src/lib/published.ts`, which this site does not read: have it compare the checksum instead.
-- [ ] `.github/workflows/ci.yml` and `tests/` check the earlier site: run `site/tools/check.mjs` in their place.
-- [ ] The earlier site has a page for security and one for legal terms. `src/_redirects` sends their addresses to Privacy and About:
-      decide whether one of them needs a page of its own.
-- [ ] José and a part of Search are described as they are in 1.0.0-rc25: publish that version first, or change the text.
-- [ ] The phone section: the owner tried it with an Android phone (2027-01-01, all well). An iPhone has not been tried: do it, then take the note out.
-- [ ] `noindex`, `robots.txt` and `X-Robots-Tag` stay until the owner announces Grassfield.
+- [ ] José and a part of Search are described as they are in 1.0.0-rc25: publish that version first, or change the text. A new version
+      changes the install script: `SUM` follows.
+- [ ] The earlier site had a page for security and one for legal terms. `src/_redirects` sends their addresses to Privacy and About:
+      the owner decides whether one of them needs a page of its own.
+
+## After it
+
+- [ ] An iPhone with the phone section: the owner tried it with an Android phone (2027-01-01, all well). Then take its note out.
+- [ ] A look in Firefox and Safari, and with a screen reader: the checks only run Chromium.
+- [ ] The earlier site's sources, and the CI job `check` with them: the owner says when.
+- [ ] `noindex` (in `build.py`), `src/robots.txt` and `X-Robots-Tag` (in `src/_headers`) stay until the owner announces Grassfield.

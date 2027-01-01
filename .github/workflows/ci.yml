@@ -9,6 +9,27 @@ permissions:
   contents: read
 
 jobs:
+  # The site Cloudflare serves (site/dist).
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node site/tools/check.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: pages
+          path: site/preview/pages/
+          retention-days: 7
+
+  # The earlier site, no longer served: this job goes when its sources go.
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
