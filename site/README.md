@@ -47,5 +47,5 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
 - [ ] The earlier site has a page for security and one for legal terms. `src/_redirects` sends their addresses to Privacy and About:
       decide whether one of them needs a page of its own.
 - [ ] José and a part of Search are described as they are in 1.0.0-rc25: publish that version first, or change the text.
-- [ ] The phone section describes what no real phone has confirmed yet (`docs/release/1.0-plan.md` of the checkout): try it, then take its note out.
+- [ ] The phone section: the owner tried it with an Android phone (2027-01-01, all well). An iPhone has not been tried: do it, then take the note out.
 - [ ] `noindex`, `robots.txt` and `X-Robots-Tag` stay until the owner announces Grassfield.
