@@ -1,12 +1,10 @@
-import next from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import js from "@eslint/js";
+import globals from "globals";
 
-const config = [
-  ...next,
-  ...nextTs,
-  // Icons and captures are static SVG/WebP files served as-is by the static export: plain <img> is intended.
-  { rules: { "@next/next/no-img-element": "off" } },
-  { ignores: [".next/**", "out/**", "playwright-report/**", "test-results/**", "next-env.d.ts"] },
+export default [
+  { ignores: ["site/dist/**", "site/preview/**"] },
+  js.configs.recommended,
+  { files: ["site/src/*.js"], languageOptions: { sourceType: "script", globals: globals.browser } },
+  // The tools run in Node, and hand functions to the pages they open.
+  { files: ["site/tools/*.mjs"], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 ];
-
-export default config;

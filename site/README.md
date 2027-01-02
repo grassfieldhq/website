@@ -33,16 +33,18 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
 
 ## With each version of Grassfield
 
-- `SUM` in `build.py` is the checksum of the install script that `packages.grassfield.site` serves (today's: 1.0.0-rc24). The check
-  fails when they differ. Read the script before copying a new one.
+- `SUM` in `build.py` is the checksum of the install script that `packages.grassfield.site` serves. The check fails when they differ.
+  Read the script before copying a new one. Put the script on the host first, then change the site.
 - The times on the home page (`bars` in `build.py`) come from `docs/testing/runs/` of the checkout: show the slowest or the 95 % value against the
   300 ms limit, never the median, and name the version and the conditions.
 - The privacy page is `PRIVACY.md` and `PRIVACY.fr.md` of the checkout: build again when they change.
 
 ## Before the merge that puts it online
 
-- [ ] José and a part of Search are described as they are in 1.0.0-rc25: publish that version first, or change the text. A new version
-      changes the install script: `SUM` follows.
+- [ ] The host still serves the install script of 1.0.0-rc13 (`eda7ef21…`), which sets Grassfield's start screen and rebuilds the boot image
+      wherever Plymouth is installed. The script of rc16 to rc25 (`just render-install`) is
+      `5d199ec74b044fae0d3f7874038ace2360b5e1fa55f6ded83300918b0735b46d`, and the Install page describes that one. Put it on the host with its
+      `.sha256`, then change `SUM` and build.
 - [ ] The earlier site had a page for security and one for legal terms. `src/_redirects` sends their addresses to Privacy and About:
       the owner decides whether one of them needs a page of its own.
 
@@ -50,5 +52,4 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
 
 - [ ] An iPhone with the phone section: the owner tried it with an Android phone (2027-01-01, all well). Then take its note out.
 - [ ] A look in Firefox and Safari, and with a screen reader: the checks only run Chromium.
-- [ ] The earlier site's sources, and the CI job `check` with them: the owner says when.
 - [ ] `noindex` (in `build.py`), `src/robots.txt` and `X-Robots-Tag` (in `src/_headers`) stay until the owner announces Grassfield.

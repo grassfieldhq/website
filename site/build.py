@@ -10,7 +10,7 @@ S = Path(__file__).resolve().parent
 R = Path(os.environ.get("GRASSFIELD", S.parent.parent / "grassfield"))
 D = S / "dist"
 GH = "https://github.com/grassfieldhq/grassfield"
-# As served by packages.grassfield.site on 2027-01-01 (1.0.0-rc24). To change with each version: docs/release/install-page.md.
+# As served by packages.grassfield.site on 2027-01-02: the script of 1.0.0-rc13. The one of rc16 to rc25 (5d199ec7…) is not on the host yet.
 SUM = "eda7ef2123b3b6fa27b832c3b1471d655c4c5de6477953d7044b745fc4095131"
 KEY = "E4921A382C349308BAA50D2F44C31B5D862EBEFA"
 RUN = "curl -fsSL https://packages.grassfield.site/install/grassfield-install.sh | bash"
