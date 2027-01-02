@@ -1,9 +1,5 @@
 node_modules/
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
-playwright-report/
-test-results/
+site/preview/
+__pycache__/
 .DS_Store
 .wrangler/

@@ -1,0 +1,28 @@
+name: install script
+
+# The Install page shows the checksum of the install script, and tells people not to run a script that differs. This run compares it every
+# hour with the script packages.grassfield.site serves. It never copies the new value: ADR-0043 IN8 wants a copy that does not depend on the
+# package server, so a person reads the script, then changes SUM in site/build.py.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the script served with the pages
+        shell: bash
+        run: |
+          served=$(curl -fsSL --retry 3 https://packages.grassfield.site/install/grassfield-install.sh | sha256sum | cut -d' ' -f1)
+          for page in site/dist/fr/installer.html site/dist/en/install.html; do
+            grep -q "$served" "$page" || { echo "::error::$page does not show the checksum of the script served now: $served"; exit 1; }
+          done
+          echo "Both pages show $served"

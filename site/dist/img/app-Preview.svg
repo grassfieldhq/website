@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="4.571 4.571 118.857 118.857">
+  <!-- Grassfield Viewer: a picture of two hills under the sun, in its frame, on terre.
+       The app tile of cahier des charges R-4.9.1: one 104 px rounded square of radius 23.4 on the 128 grid, a ground of the brand
+       palette, one light from the top, two planes of Mist (the nearer over the farther), a white glyph that holds 3:1 over all of it
+       (R-4.9.3; tests/ci/app_tiles.py). CC-BY-SA-4.0, see branding/LICENSES.md. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9B4A35"/>
+      <stop offset="1" stop-color="#9B4A35"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="23.4" fill="url(#ground)"/>
+  <rect x="12" y="12" width="104" height="104" rx="23.4" fill="url(#light)"/>
+  <!-- The planes follow the tile's corners themselves: Qt draws no clip-path. -->
+  <g id="mist" fill="#FFFFFF" fill-opacity=".1">
+    <path d="M12 84C30 68 48 70 66 78C84 86 100 78 116 66V92.6A23.4 23.4 0 0 1 92.6 116H35.4A23.4 23.4 0 0 1 12 92.6Z"/>
+    <path d="M13.59 101.08C33.06 90.21 52.53 94.11 72 98C90 101 104 96 116 90V92.6A23.4 23.4 0 0 1 92.6 116H35.4A23.4 23.4 0 0 1 13.59 101.08Z"/>
+  </g>
+  <rect x="12.5" y="12.5" width="103" height="103" rx="22.9" fill="none" stroke="#FFFFFF" stroke-opacity=".35"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="40" width="60" height="48" rx="7"/>
+    <path d="M36 78C46 64 56 64 65 73C73 64 83 63 92 72"/>
+  </g>
+  <circle cx="78" cy="54" r="5" fill="#FFFFFF"/>
+</svg>

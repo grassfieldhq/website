@@ -1,0 +1,3 @@
+# Closed until the owner announces Grassfield.
+User-agent: *
+Disallow: /
