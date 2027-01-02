@@ -38,8 +38,8 @@ for (const kind of ["symbolic", "apps"]) {
     await sync(from, join(site, "public/icons", kind, name));
   }
 }
-// The favicon: the small mark in the green of Grassfield's app icons (#26763F, branding/icons/apps).
-await sync(join(dir, "branding/icons/symbolic/grassfield-logo.svg"), join(site, "src/app/icon.svg"), (s) => s.replace(/fill="#000(000)?"/g, 'fill="#26763F"'));
+// The favicon: the small mark in the brand green (color.brand.green, ui/tokens/tokens.json).
+await sync(join(dir, "branding/icons/symbolic/grassfield-logo.svg"), join(site, "src/app/icon.svg"), (s) => s.replace(/fill="#000(000)?"/g, 'fill="#27723F"'));
 
 // The product palette: the renders show the product in its dark appearance.
 const tokens = JSON.parse(await readFile(join(dir, "ui/tokens/tokens.json"), "utf8"));
