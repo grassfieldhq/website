@@ -5,7 +5,7 @@ host. Cloudflare serves `dist/` as it is committed, from `main` (`../wrangler.js
 
 | Path | What it is |
 |---|---|
-| `dist/` | The site, ready for a static host. Generated, except `dist/img/*.webp`: change the sources, then build. |
+| `dist/` | The site, ready for a static host. Generated, except `dist/img/*.webp` and `og-*.jpg`: change the sources, then build. |
 | `build.py` | The pages and every sentence of both languages (`t("français", "English")`). |
 | `src/` | Style, script, and what Cloudflare reads: `_headers`, `_redirects`, `robots.txt`. |
 | `assets/` | The hills and the meadow as SVG, the typeface cut down to the characters used, the photo in the pictures. |
@@ -32,6 +32,11 @@ each page says so. To put captures in their place, keep the names (`dist/img/fil
 
 To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/shoot.mjs`, `python3 site/tools/webp.py`.
 
+## Search engines and shared links
+
+`build.py` writes the head of each page (its own address, the other language, the picture and text of a shared link), the structured data of the
+home pages and `sitemap.xml`. `node site/tools/og.mjs` draws the picture again, after a build. The check fails when one of them is missing.
+
 ## With each version of Grassfield
 
 - `SUM` in `build.py` is the checksum of the install script that `packages.grassfield.site` serves. The check fails when they differ.
@@ -54,3 +59,4 @@ To draw them again: `node site/tools/art.mjs` (wallpapers), `node site/tools/sho
 - [ ] An iPhone with the phone section: the owner tried it with an Android phone (2027-01-01, all well). Then take its note out.
 - [ ] A look in Firefox and Safari, and with a screen reader: the checks only run Chromium.
 - [ ] `noindex` (in `build.py`), `src/robots.txt` and `X-Robots-Tag` (in `src/_headers`) stay until the owner announces Grassfield.
+      Take the three out together: the check fails when one is left. Then give `https://grassfield.site/sitemap.xml` to Google Search Console.

@@ -1,3 +1,5 @@
 # Closed until the owner announces Grassfield.
 User-agent: *
 Disallow: /
+
+Sitemap: https://grassfield.site/sitemap.xml

@@ -3,13 +3,14 @@
 
 The symbols, icons, portrait and privacy text come from a checkout of grassfieldhq/grassfield: the GRASSFIELD variable, or the
 folder "grassfield" beside this repository. With --preview, one page that holds every view is written to preview/ too."""
-import argparse, html, os, re, shutil, sys
+import argparse, html, json, os, re, shutil, sys
 from pathlib import Path
 import markdown
 S = Path(__file__).resolve().parent
 R = Path(os.environ.get("GRASSFIELD", S.parent.parent / "grassfield"))
 D = S / "dist"
 GH = "https://github.com/grassfieldhq/grassfield"
+SITE = "https://grassfield.site"
 # As served by packages.grassfield.site on 2027-01-02: the script of 1.0.0-rc13. The one of rc16 to rc25 (5d199ec7…) is not on the host yet.
 SUM = "eda7ef2123b3b6fa27b832c3b1471d655c4c5de6477953d7044b745fc4095131"
 KEY = "E4921A382C349308BAA50D2F44C31B5D862EBEFA"
@@ -208,6 +209,7 @@ class Site:
         t = self.t
         src = (R / ("PRIVACY.fr.md" if self.fr else "PRIVACY.md")).read_text()
         body = markdown.markdown(src, extensions=["sane_lists"])
+        body = re.sub(r"<h1>.*?</h1>\s*", "", body, count=1, flags=re.S)  # the page has its title already
         body = "".join(x if x.startswith("<") else x.replace("'", "’") for x in re.split(r"(<code>.*?</code>|<[^>]+>)", body, flags=re.S))
         body = re.sub(r'href="(?!https?:|mailto:|#)([^"]+)"', lambda m: f'href="{GH}/blob/main/{m[1]}"', body)
         if self.fr: body = re.sub(r" ([:;?!»])", "\u00a0\\1", body).replace("« ", "«\u00a0")
@@ -230,13 +232,36 @@ class Site:
         return f'<a class="skip" href="#{"main-" + SLUG[page][0 if self.fr else 1]}">{t("Aller au contenu","Skip to content")}</a>{self.nav(page)}<main id="main-{SLUG[page][0 if self.fr else 1]}" tabindex="-1" style="outline:0">{getattr(self, page)()}</main>{self.foot()}'
     def title(self, page):
         t = self.t
-        return {"home": "Grassfield", "discover": t("Découvrir Grassfield","Discover Grassfield"), "install": t("Installer Grassfield","Install Grassfield"), "privacy": t("Confidentialité · Grassfield","Privacy · Grassfield"), "about": t("À propos de Grassfield","About Grassfield")}[page]
+        return {"home": t("Grassfield, un bureau calme pour Omarchy","Grassfield, a calm desktop for Omarchy"), "discover": t("Découvrir Grassfield","Discover Grassfield"), "install": t("Installer Grassfield","Install Grassfield"), "privacy": t("Confidentialité · Grassfield","Privacy · Grassfield"), "about": t("À propos de Grassfield","About Grassfield")}[page]
 
 DESC = {"home": ("Un bureau calme et complet pour Omarchy, en français et en anglais. Gratuit, ouvert, sans compte.", "A calm, complete desktop for Omarchy, in English and French. Free, open, no account."),
     "discover": ("Les fenêtres, les bureaux, la recherche, les réglages rapides, José et les raccourcis de Grassfield.", "Grassfield’s windows, desktops, search, quick settings, José and keyboard shortcuts."),
     "install": ("La commande d’installation de Grassfield, ce qu’elle change, comment vérifier le script et comment revenir à Omarchy.", "The command that installs Grassfield, what it changes, how to check the script and how to go back to Omarchy."),
     "privacy": ("Ce que Grassfield envoie, à qui, et ce qu’il garde sur votre ordinateur.", "What Grassfield sends, to whom, and what it keeps on your computer."),
     "about": ("D’où vient Grassfield, qui le fait, où il en est et comment aider.", "Where Grassfield comes from, who makes it, where it stands and how to help.")}
+def url(page, fr):
+    return f"{SITE}/{'fr' if fr else 'en'}/" + ("" if page == "home" else SLUG[page][0 if fr else 1])
+def alternates(page):  # the bare address chooses a language, so it stands for the two home pages; elsewhere English is for everybody else
+    other = SITE + "/" if page == "home" else url(page, False)
+    return [("fr", url(page, True)), ("en", url(page, False)), ("x-default", other)]
+def meta(here, page, lang, title, desc):
+    """What search engines and link previews read, with whole addresses as both ask. tools/og.mjs draws the picture."""
+    alt = {"fr": "Le logo de Grassfield, « Votre bureau. Plus calme. » et une fenêtre de Fichiers devant des collines", "en": "The Grassfield logo, “Your desktop. Calmer.” and a Files window in front of hills"}[lang]
+    og = {"type": "website", "site_name": "Grassfield", "title": title, "description": desc, "url": here, "locale": {"fr": "fr_FR", "en": "en_GB"}[lang], "locale:alternate": {"fr": "en_GB", "en": "fr_FR"}[lang],
+        "image": f"{SITE}/img/og-{lang}.jpg", "image:width": "1200", "image:height": "630", "image:alt": alt}
+    return (f'<meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{here}">'
+        + "".join(f'<link rel="alternate" hreflang="{l}" href="{a}">' for l, a in alternates(page))
+        + "".join(f'<meta property="og:{k}" content="{html.escape(v)}">' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">')
+def data(fr):
+    """Structured data of the home pages: only what the pages say too."""
+    site = {"@type": "WebSite", "@id": SITE + "/#site", "name": "Grassfield", "url": SITE + "/", "inLanguage": ["fr", "en"]}
+    app = {"@type": "SoftwareApplication", "name": "Grassfield", "description": DESC["home"][0 if fr else 1], "url": url("home", fr), "image": f"{SITE}/img/og-{'fr' if fr else 'en'}.jpg", "applicationCategory": "DesktopEnhancementApplication",
+        "operatingSystem": "Omarchy 4.6+ (Arch Linux, x86_64)", "inLanguage": ["fr", "en"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "downloadUrl": url("install", fr), "sameAs": GH, "author": {"@type": "Person", "name": "Chapdel KAMGA"}, "isPartOf": {"@id": SITE + "/#site"}}
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [site, app]}, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+def sitemap():
+    one = lambda p, fr: f"<url><loc>{url(p, fr)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{a}"/>' for l, a in alternates(p)) + "</url>\n"
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(one(p, fr) for p in SLUG for fr in (True, False)) + "</urlset>\n"
 ROOT = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Grassfield</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/img/icon.svg"><link rel="stylesheet" href="/site.css">%s</head><body><main class="w head" style="min-height:80vh">%s<p class="lead"><a class="more" lang="fr" href="/fr/">Grassfield en français</a><br><a class="more" href="/en/">Grassfield in English</a></p></main></body></html>
 """
@@ -258,10 +283,11 @@ def pages():
     for fr in (True, False):
         s = Site(fr, False)
         for p in SLUG:
-            alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{s.u(p, l == "fr") if (l == "fr") != fr else s.u(p)}">' for l in ("fr", "en"))
-            (D / ("fr" if fr else "en") / s.u(p)).write_text(f'<!DOCTYPE html>\n<html lang="{"fr" if fr else "en"}"><head><meta charset="utf-8"><title>{s.title(p)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{DESC[p][0 if fr else 1]}"><meta name="robots" content="noindex">{alt}<link rel="icon" href="../img/icon.svg"><link rel="stylesheet" href="../site.css"></head><body>{s.view(p)}<script src="../site.js"></script></body></html>')
-    (D / "index.html").write_text(ROOT % ('<script src="/start.js"></script>', "<h1>Grassfield</h1>"))
+            lang, desc = "fr" if fr else "en", DESC[p][0 if fr else 1]
+            (D / ("fr" if fr else "en") / (("index" if p == "home" else SLUG[p][0 if fr else 1]) + ".html")).write_text(f'<!DOCTYPE html>\n<html lang="{"fr" if fr else "en"}"><head><meta charset="utf-8"><title>{s.title(p)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{meta(url(p, fr), p, lang, s.title(p), desc)}{data(fr) if p == "home" else ""}<link rel="icon" href="../img/icon.svg"><link rel="stylesheet" href="../site.css"></head><body>{s.view(p)}<script src="../site.js"></script></body></html>')
+    (D / "index.html").write_text(ROOT % (meta(SITE + "/", "home", "en", "Grassfield", " ".join(DESC["home"])) + '<script src="/start.js"></script>', "<h1>Grassfield</h1>"))
     (D / "404.html").write_text(ROOT % ("", '<h1><span lang="fr">Page introuvable.</span> Page not found.</h1>'))
+    (D / "sitemap.xml").write_text(sitemap())
 
 def preview():
     """One document with the ten views, for a place that shows a single page. Never deployed."""

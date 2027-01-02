@@ -5,7 +5,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 export const D = path.join(import.meta.dirname, '../dist');
-const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const headers = Object.fromEntries(fs.readFileSync(D + '/_headers', 'utf8').split('\n\n')[1].split('\n').filter(l => l.startsWith('  '))
   .map(l => [l.slice(2, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()]).filter(([k]) => k !== 'Strict-Transport-Security'));
 export const moved = new Map(fs.readFileSync(D + '/_redirects', 'utf8').split('\n').filter(l => l.startsWith('/')).map(l => l.split(' ')));

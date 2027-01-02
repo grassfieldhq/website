@@ -110,6 +110,27 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
     if (!/^(https?:|mailto:)/.test(m[1])) links.set(new URL(m[1], `${U}/${l}/`).href, `${l}/${f} ${m[1]}`);
   for (const [to, from] of links) { const r = await p.request.get(to, { maxRedirects: 0 }); if (r.status() !== 200) { lost++; console.log('  lost', from, r.status()); } }
   ok('every link and every earlier address leads to a page', !lost);
+  // What search engines and link previews read: one title, whole addresses that answer, both languages, a picture, and the site closed or open
+  // everywhere at once (the three places that close it: build.py, robots.txt, _headers).
+  const SITE = 'https://grassfield.site', amiss = [], listed = [], closed = new Set();
+  const answers = async u => u.startsWith(SITE + '/') && (await p.request.get(u.replace(SITE, U), { maxRedirects: 0 })).status() === 200;
+  for (const l of ['fr', 'en']) for (const n of PAGES[l]) {
+    const t = fs.readFileSync(`${D}/${l}/${n || 'index'}.html`, 'utf8'), all = r => [...t.matchAll(r)].map(m => m[1]), own = `${SITE}/${l}/${n}`, say = x => amiss.push(`${l}/${n} ${x}`);
+    listed.push(own);
+    closed.add(/name="robots" content="noindex"/.test(t));
+    if (all(/<h1[ >](.)/g).length !== 1) say('h1');
+    if (all(/<title>(.{10,60})<\/title>/g).length !== 1 || all(/name="description" content="(.{50,160})"/g).length !== 1) say('title or description');
+    if (all(/rel="canonical" href="([^"]+)"/g).join() !== own || all(/property="og:url" content="([^"]+)"/g).join() !== own) say('canonical');
+    const other = Object.fromEntries([...t.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]));
+    if (Object.keys(other).join() !== 'fr,en,x-default' || other[l] !== own) say('languages');
+    for (const u of [...Object.values(other), ...all(/property="og:image" content="([^"]+)"/g)]) if (!await answers(u)) say(u);
+    for (const j of all(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(j);
+  }
+  const map = [...fs.readFileSync(D + '/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)/g)].map(m => m[1]);
+  if (map.sort().join() !== listed.sort().join()) amiss.push('sitemap.xml');
+  closed.add(/^Disallow: \/$/m.test(fs.readFileSync(D + '/robots.txt', 'utf8'))).add(/X-Robots-Tag: noindex/.test(fs.readFileSync(D + '/_headers', 'utf8')));
+  if (closed.size !== 1) amiss.push('closed to search engines in one place and open in another');
+  ok(`search engines and link previews find what they need (${[...closed].map(c => c ? 'closed' : 'open').join(' and ')}) ${amiss.join(' | ')}`, !amiss.length);
   ok('a page that does not exist says so', (await p.request.get(U + '/fr/nothing')).status() === 404);
 
   // The checksum the page shows is the one of the script that is served today. Not a failure of the site without a network.
