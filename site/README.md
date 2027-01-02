@@ -58,5 +58,5 @@ home pages and `sitemap.xml`. `node site/tools/og.mjs` draws the picture again, 
 
 - [ ] An iPhone with the phone section: the owner tried it with an Android phone (2027-01-01, all well). Then take its note out.
 - [ ] A look in Firefox and Safari, and with a screen reader: the checks only run Chromium.
-- [ ] `noindex` (in `build.py`), `src/robots.txt` and `X-Robots-Tag` (in `src/_headers`) stay until the owner announces Grassfield.
-      Take the three out together: the check fails when one is left. Then give `https://grassfield.site/sitemap.xml` to Google Search Console.
+- [x] The site is open to search engines (owner, 2027-01-02).
+- [ ] Give `https://grassfield.site/sitemap.xml` to Google Search Console and Bing Webmaster Tools.

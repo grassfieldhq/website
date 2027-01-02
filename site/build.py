@@ -263,7 +263,7 @@ def sitemap():
     one = lambda p, fr: f"<url><loc>{url(p, fr)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{a}"/>' for l, a in alternates(p)) + "</url>\n"
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(one(p, fr) for p in SLUG for fr in (True, False)) + "</urlset>\n"
 ROOT = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Grassfield</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/img/icon.svg"><link rel="stylesheet" href="/site.css">%s</head><body><main class="w head" style="min-height:80vh">%s<p class="lead"><a class="more" lang="fr" href="/fr/">Grassfield en français</a><br><a class="more" href="/en/">Grassfield in English</a></p></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><title>Grassfield</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/img/icon.svg"><link rel="stylesheet" href="/site.css">%s</head><body><main class="w head" style="min-height:80vh">%s<p class="lead"><a class="more" lang="fr" href="/fr/">Grassfield en français</a><br><a class="more" href="/en/">Grassfield in English</a></p></main></body></html>
 """
 USED = {"bare", "bare-dark", "hoop-left", "hoop-right", "whites", "irises", "head", "lashes", "brows", "smile", "scarf-pink", "knot-pink"}
 
@@ -284,9 +284,9 @@ def pages():
         s = Site(fr, False)
         for p in SLUG:
             lang, desc = "fr" if fr else "en", DESC[p][0 if fr else 1]
-            (D / ("fr" if fr else "en") / (("index" if p == "home" else SLUG[p][0 if fr else 1]) + ".html")).write_text(f'<!DOCTYPE html>\n<html lang="{"fr" if fr else "en"}"><head><meta charset="utf-8"><title>{s.title(p)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{meta(url(p, fr), p, lang, s.title(p), desc)}{data(fr) if p == "home" else ""}<link rel="icon" href="../img/icon.svg"><link rel="stylesheet" href="../site.css"></head><body>{s.view(p)}<script src="../site.js"></script></body></html>')
+            (D / ("fr" if fr else "en") / (("index" if p == "home" else SLUG[p][0 if fr else 1]) + ".html")).write_text(f'<!DOCTYPE html>\n<html lang="{"fr" if fr else "en"}"><head><meta charset="utf-8"><title>{s.title(p)}</title><meta name="viewport" content="width=device-width,initial-scale=1">{meta(url(p, fr), p, lang, s.title(p), desc)}{data(fr) if p == "home" else ""}<link rel="icon" href="../img/icon.svg"><link rel="stylesheet" href="../site.css"></head><body>{s.view(p)}<script src="../site.js"></script></body></html>')
     (D / "index.html").write_text(ROOT % (meta(SITE + "/", "home", "en", "Grassfield", " ".join(DESC["home"])) + '<script src="/start.js"></script>', "<h1>Grassfield</h1>"))
-    (D / "404.html").write_text(ROOT % ("", '<h1><span lang="fr">Page introuvable.</span> Page not found.</h1>'))
+    (D / "404.html").write_text(ROOT % ('<meta name="robots" content="noindex">', '<h1><span lang="fr">Page introuvable.</span> Page not found.</h1>'))
     (D / "sitemap.xml").write_text(sitemap())
 
 def preview():

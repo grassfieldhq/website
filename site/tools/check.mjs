@@ -50,8 +50,8 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
   await p.waitForURL(U + '/fr/');
   ok('the bare address opens French for a browser in French', true);
   await p.addInitScript(() => addEventListener('DOMContentLoaded', () => {
-    const b = document.querySelector('.hero h1 b'); window.turns = [];
-    if (b) new MutationObserver(() => window.turns.push([b.textContent, performance.now()])).observe(b, { childList: true });
+    const b = document.querySelector('.hero h1 b'), ready = performance.now(); window.turns = [];  // not the time the page took to load
+    if (b) new MutationObserver(() => window.turns.push([b.textContent, performance.now() - ready])).observe(b, { childList: true });
   }));
   await p.reload();
   await p.waitForTimeout(8000);
@@ -128,6 +128,7 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
   }
   const map = [...fs.readFileSync(D + '/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)/g)].map(m => m[1]);
   if (map.sort().join() !== listed.sort().join()) amiss.push('sitemap.xml');
+  closed.add(/name="robots" content="noindex"/.test(fs.readFileSync(D + '/index.html', 'utf8')));
   closed.add(/^Disallow: \/$/m.test(fs.readFileSync(D + '/robots.txt', 'utf8'))).add(/X-Robots-Tag: noindex/.test(fs.readFileSync(D + '/_headers', 'utf8')));
   if (closed.size !== 1) amiss.push('closed to search engines in one place and open in another');
   ok(`search engines and link previews find what they need (${[...closed].map(c => c ? 'closed' : 'open').join(' and ')}) ${amiss.join(' | ')}`, !amiss.length);

@@ -3,7 +3,8 @@
 The site of Grassfield, a desktop for Omarchy, in French and English: https://grassfield.site. Its pages, sources, pictures and checks are in
 [`site/`](site/README.md): start there.
 
-**Not announced yet.** Crawlers are refused (`robots.txt`, `noindex`, `X-Robots-Tag`) until the owner opens the site.
+**Open to search engines** since 2 January 2027 (owner's decision). To close it again: `noindex` in `site/build.py`, `Disallow: /` in
+`site/src/robots.txt` and `X-Robots-Tag: noindex` in `site/src/_headers`, the three together.
 
 ## Deployment
 
