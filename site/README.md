@@ -20,6 +20,7 @@ The symbols, icons, portrait and the text of the privacy page come from a checko
 pip install markdown pillow
 python3 site/build.py              # writes site/dist
 python3 site/build.py --preview    # and site/preview/index.html, every page in one document
+npm run dev                        # serves site/dist on http://localhost:3000, like Cloudflare (PORT=3001 for another port)
 npm ci && node site/tools/check.mjs  # serves site/dist like Cloudflare; checks links, widths, errors and WCAG 2.2 AA (CHROMIUM: another browser's path)
 ```
 

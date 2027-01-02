@@ -5,6 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "dev": "node site/tools/serve.mjs",
     "build": "echo 'Nothing to build: site/dist is served as it is committed.'",
     "lint": "eslint .",
     "test": "node site/tools/check.mjs",

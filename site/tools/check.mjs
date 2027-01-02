@@ -1,25 +1,13 @@
 // Checks the built site the way Cloudflare serves it (src/_headers, src/_redirects, addresses without .html):
 // node tools/check.mjs. Pictures of the pages go to preview/pages.
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium } from '@playwright/test';
-const D = path.join(import.meta.dirname, '../dist'), OUT = path.join(import.meta.dirname, '../preview/pages');
-const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+import { D, moved, server } from './serve.mjs';
+const OUT = path.join(import.meta.dirname, '../preview/pages');
 const COMMAND = 'curl -fsSL https://packages.grassfield.site/install/grassfield-install.sh | bash';
 const PAGES = { fr: ['', 'decouvrir', 'installer', 'confidentialite', 'a-propos'], en: ['', 'discover', 'install', 'privacy', 'about'] };
-const headers = Object.fromEntries(fs.readFileSync(D + '/_headers', 'utf8').split('\n\n')[1].split('\n').filter(l => l.startsWith('  '))
-  .map(l => [l.slice(2, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()]).filter(([k]) => k !== 'Strict-Transport-Security'));
-const moved = new Map(fs.readFileSync(D + '/_redirects', 'utf8').split('\n').filter(l => l.startsWith('/')).map(l => l.split(' ')));
-
-const server = http.createServer((q, r) => {
-  const u = decodeURIComponent(q.url.split('?')[0]);
-  const to = moved.get(u) ?? (/\/index\.html$/.test(u) ? u.slice(0, -10) : u.endsWith('.html') ? u.slice(0, -5) : /^\/(fr|en)$/.test(u) ? u + '/' : null);
-  if (to) return r.writeHead(307, { location: to }).end();
-  const f = [u.endsWith('/') ? u + 'index.html' : u, u + '.html'].map(x => path.join(D, x)).find(x => fs.existsSync(x) && fs.statSync(x).isFile());
-  r.writeHead(f ? 200 : 404, { ...headers, 'content-type': TYPE[path.extname(f ?? '.html')] ?? 'text/plain' }).end(fs.readFileSync(f ?? D + '/404.html'));
-});
 
 let failed = 0, stops = 0;
 const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL', name); };
@@ -116,8 +104,11 @@ const ok = (name, yes) => { if (!yes) failed++; console.log(yes ? 'ok  ' : 'FAIL
 
   let lost = 0;
   for (const [from, to] of moved) { const r = await p.request.get(U + from); if (!r.ok() || new URL(r.url()).pathname !== to) { lost++; console.log('  lost', from); } }
+  // Each link answers by itself: one that is redirected, as Cloudflare does for .html, costs a visit more.
+  const links = new Map();
   for (const l of ['fr', 'en']) for (const f of fs.readdirSync(`${D}/${l}`)) for (const m of fs.readFileSync(`${D}/${l}/${f}`, 'utf8').matchAll(/(?:href|src)="([^"#]+)/g))
-    if (!/^(https?:|mailto:)/.test(m[1]) && !fs.existsSync(path.join(D, l, m[1]))) { lost++; console.log('  lost', l, f, m[1]); }
+    if (!/^(https?:|mailto:)/.test(m[1])) links.set(new URL(m[1], `${U}/${l}/`).href, `${l}/${f} ${m[1]}`);
+  for (const [to, from] of links) { const r = await p.request.get(to, { maxRedirects: 0 }); if (r.status() !== 200) { lost++; console.log('  lost', from, r.status()); } }
   ok('every link and every earlier address leads to a page', !lost);
   ok('a page that does not exist says so', (await p.request.get(U + '/fr/nothing')).status() === 404);
 

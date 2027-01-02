@@ -40,7 +40,7 @@ class Site:
         s = SLUG[page][0 if fr else 1]
         if self.one: return "#" + s
         here = "" if fr == self.fr else ("../fr/" if fr else "../en/")
-        return here + ("index" if page == "home" else s) + ".html"
+        return here + ("" if page == "home" else s) or "./"  # without .html, which Cloudflare would redirect
     def img(self, n, alt, w=2160, h=1350, lazy=True):
         return f'<img src="{self.base}img/{n}-{"fr" if self.fr else "en"}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}"{" loading=lazy" if lazy else ""}>'
     def scr(self, n, alt, lazy=True):
